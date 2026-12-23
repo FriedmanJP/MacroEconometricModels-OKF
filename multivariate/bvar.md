@@ -1,83 +1,92 @@
 ---
 type: Feature
-title: Bayesian VAR (BVAR)
-description: Minnesota-prior Bayesian VAR estimation with marginal-likelihood hyperparameter selection, posterior sampling, and TVP/MF extensions.
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/13e3522c/src/bvar
-tags:
-  - bvar
-  - bayesian
-  - multivariate
-  - time-series
-  - shrinkage
-status: approved
-verified: { by: human:chung9207, at: 2026-09-25T02:10:00Z }
-stale_after: 2026-12-24T00:00:00Z
-generated:
-  by: memecon-okf/multivariate
-  at: 2026-09-25T01:11:32Z
+title: "Bayesian VAR, TVP-VAR, and Mixed-Frequency VAR"
+description: "Conjugate Normal-Inverse-Wishart Bayesian VARs with Giannone-Lenza-Primiceri empirical-Bayes shrinkage, Primiceri TVP-VAR-SV state-space Gibbs sampling, and Schorfheide-Song mixed-frequency BVARs."
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/multivariate/bvar
+tags: [bvar, minnesota-prior, glp, tvp-var, stochastic-volatility, mixed-frequency, bayesian]
+generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
+verified:
+  - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
-  - id: bvar-page
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/docs/src/bayesian.md
-    title: Bayesian VAR docs page
-  - id: api-multivariate
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/docs/src/api/multivariate.md
-    title: Multivariate Models API reference
   - id: src-bvar
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/13e3522c/src/bvar
-    title: src/bvar module source
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/multivariate/bvar
+    title: "MacroEconometricModels.jl src/multivariate/bvar source"
+  - id: manual-bvar
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/multivariate/bvar.md
+    title: "Bayesian Vector Autoregression manual"
+  - id: manual-tvpvar
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/multivariate/tvp_var.md
+    title: "Time-Varying Parameter VAR manual"
+  - id: manual-mfvar
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/multivariate/mf_var.md
+    title: "Mixed-Frequency Bayesian VAR manual"
+  - id: api-multivariate
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/multivariate.md
+    title: "Multivariate Time Series API reference"
 ---
 
-# Summary
+The `src/multivariate/bvar` module implements three Bayesian vector autoregressive estimators without external MCMC framework dependencies: conjugate Normal-Inverse-Wishart (NIW) `estimate_bvar`, drifting-parameter stochastic-volatility `estimate_tvpvar`, and state-space mixed-frequency `estimate_mfvar`.[^src-bvar][^api-multivariate] In `estimate_bvar`, Minnesota own-lag tightness, sum-of-coefficients, and single-unit-root co-persistence priors (`MinnesotaHyperparameters` from [frequentist and quantile VARs](var.md)) are implemented via dummy-observation augmentation so exact closed-form marginal log-likelihoods (`log_marginal_likelihood`) can be maximized automatically by Giannone-Lenza-Primiceri hierarchical empirical Bayes (`optimize_hyperparameters_glp`) or grid search (`optimize_hyperparameters`, `optimize_hyperparameters_full`).[^manual-bvar]
 
-The `bvar` module estimates VARs with the Minnesota prior (Litterman 1986) implemented via dummy observations, conjugate Normal-Inverse-Wishart posteriors, and data-driven hyperparameter selection through the closed-form marginal likelihood (Giannone, Lenza & Primiceri 2015).
-`estimate_bvar` samples the posterior either i.i.d. from the analytical posterior (`:direct`) or with a two-block Gibbs sampler (`:gibbs`); `irf`, `fevd`, `historical_decomposition`, and `forecast` then propagate full parameter uncertainty into credible bands.
-Extensions cover time-varying parameters with stochastic volatility (`estimate_tvpvar`) and mixed-frequency panels (`estimate_mfvar`).
-Scale data to percent-like units before estimating: the prior scale is not unit-invariant.
+For evolving macroeconomic regimes, `estimate_tvpvar` implements the Primiceri / Cogley-Sargent random-walk coefficient and stochastic-volatility Gibbs sampler (`tvp` and `sv` toggles) using forward-filtering backward-sampling (FFBS) and Kim-Shephard-Chib 10-component log-$\chi_1^2$ mixture indicators, exposing smoothed shock standard deviations via `volatility_path` and date-specific local impulse responses via `irf(tvp, horizon; t=...)`.[^manual-tvpvar] For panels mixing monthly indicators with quarterly or annual aggregates, `estimate_mfvar` runs a Durbin-Koopman simulation-smoother Gibbs sampler under exact `:growth`, `:flow`, `:average`, or `:stock` temporal aggregation constraints, recovering interpolated high-frequency trajectories with `latent_path`.[^manual-mfvar]
 
-# Functions
+All three posterior objects (`BVARPosterior`, `TVPVARPosterior`, `MFVARPosterior`) subtype `AbstractBayesianResult`, carry optional `ReproManifest` provenance for `reproduce`, and dispatch directly to `irf`, `report`, and `plot_result`.[^manual-bvar][^api-multivariate] `BVARPosterior` additionally dispatches to `forecast`, `conditional_forecast`, [economic SVAR](svar-economic.md) Bayesian set identification (`identify_arias_bayesian`, `identify_robust_bayes`), and full [innovation accounting](innovation-accounting.md) (`fevd`, `historical_decomposition`), while `MFVARPosterior` additionally supports `forecast` from each draw's terminal latent state.[^src-bvar][^api-multivariate] Note that `MinnesotaHyperparameters.tau` parameterizes inverse tightness (larger `tau` implies looser shrinkage), and calling `irf` on `TVPVARPosterior` with `stationary_only=true` throws `ConvergenceError` if every draw at date `t` has companion spectral radius at or above unity.[^manual-bvar][^manual-tvpvar]
 
-| Function | Signature | Role |
+# Functions and types
+
+| Symbol | Signature / Definition | Role |
 |---|---|---|
-| [estimate_bvar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/estimation.jl) | `estimate_bvar(Y, p; n_draws=1000, sampler=:direct, burnin=0, thin=1, prior=:normal, hyper=nothing, hyperopt=:glp, varnames=nothing, seed=nothing, rng)` | Posterior sampling under diffuse or Minnesota prior; returns `BVARPosterior` |
-| [gen_dummy_obs](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/priors.jl) | `gen_dummy_obs(Y, p, hyper::MinnesotaHyperparameters)` | Minnesota prior dummy observations |
-| [log_marginal_likelihood](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/priors.jl) | `log_marginal_likelihood(Y, p, hyper::MinnesotaHyperparameters)` | Closed-form marginal likelihood for hyperparameter choice |
-| [optimize_hyperparameters](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/priors.jl) | `optimize_hyperparameters(Y, p; grid_size=20, tau_range=(0.01, 10.0))` | Tau-only grid search on the marginal likelihood |
-| [optimize_hyperparameters_full](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/priors.jl) | `optimize_hyperparameters_full(Y, p; tau_grid, lambda_grid, mu_grid)` | Joint grid over tau, lambda, and mu for large systems |
-| [optimize_hyperparameters_glp](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/glp.jl) | `optimize_hyperparameters_glp(Y, p; decay=0.5, omega=1.0, starts=4, max_iter=500, f_reltol=1e-8, verbose=true)` | GLP (2015) joint optimization with Gamma hyperpriors |
-| [posterior_mean_model](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/estimation.jl) | `posterior_mean_model(post::BVARPosterior; data)` | Posterior-mean summary as a `VARModel` |
-| [posterior_median_model](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/estimation.jl) | `posterior_median_model(post::BVARPosterior; data)` | Posterior-median summary as a `VARModel` |
-| [forecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/estimation.jl) | `forecast(post::BVARPosterior, h::Int; reps=nothing, conf_level=0.95, point_estimate=:mean, store_draws=false, rng)` | Predictive simulation with credible intervals |
-| [conditional_forecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/conditional_forecast.jl) | `conditional_forecast(post::BVARPosterior, conditions, h::Int; ...)` | Conditional forecast over posterior draws |
-| [estimate_tvpvar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/tvpvar.jl) | `estimate_tvpvar(Y, p; tvp=true, sv=true, n_draws=2000, n_burn=1000, thin=1, n_train=0, k_Q=0.01, k_S=0.1, k_W=0.01, varnames, seed=nothing, rng)` | TVP-VAR with stochastic volatility via Gibbs sampling |
-| [irf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/tvpvar.jl) | `irf(post::TVPVARPosterior, horizon::Int; t=post.T_eff, n_draws=500, quantile_levels, stationary_only=true)` | Time-`t` impulse responses from TVP draws |
-| [volatility_path](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/tvpvar.jl) | `volatility_path(post::TVPVARPosterior; quantile_levels=[0.16, 0.5, 0.84])` | Posterior volatility path with quantiles |
-| [estimate_mfvar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/mfvar.jl) | `estimate_mfvar(data, p; low_freq=Int[], freq_ratio=3, aggregation=:growth, n_draws=1000, n_burn=500, prior=:minnesota, hyper=nothing, varnames, seed=nothing, rng)` | Mixed-frequency VAR with latent high-frequency states |
-| [latent_path](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/mfvar.jl) | `latent_path(post::MFVARPosterior; quantile_levels=[0.16, 0.5, 0.84])` | Posterior latent high-frequency path with quantiles |
-| [irf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/mfvar.jl) | `irf(post::MFVARPosterior, horizon::Int; kwargs...)` | Impulse responses via the latent-state BVAR |
-| [forecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/mfvar.jl) | `forecast(post::MFVARPosterior, h::Int; kwargs...)` | Forecasts via the latent-state BVAR |
-| [BVARPosterior](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/types.jl) | `struct BVARPosterior{T}` | Posterior draws of `(B, Sigma)` with prior metadata |
-| [BVARForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/types.jl) | `struct BVARForecast{T}` | Predictive draws with credible bands |
-| [TVPVARPosterior](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/tvpvar.jl) | `struct TVPVARPosterior{T}` | TVP coefficient and volatility draws |
-| [MFVARPosterior](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/mfvar.jl) | `struct MFVARPosterior{T}` | Mixed-frequency posterior with latent states |
-| [GLPHyperparameters](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/bvar/glp.jl) | `struct GLPHyperparameters{T}` | Jointly optimized GLP hyperparameters |
-| [MinnesotaHyperparameters](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/types.jl) | `MinnesotaHyperparameters(; tau=3.0, decay=0.5, ...)` | Minnesota tightness, lag decay, cross-variable shrinkage |
+| [BVARPosterior](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/types.jl) | `struct BVARPosterior{T<:AbstractFloat} <: AbstractBayesianResult` | Conjugate BVAR posterior draw container storing `B_draws` (`n_draws × k × n`), `Sigma_draws` (`n_draws × n × n`), `n_draws`, `p`, `n`, `data`, `prior`, `sampler`, `varnames`, `dates`, and `manifest`. |
+| [BVARForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/types.jl) | `struct BVARForecast{T<:AbstractFloat} <: AbstractForecastResult{T}` | Posterior predictive BVAR forecast container holding `forecast`, `ci_lower`, `ci_upper`, `horizon`, `conf_level`, `point_estimate`, `varnames`, optional `_draws`, and `dates`. |
+| [GLPHyperparameters](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/glp.jl) | `struct GLPHyperparameters{T<:AbstractFloat} <: AbstractPrior` | Giannone-Lenza-Primiceri MAP hyperparameter optimization result storing optimized `hyper::MinnesotaHyperparameters{T}`, `log_ml`, `log_posterior`, `converged`, `at_bound`, `iterations`, and `log_ml_default`. |
+| [TVPVARPosterior](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/tvpvar.jl) | `struct TVPVARPosterior{T<:AbstractFloat} <: AbstractBayesianResult` | Gibbs posterior from `estimate_tvpvar` storing time-varying `B_draws`, lower-triangular `A_draws`, log-variance `H_draws`, state covariances `Q_draws`, `S_draws`, `W_draws`, `tvp`, `sv`, and `manifest`. |
+| [MFVARPosterior](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/mfvar.jl) | `struct MFVARPosterior{T<:AbstractFloat} <: AbstractBayesianResult` | Mixed-frequency BVAR Gibbs posterior storing high-frequency `B_draws`, `Sigma_draws`, latent paths `Z_draws`, `low_freq`, `freq_ratio`, `aggregation`, `varnames`, `dates`, and `manifest`. |
+| [estimate_bvar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/estimation.jl) | `estimate_bvar(Y, p::Int; n_draws::Int=1000, sampler::Symbol=:direct, burnin::Int=0, thin::Int=1, prior::Symbol=:diffuse, hyper=nothing, hyperopt::Symbol=:glp, varnames=nothing, dates=nothing, seed=nothing, rng=Random.default_rng()) -> BVARPosterior` | Draw exact `:direct` i.i.d. or two-block `:gibbs` posterior samples from a `:diffuse` or `:minnesota` conjugate NIW BVAR on a matrix or `TimeSeriesData`. |
+| [log_marginal_likelihood](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/priors.jl) | `log_marginal_likelihood(Y::AbstractMatrix{T}, p::Int, hyper::MinnesotaHyperparameters) -> T` | Compute the exact closed-form conjugate NIW log marginal likelihood (including multivariate Gamma normalizing constants) under dummy-observation prior `hyper`. |
+| [optimize_hyperparameters](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/priors.jl) | `optimize_hyperparameters(Y::AbstractMatrix{T}, p::Int; grid_size::Int=20, tau_range::Tuple{Real,Real}=(0.01, 10.0)) -> MinnesotaHyperparameters` | Select inverse overall tightness `tau` by 1D grid search maximizing `log_marginal_likelihood`. |
+| [optimize_hyperparameters_full](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/priors.jl) | `optimize_hyperparameters_full(Y::AbstractMatrix{T}, p::Int; tau_grid=range(T(0.1), T(5.0), length=10), lambda_grid=T.([1.0, 5.0, 10.0]), mu_grid=T.([1.0, 2.0, 5.0])) -> Tuple{MinnesotaHyperparameters,T}` | Perform a 3D grid search over `(tau, lambda, mu)` returning the optimal `MinnesotaHyperparameters` and maximized log marginal likelihood. |
+| [optimize_hyperparameters_glp](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/glp.jl) | `optimize_hyperparameters_glp(Y::AbstractMatrix{T}, p::Int; decay::Real=0.5, omega::Real=1.0, starts::Int=4, max_iter::Int=500, f_reltol::Real=1e-8, verbose::Bool=true) -> GLPHyperparameters{T}` | Maximize the conjugate Minnesota log marginal likelihood plus GLP Gamma hyperpriors jointly over `(tau, lambda, mu)` from multi-start initializations. |
+| [posterior_mean_model](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/estimation.jl) | `posterior_mean_model(post::BVARPosterior{T}; data=Matrix{T}(undef, 0, 0)) -> VARModel{T}` | Collapse a `BVARPosterior` into a plug-in `VARModel` evaluated at the posterior mean of `(B, Sigma)`. |
+| [posterior_median_model](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/estimation.jl) | `posterior_median_model(post::BVARPosterior{T}; data=Matrix{T}(undef, 0, 0)) -> VARModel{T}` | Collapse a `BVARPosterior` into a plug-in `VARModel` evaluated at the elementwise posterior median of `(B, Sigma)`. |
+| [forecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/estimation.jl) | `forecast(post::BVARPosterior, h::Int; n_draws=nothing, conf_level::Real=0.68, point_estimate::Symbol=:mean, central=nothing, store_draws::Bool=false, rng=Random.default_rng(), seed=nothing) -> BVARForecast` | Generic multi-step forecasting verb dispatching across `BVARPosterior`, `MFVARPosterior`, `VARModel`, `VECMModel`, `LPModel`, `StructuralLP`, factor, nowcast, and MGARCH models. |
+| [estimate_tvpvar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/tvpvar.jl) | `estimate_tvpvar(Y, p::Int; tvp::Bool=true, sv::Bool=true, n_draws::Int=2000, burnin::Int=1000, thin::Int=1, n_train::Int=0, k_Q::Real=0.01, k_S::Real=0.1, k_W::Real=0.01, varnames=String[], dates=nothing, seed=nothing, rng=Random.default_rng()) -> TVPVARPosterior` | Fit a Primiceri drifting-coefficient TVP-VAR with stochastic volatility (or constant-coefficient SV-BVAR when `tvp=false`) by five-block state-space Gibbs sampling. |
+| [volatility_path](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/tvpvar.jl) | `volatility_path(post::TVPVARPosterior; quantiles=[0.16, 0.5, 0.84]) -> Tuple{Matrix,Array{<:AbstractFloat,3}}` | Extract the `T_eff × n` posterior mean and `T_eff × n × n_q` quantile bands of structural shock standard deviations $\sigma_{i,t} = \exp(h_{i,t}/2)$. |
+| [estimate_mfvar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/mfvar.jl) | `estimate_mfvar(data, p::Int; low_freq::Vector{Int}=Int[], freq_ratio::Int=3, aggregation::Union{Symbol,Vector{Symbol}}=:growth, n_draws::Int=1000, burnin::Int=500, prior::Symbol=:minnesota, hyper=nothing, varnames=String[], dates=nothing, seed=nothing, rng=Random.default_rng()) -> MFVARPosterior` | Estimate a Schorfheide-Song mixed-frequency BVAR by alternating Durbin-Koopman simulation smoothing of `NaN` low-frequency rows with conjugate NIW VAR draws. |
+| [latent_path](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/bvar/mfvar.jl) | `latent_path(post::MFVARPosterior; quantiles=[0.16, 0.5, 0.84]) -> Tuple{Matrix,Array{<:AbstractFloat,3}}` | Return the `T_hf × n` posterior mean and `T_hf × n × n_q` credible bands of interpolated latent high-frequency trajectories. |
 
 # Examples
 
 ```julia
-using MacroEconometricModels
-post = estimate_bvar(Y, 2; n_draws=100, prior=:minnesota,
-                     varnames=["INDPRO", "CPI", "FFR"])
-report(post)
-birf = irf(post, 20; method=:cholesky)
-report(birf)
-fc = forecast(post, 12; conf_level=0.95)
-report(fc)
+using MacroEconometricModels, Random
+
+rng = Xoshiro(20260402)
+mp = load_example(:mp_shocks)
+us_mp = dropna(mp[:, ["ygap", "infl", "ffr"]])
+
+# Empirical-Bayes GLP Minnesota BVAR and posterior predictive forecast
+glp = optimize_hyperparameters_glp(to_matrix(us_mp), 4; starts=3, max_iter=200, verbose=false)
+post = estimate_bvar(us_mp, 4; prior=:minnesota, hyper=glp.hyper, n_draws=300, rng=rng)
+bfc = forecast(post, 8; conf_level=0.68, point_estimate=:mean, rng=rng)
+report(bfc)
+
+# Time-varying parameter VAR with stochastic volatility on inflation and policy rate
+us_sub = dropna(mp[:, ["infl", "ffr"]])[105:156, :]
+tvp = estimate_tvpvar(us_sub, 1; tvp=true, sv=true, n_draws=600, burnin=300,
+                      n_train=20, k_Q=0.05, k_W=0.05, rng=rng)
+vol_mean, vol_q = volatility_path(tvp)
+ir_tvp = irf(tvp, 8; t=tvp.T_eff, n_draws=200, stationary_only=true)
+report(ir_tvp)
 ```
 
 # See also
 
-* [Vector Autoregression](var.md) - frequentist counterpart and summary-model type
-* [Vector Error Correction Models](vecm.md) - cointegrated systems
-* [Local Projections](lp.md) - non-Bayesian direct impulse-response estimation
-* [Factor Models](factor.md) - dimension reduction for large Bayesian systems
+* [Vector Autoregression, Quantile VAR, and Conditional Forecasting](var.md) - `MinnesotaHyperparameters`, frequentist `VARModel`, and Bayesian `conditional_forecast`.
+* [Economic SVAR Identification](svar-economic.md) - `identify_arias_bayesian` and Giacomini-Kitagawa `identify_robust_bayes` on `BVARPosterior`.
+* [FAVAR and Mixed-Frequency Nowcasting](favar-nowcast.md) - empirical-Bayes `estimate_nowcast_bvar` and `nowcast_news` for real-time ragged-edge panels.
+* [Structural Innovation Accounting](innovation-accounting.md) - posterior credible `irf`, `fevd`, `generalized_fevd`, and `historical_decomposition`.
+* [Stochastic Volatility](../timeseries/sv.md) - univariate Kim-Shephard-Chib stochastic volatility state-space models.
+
+[^src-bvar]: MacroEconometricModels.jl src/multivariate/bvar source
+[^manual-bvar]: Bayesian Vector Autoregression manual
+[^manual-tvpvar]: Time-Varying Parameter VAR manual
+[^manual-mfvar]: Mixed-Frequency Bayesian VAR manual
+[^api-multivariate]: Multivariate Time Series API reference

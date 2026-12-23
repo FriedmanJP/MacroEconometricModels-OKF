@@ -1,77 +1,95 @@
 ---
 type: Feature
-title: Vector Autoregression (VAR)
-description: OLS estimation, lag selection, forecasting, and conditional forecasting for reduced-form VAR(p) models.
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/13e3522c/src/var
-tags:
-  - var
-  - multivariate
-  - time-series
-  - forecasting
-  - identification
-status: approved
-verified: { by: human:chung9207, at: 2026-09-25T02:10:00Z }
-stale_after: 2026-12-24T00:00:00Z
-generated:
-  by: memecon-okf/multivariate
-  at: 2026-09-25T01:11:32Z
+title: "Vector Autoregression, Quantile VAR, and Conditional Forecasting"
+description: "Frequentist reduced-form VAR estimation, recursive Quantile VAR tail-risk modeling, common-sample lag selection, and Waggoner-Zha hard or soft conditional forecasting."
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/multivariate/var
+tags: [var, quantile-var, conditional-forecasting, lag-selection, multivariate, time-series]
+generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
+verified:
+  - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
-  - id: var-manual
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/docs/src/manual.md
-    title: VAR manual page
-  - id: api-multivariate
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/docs/src/api/multivariate.md
-    title: Multivariate Models API reference
   - id: src-var
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/13e3522c/src/var
-    title: src/var module source
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/multivariate/var
+    title: "MacroEconometricModels.jl src/multivariate/var source"
+  - id: manual-var
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/multivariate/var.md
+    title: "Reduced-Form Vector Autoregression manual"
+  - id: manual-qvar
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/multivariate/quantile_var.md
+    title: "Quantile Vector Autoregression manual"
+  - id: manual-condfc
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/multivariate/conditional_forecasting.md
+    title: "Conditional VAR Forecasting manual"
+  - id: api-multivariate
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/multivariate.md
+    title: "Multivariate Time Series API reference"
 ---
 
-# Summary
+Reduced-form Vector Autoregressions (VARs) and recursive Quantile Vector Autoregressions (QVARs) model the joint linear and conditional-quantile dynamics of multivariate macroeconomic systems from raw numeric matrices, `DataFrame` tables, or typed [data containers](../data/containers.md).[^src-var][^manual-var] `select_lag_order` scores candidate lag lengths on a common effective sample via AIC, BIC, or HQIC, while `estimate_var` (and `StatsAPI.fit(VARModel, ...)`) fits equation-by-equation ordinary least squares with stabilized matrix inversion, automatic companion-matrix stability checking, and full `StatsAPI` regression accessors (`coef`, `vcov`, `stderror`, `confint`, `loglikelihood`, `aic`, `bic`, `r2`, `predict`).[^manual-var] For asymmetric tail transmission, `estimate_qvar` estimates the Chavleishvili-Manganelli recursive structural quantile system across multiple quantile levels $\tau \in (0, 1)$ via primal-dual interior-point check-loss minimization with Powell kernel sandwich or moving-block bootstrap standard errors.[^manual-qvar]
 
-The `var` module implements the reduced-form VAR(p) of Sims (1980): OLS estimation equation-by-equation, information-criteria lag selection, stability checking via the companion matrix, multi-step forecasting with bootstrap or analytic intervals, and Waggoner-Zha conditional forecasts.
-`estimate_var` returns a `VARModel` holding the coefficient matrix `B = [c, A_1, ..., A_p]'`, residuals, and the ML residual covariance `Sigma`.
-Structural analysis (`irf`, `fevd`, `historical_decomposition`) consumes `VARModel` through the core innovation-accounting layer, and `to_var` converts VECM fits into this same type.
+Fitted `VARModel` instances connect directly to unconditional multi-step `forecast` (supporting Kilian bootstrap-B and closed-form Gaussian MSE error bands), scenario-constrained `conditional_forecast` via Waggoner-Zha and Antolin-Diaz-Petrella-Rubio-Ramirez SVD minimum-norm Gaussian shock sampling over `ForecastCondition` targets (applicable to both `VARModel` and [Bayesian VAR](bvar.md) posteriors), and shared [innovation accounting](innovation-accounting.md) generics (`irf`, `fevd`, `historical_decomposition`, `report`, `refs`, `plot_result`), whereas `QuantileVARModel` dispatches to `irf` (returning `QuantileImpulseResponse`), `report`, `refs`, `plot_result`, and `StatsAPI` accessors.[^manual-var][^manual-condfc][^api-multivariate] `src/multivariate/var/types.jl` also defines shared prior and set-identification containers (`MinnesotaHyperparameters` and `SignIdentifiedSet`) consumed across Bayesian and [economic SVAR](svar-economic.md) workflows.[^src-var]
 
-# Functions
+In finite samples, `estimate_var` requires $T > p + n p + 1$ finite observations so residual degrees of freedom remain positive, and emits a stability warning when `check_stability=true` and the companion spectral radius is at or above unity (indicating unit-root series that should be transformed or modeled via [VECM](vecm.md)).[^manual-var] In `conditional_forecast`, all-shocks Waggoner-Zha projections (`driving_shocks=nothing`) are invariant to the orthogonal rotation `Q`, and Kullback-Leibler plausibility diagnostics (`kl_divergence`, `kl_plausibility`) are evaluated on every call — both for all-shocks projections and when restricting scenario paths to specific structural `driving_shocks` — to flag implausible policy trajectories.[^src-var][^manual-condfc]
 
-| Function | Signature | Role |
+# Functions and types
+
+| Symbol | Signature / Definition | Role |
 |---|---|---|
-| [estimate_var](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/estimation.jl) | `estimate_var(Y::AbstractMatrix, p::Int; check_stability=true, varnames=nothing)` | OLS estimation of reduced-form VAR(p); returns `VARModel` |
-| [estimate_var](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/estimation.jl) | `estimate_var(df::DataFrame, p::Int; vars=Symbol[], check_stability=true)` | DataFrame method selecting columns via `vars` |
-| [select_lag_order](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/estimation.jl) | `select_lag_order(Y::AbstractMatrix, max_p::Int; criterion=:bic)` | Lag choice via `:aic`, `:bic`, or `:hqic` on a common sample |
-| [forecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/estimation.jl) | `forecast(model::VARModel, h::Int; ci_method=:bootstrap, reps=500, conf_level=0.95, stationary_only=false, rng)` | Multi-step point forecast with `:none`, `:bootstrap`, or `:analytic` intervals |
-| [conditional_forecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/conditional_forecast.jl) | `conditional_forecast(model::VARModel, conditions, h::Int; Q=nothing, reps=1000, conf_level=0.95, seed=nothing, rng)` | Waggoner-Zha conditional forecast under hard/soft path constraints |
-| [conditional_forecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/conditional_forecast.jl) | `conditional_forecast(post::BVARPosterior, conditions, h::Int; ...)` | Conditional forecast integrating over the BVAR posterior |
-| [forecast_condition](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/conditional_forecast.jl) | `forecast_condition(variable, horizon, value; sd=0.0)` | Build one path constraint (`sd=0` hard, `sd>0` soft) |
-| [effective_nobs](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/types.jl) | `effective_nobs(model::VARModel)` | Effective sample size `T - p` |
-| [vcov](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/estimation.jl) | `StatsAPI.vcov(model::VARModel)` | Dof-corrected coefficient covariance |
-| [predict](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/estimation.jl) | `StatsAPI.predict(model::VARModel, steps::Int)` | Iterated multi-step point forecast path |
-| [r2](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/estimation.jl) | `StatsAPI.r2(model::VARModel)` | Per-equation R-squared |
-| [loglikelihood](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/estimation.jl) | `StatsAPI.loglikelihood(model::VARModel)` | Gaussian log-likelihood |
-| [confint](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/estimation.jl) | `StatsAPI.confint(model::VARModel; level=0.95)` | Coefficient confidence intervals |
-| [is_stationary](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/teststat/stationarity.jl) | `is_stationary(model::VARModel)` | Stability verdict from companion eigenvalues |
-| [companion_matrix](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/core/utils.jl) | `companion_matrix(B::AbstractMatrix, n::Int, p::Int)` | `np x np` companion form of the VAR |
-| [VARModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/types.jl) | `struct VARModel{T} <: AbstractVARModel` | Fitted VAR: `Y`, `p`, `B`, `U`, `Sigma`, criteria, `varnames` |
-| [VARForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/types.jl) | `struct VARForecast{T} <: AbstractForecastResult{T}` | Forecast path with interval bounds |
-| [ForecastCondition](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/conditional_forecast.jl) | `struct ForecastCondition` | Single variable/horizon/value constraint |
-| [ConditionalForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/var/conditional_forecast.jl) | `struct ConditionalForecast{T}` | Constrained forecast path result |
+| [VARModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/types.jl) | `struct VARModel{T<:AbstractFloat} <: AbstractVARModel` | Fitted reduced-form `VAR(p)` container storing `Y`, `p`, `B` (`(1 + n*p) × n`), residuals `U`, ML covariance `Sigma`, `aic`, `bic`, `hqic`, `varnames`, and `dates`. |
+| [VARForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/types.jl) | `struct VARForecast{T<:AbstractFloat} <: AbstractForecastResult{T}` | Multi-step unconditional VAR forecast result holding `forecast`, `ci_lower`, `ci_upper`, `horizon`, `ci_method` (`:bootstrap`, `:analytic`, `:none`), `conf_level`, `varnames`, and `dates`. |
+| [ForecastCondition](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/conditional_forecast.jl) | `struct ForecastCondition{T<:AbstractFloat}` | Single-horizon path constraint specifying `variable`, `horizon`, target `value`, and conditioning `sd` (`0` for hard equality, `> 0` for soft Gaussian corridor). |
+| [ConditionalForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/conditional_forecast.jl) | `struct ConditionalForecast{T<:AbstractFloat} <: AbstractForecastResult{T}` | Conditional VAR or BVAR projection storing constrained `forecast`, `ci_lower`, `ci_upper`, `unconditional` baseline, `conditions`, `shocks`, `driving_shocks`, `kl_divergence`, `kl_plausibility`, and `manifest`. |
+| [QuantileVARModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/qvar.jl) | `struct QuantileVARModel{T<:AbstractFloat} <: AbstractVARModel` | Recursive multi-quantile VAR fit storing per-quantile `A0_list`, `B_list`, `resid_list`, `se_list`, `A0_se_list`, `vcov_list`, `taus`, `ordering`, `Y`, `p`, `varnames`, and `manifest`. |
+| [QuantileImpulseResponse](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/qvar.jl) | `struct QuantileImpulseResponse{T<:AbstractFloat} <: AbstractImpulseResponse` | Quantile impulse response result returned by `irf(::QuantileVARModel, H)` holding `values`, `ci_lower`, `ci_upper`, `horizon`, `tau_profile`, `baseline_tau`, `shock_size`, `method`, and `conf_level`. |
+| [MinnesotaHyperparameters](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/types.jl) | `MinnesotaHyperparameters(; tau=3.0, decay=0.5, lambda=5.0, mu=2.0, omega=1.0)` | Conjugate Minnesota prior configuration (`<: AbstractPrior`) governing inverse overall tightness `tau`, lag `decay`, sum-of-coefficients `lambda`, co-persistence `mu`, and covariance weight `omega`. |
+| [SignIdentifiedSet](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/types.jl) | `struct SignIdentifiedSet{T<:AbstractFloat} <: AbstractAnalysisResult` | Accepted ensemble of sign- or narrative-identified rotations `Q_draws` and `irf_draws` with `acceptance_rate`, importance `weights`, `ess`, `ess_fraction`, and `restrictions`. |
+| [select_lag_order](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/estimation.jl) | `select_lag_order(Y, max_p; criterion::Symbol=:bic) -> Int` | Evaluate `VAR(1)` through `VAR(max_p)` on the common effective sample `t = (max_p + 1):T` and return the lag order minimizing `:aic`, `:bic`, or `:hqic`. |
+| [estimate_var](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/estimation.jl) | `estimate_var(Y, p; check_stability::Bool=true, varnames=nothing, dates=nothing) -> VARModel` | Fit a reduced-form `VAR(p)` by equation-by-equation OLS on an `AbstractMatrix` or `TimeSeriesData`; `DataFrame` overload accepts `vars=Symbol[]` and `check_stability::Bool=true`. |
+| [fit](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/estimation.jl) | `fit(::Type{VARModel}, Y, p) -> VARModel` | `StatsAPI.fit` interface delegating to `estimate_var` (`TimeSeriesData` accepts `kwargs...`; `DataFrame` accepts `vars=Symbol[]`). |
+| [companion_matrix](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/utils.jl) | `companion_matrix(B::AbstractMatrix{T}, n::Int, p::Int) -> Matrix{T}` | Assemble the `(n*p) × (n*p)` first-order state-space companion transition matrix `F` from stacked `VAR(p)` coefficients `B`. |
+| [loglikelihood](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/estimation.jl) | `loglikelihood(model::VARModel) -> AbstractFloat` | `StatsAPI.loglikelihood` returning the maximized multivariate Gaussian log-likelihood of the reduced-form VAR (and overloaded across multivariate MLE models). |
+| [vcov](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/estimation.jl) | `vcov(model::VARModel) -> Matrix` | `StatsAPI.vcov` returning the degree-of-freedom-adjusted parameter covariance $\hat{\Sigma}_{\mathrm{dof}} \otimes (X'X)^{-1}$ for $\operatorname{vec}(\hat{B})$. |
+| [forecast_condition](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/conditional_forecast.jl) | `forecast_condition(variable, horizon::Integer, value::Real; sd::Real=0.0) -> ForecastCondition` | Construct a hard (`sd=0.0`) or soft (`sd > 0`) path target on `variable` (1-based index, `String`, or `Symbol`) at `horizon >= 1`. |
+| [conditional_forecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/conditional_forecast.jl) | `conditional_forecast(model::VARModel, conditions, h::Int; Q=nothing, driving_shocks=nothing, shock_names=nothing, n_sim::Int=1000, conf_level::Real=0.68, seed=nothing, rng=Random.default_rng()) / conditional_forecast(post::BVARPosterior, conditions, h::Int; Q=nothing, driving_shocks=nothing, shock_names=nothing, n_draws=nothing, conf_level::Real=0.68, point_estimate::Symbol=:mean, central=nothing, seed=nothing, rng=Random.default_rng()) -> ConditionalForecast` | Simulate Waggoner-Zha conditional projections for `VARModel` or `BVARPosterior` subject to `conditions` over `h` steps ahead. |
+| [estimate_qvar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/var/qvar.jl) | `estimate_qvar(Y, p::Int, taus=[0.10, 0.50, 0.90]; ordering=1:size(Y, 2), cov_type::Symbol=:asymptotic, n_boot::Int=199, varnames=nothing, rng=Random.default_rng(), seed=nothing) -> QuantileVARModel` | Fit a recursive structural Quantile VAR across `taus` by interior-point check-loss linear programming with `:asymptotic` Powell sandwich, `:bootstrap`, or `:none` standard errors. |
 
 # Examples
 
 ```julia
-using MacroEconometricModels
-model = estimate_var(Y, 4; varnames=["INDPRO", "CPI", "FFR"])
-report(model)
-p = select_lag_order(Y, 4; criterion=:bic)
-result = irf(model, 20; method=:cholesky, ci_type=:bootstrap, reps=50)
-report(result)
+using MacroEconometricModels, Random
+
+rng = Xoshiro(20260401)
+mp = load_example(:mp_shocks)
+us_mp = dropna(mp[:, ["ygap", "infl", "ffr"]])
+
+# Lag selection, OLS VAR estimation, and unconditional Kilian bootstrap-B forecast
+p_opt = select_lag_order(to_matrix(us_mp), 4; criterion=:bic)
+var_fit = estimate_var(us_mp, p_opt)
+fc_var = forecast(var_fit, 8; ci_method=:bootstrap, n_boot=200, conf_level=0.68, rng=rng)
+report(fc_var)
+
+# Soft interest-rate corridor conditional forecast
+ffr_last = to_matrix(us_mp)[end, 3]
+conds = [forecast_condition("ffr", h, ffr_last + 0.50; sd=0.15) for h in 1:4]
+cfc = conditional_forecast(var_fit, conds, 8; n_sim=400, rng=rng)
+report(cfc)
+
+# Recursive Quantile VAR and 10th-percentile downside impulse response
+qvar = estimate_qvar(us_mp, 2, [0.10, 0.50, 0.90]; cov_type=:asymptotic, rng=rng)
+qirf = irf(qvar, 8; shock=3, shock_size=1.0, tau_profile=0.10, baseline_tau=0.50)
+report(qirf)
 ```
 
 # See also
 
-* [Bayesian VAR](bvar.md) - shrinkage estimation of the same VAR dynamics
-* [Vector Error Correction Models](vecm.md) - cointegrated I(1) systems
-* [Local Projections](lp.md) - horizon-by-horizon alternative to VAR-based IRFs
-* [Factor Models](factor.md) - large-panel dimension reduction feeding VARs
-* [Factor-Augmented VAR](favar.md) - VARs augmented with latent factors
+* [Bayesian VAR, TVP-VAR, and Mixed-Frequency VAR](bvar.md) - conjugate Minnesota shrinkage, empirical-Bayes GLP priors, and posterior conditional forecasting.
+* [Vector Error Correction and Structural VECM](vecm.md) - reduced-rank cointegrated modeling when companion eigenvalues indicate `I(1)` non-stationarity.
+* [Economic SVAR Identification](svar-economic.md) - zero, sign, narrative, proxy, and max-share structural shock identification on `VARModel`.
+* [Structural Innovation Accounting](innovation-accounting.md) - `irf`, `fevd`, and `historical_decomposition` generics for `VARModel` and `QuantileVARModel`.
+* [Factor Models and Growth-at-Risk](factors.md) - quantile factor extraction and distributional Growth-at-Risk forecasting complementing `estimate_qvar`.
+
+[^src-var]: MacroEconometricModels.jl src/multivariate/var source
+[^manual-var]: Reduced-Form Vector Autoregression manual
+[^manual-qvar]: Quantile Vector Autoregression manual
+[^manual-condfc]: Conditional VAR Forecasting manual
+[^api-multivariate]: Multivariate Time Series API reference

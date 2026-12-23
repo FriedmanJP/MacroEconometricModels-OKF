@@ -1,9 +1,6 @@
-# Infrastructure
+# Runtime Infrastructure
 
-Shared foundations every estimator builds on: the core kernel, data containers, simulators, moment-based estimation, and plotting.
-
-* [Shared Kernel (Core Utilities, Innovation Accounting, Identification)](core.md) - Innovation accounting, SVAR identification, HAC covariance, Kalman kernel, reproducibility, and display utilities shared by every estimator.
-* [Data Management (Containers, Transforms, Panels, Cleaning)](data.md) - Typed time-series, panel, and cross-section containers with FRED transforms, validation, panel ops, and direct estimation dispatch.
-* [Simulation (Data-Generating Processes)](dgp.md) - NamedTuple-returning simulators with explicit RNGs, burn-in, and population truth for Monte Carlo and recovery checks.
-* [Generalized and Simulated Method of Moments (GMM/SMM)](gmm.md) - One-step, optimal, two-step, and iterated GMM plus simulation-based SMM with Hansen J-tests and Andrews-Lu selection.
-* [Visualization (Offline D3 Plotting)](plotting.md) - Single-entry-point plotting rendering every result as a self-contained, theme-aware HTML document with vendored D3.js.
+* [Core Type Hierarchy, Error Taxonomy, Serialization, and Reproducibility](core-runtime.md) - Package-wide abstract model and result hierarchies, StatsAPI conformance, typed MacroModelError exceptions, task-scoped logging, atomic JLD2 v2 model serialization, and SHA-256 ReproManifest provenance.
+* [Kalman Filtering, Long-Run Variance, and Robust Covariance Kernels](numerical-kernels.md) - Discrete algebraic Riccati steady-state Kalman filtering alongside White heteroskedasticity-consistent, Newey-West HAC, Driscoll-Kraay spatial-panel, and Andrews/VARHAC long-run covariance kernels.
+* [Publication Tables, Tidy Result Extraction, and Runtime Citations](reporting.md) - Task-scoped text, LaTeX, and HTML estimation reporting, domain-adaptive confidence conventions, unrounded coefficient and long-format Tables.jl extraction, RFC-4180 CSV export, and runtime AEA/BibTeX citations.
+* [Interactive D3 and Static Vector/Raster Graphics Engine](plotting.md) - Unified plot_result visualization producing offline D3.js v7 HTML exhibits and pure-Julia Scene IR exports to publication-grade SVG, high-DPI PNG, and vector PDF.

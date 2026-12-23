@@ -1,17 +1,14 @@
-# Multivariate
+# Multivariate Time Series
 
-Multi-series time-series models: vector autoregressions and their Bayesian
-and cointegrated variants, direct impulse-response estimation, factor
-structures, mixed-frequency regression, conditional covariances, and
-data-driven structural identification.
-
-* [Vector Autoregression (VAR)](var.md) - OLS estimation, lag selection, forecasting, and conditional forecasting for reduced-form VAR(p) models.
-* [Vector Error Correction Models (VECM)](vecm.md) - Johansen and Engle-Granger estimation, rank selection, restriction testing, and forecasting for cointegrated systems.
-* [Bayesian VAR (BVAR)](bvar.md) - Minnesota-prior Bayesian VAR estimation with marginal-likelihood hyperparameter selection, posterior sampling, and TVP/MF extensions.
-* [Local Projections (LP)](lp.md) - Horizon-by-horizon impulse-response estimation with IV, smooth, state-dependent, and propensity-score variants plus LP-FEVD and forecasting.
-* [Factor Models](factor.md) - Static, dynamic, generalized dynamic, and structural factor models for compressing large macro panels into latent factors.
-* [Factor-Augmented VAR (FAVAR)](favar.md) - Two-step and Bayesian factor-augmented VARs that compress a large panel into latent factors, estimate a VAR on factors plus key observables, and map structural results back to the full panel.
-* [Multivariate GARCH (CCC / DCC / BEKK)](mgarch.md) - Conditional covariance modelling for return panels via constant conditional correlation, dynamic conditional correlation, and scalar/diagonal BEKK estimators.
-* [Cointegrating Regression (FMOLS / CCR / DOLS)](cointreg.md) - Single-equation estimation of a cointegrating vector by fully-modified OLS, canonical cointegrating regression, and dynamic OLS, plus group-mean and pooled panel extensions.
-* [MIDAS Regression](midas.md) - Mixed-data-sampling regression of a low-frequency target on high-frequency lags through exponential-Almon, Beta, or polynomial weights, with ADL-MIDAS, U-MIDAS, and direct forecasting.
-* [Statistical Identification (Non-Gaussian and Heteroskedastic SVAR)](nongaussian.md) - Data-driven SVAR identification from non-Gaussian shocks or time-varying volatility without recursive, sign, or exclusion restrictions, with diagnostics and shock labelling.
+* [Vector Autoregression, Quantile VAR, and Conditional Forecasting](var.md) - Frequentist reduced-form VAR estimation, recursive Quantile VAR tail-risk modeling, common-sample lag selection, and Waggoner-Zha hard or soft conditional forecasting.
+* [Bayesian VAR, TVP-VAR, and Mixed-Frequency VAR](bvar.md) - Conjugate Normal-Inverse-Wishart Bayesian VARs with Giannone-Lenza-Primiceri empirical-Bayes shrinkage, Primiceri TVP-VAR-SV state-space Gibbs sampling, and Schorfheide-Song mixed-frequency BVARs.
+* [Vector Error Correction and Structural VECM](vecm.md) - Johansen reduced-rank and Engle-Granger VECM estimation, linear likelihood-ratio tests on cointegrating and adjustment spaces, error-correction Granger causality, and permanent-transitory SVEC identification.
+* [Dynamic Panel Vector Autoregression](pvar.md) - Arellano-Bond Difference GMM, Blundell-Bond System GMM, forward orthogonal deviations, Windmeijer finite-sample inference, and Andrews-Lu MMSC selection for dynamic Panel VARs.
+* [Economic SVAR Identification](svar-economic.md) - Theory-driven structural VAR identification spanning recursive Cholesky, Blanchard-Quah long-run, Amisano-Giannini AB-models, Haar and Arias zero-and-sign restrictions, Uhlig penalty, Antolin-Diaz-Rubio-Ramirez narrative, Giacomini-Kitagawa robust Bayes, proxy SVAR, and max-share FEVD.
+* [Statistical SVAR Identification](svar-statistical.md) - Data-driven SVAR identification via non-Gaussian ICA, maximum and pseudo-maximum likelihood, Lanne-Meitz-Saikkonen and Lanne-Luoto higher-moment GMM, volatility regimes, GARCH, smooth transition, Lewis TVV-GMM, and Bertsche-Braun SV-SVAR.
+* [Non-Fundamental SVARMA](svarma.md) - Strong non-Gaussian SVARMA estimation across invertible and non-fundamental Blaschke moving-average root regimes with ordered-Schur shock filtering and fundamentalness or informational-sufficiency tests.
+* [Structural Innovation Accounting](innovation-accounting.md) - Unified impulse response functions, cumulative responses, orthogonal and Pesaran-Shin generalized forecast-error variance decompositions, and additive historical shock decompositions across frequentist and Bayesian systems.
+* [Local Projections](local-projections.md) - Direct horizon-by-horizon Jorda local projections spanning linear HAC/lag-augmented LP, 2SLS LP-IV with weak-IV diagnostics, B-spline Smooth LP, logistic State-Dependent LP, IPW/AIPW Propensity-Score LP, and multi-shock Structural LP.
+* [Factor Models and Growth-at-Risk](factors.md) - High-dimensional static PCA, state-space EM dynamic, FHLR/FHLZ/cointegrated/time-varying spectral Generalized Dynamic, Structural DFM, and Chen-Dolado-Gonzalo Quantile Factor models with Adrian-Boyarchenko-Giannone Growth-at-Risk forecasting.
+* [FAVAR and Mixed-Frequency Nowcasting](favar-nowcast.md) - Two-step, Bayesian Gibbs, and Variational-Bayes Quantile Factor-Augmented VARs paired with mixed-frequency DFM, empirical-Bayes BVAR, and pairwise bridge-equation nowcasting and Banbura-Modugno vintage news decompositions.
+* [Multivariate GARCH](mgarch.md) - Bollerslev Constant Conditional Correlation (CCC), Engle and Aielli Dynamic Conditional Correlation (DCC/cDCC), and Engle-Kroner scalar or diagonal BEKK conditional covariance models and multi-step forecasts.

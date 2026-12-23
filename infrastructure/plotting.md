@@ -1,63 +1,79 @@
 ---
 type: Feature
-title: Visualization (Offline D3 Plotting)
-description: Single-entry-point plotting rendering every result as a self-contained, theme-aware HTML document with vendored D3.js.
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/13e3522c/src/plotting
-tags:
-  - infrastructure
-  - plotting
-  - visualization
-  - d3
-status: approved
-verified: { by: human:chung9207, at: 2026-09-28T16:35:34Z }
-stale_after: 2026-12-27T00:00:00Z
-generated:
-  by: memecon-okf/infrastructure
-  at: 2026-09-25T01:38:10Z
+title: "Interactive D3 and Static Vector/Raster Graphics Engine"
+description: "Unified plot_result visualization producing offline D3.js v7 HTML exhibits and pure-Julia Scene IR exports to publication-grade SVG, high-DPI PNG, and vector PDF."
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/plotting
+tags: [infrastructure, plotting, visualization, d3js, svg, png, pdf]
+generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
+verified:
+  - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
-  - id: plotting-page
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/docs/src/plotting.md
-    title: Visualization docs page
   - id: src-plotting
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/13e3522c/src/plotting
-    title: src/plotting module source
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/plotting
+    title: "MacroEconometricModels.jl src/plotting directory"
+  - id: src-panel-groups
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel.jl
+    title: "MacroEconometricModels.jl src/data/panel.jl source"
+  - id: manual-plotting
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/infrastructure/interactive_plotting.md
+    title: "Unified Result Plotting manual page"
+  - id: manual-export
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/infrastructure/publication_figure_export.md
+    title: "Publication Figure Export manual page"
+  - id: api-plotting
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/plotting.md
+    title: "Graphics Engine API reference"
 ---
 
-# Summary
+Statistical graphics across every fitted model, dynamic decomposition, hypothesis test, filter, input-output result, and [typed data container](../data/containers.md) enter through one generic function, `plot_result`.[^src-plotting][^manual-plotting] Each `plot_result` call executes a single data-extraction pass—resolving calendar forecast axes via `forecast_dates` and entity series labels via `groups` on `PanelData`—to populate a `PlotOutput` carrying both an interactive standalone HTML document (plus an IIFE-scoped embeddable `MIME"text/html"` fragment for Jupyter, Pluto, and Quarto) powered by a vendored offline copy of D3.js v7 with zero external CDN requests, and an immutable pure-Julia Scene IR (`spec`).[^src-plotting][^src-panel-groups][^manual-plotting] Visual profiles adapt automatically to econometric structure: macro dynamic exhibits (IRFs, FEVDs, forecasts) default to closed four-spine boxes with dual-channel confidence ribbons, whereas cross-sectional, event-study, and diagnostic exhibits (`view=:diagnostics`) use open L-spines with color-vision-deficiency-safe WCAG 2.1 AA palettes.[^manual-plotting]
 
-The `plotting` module renders every plottable result through one entry point, `plot_result`, returning a `PlotOutput` that wraps a self-contained HTML document: D3.js v7 is vendored offline and inlined, so plots render identically air-gapped, and documents are theme-aware (light/dark). The exported surface is exactly `plot_result`, `PlotOutput`, `save_plot`, and `display_plot`; all other plotting names are internal. A standardized keyword vocabulary (`var`, `shock`, `vars`, `view`, `ncols`, `title`, `save_path`, `history`/`n_history`, `stat`, plus plot-tuning keywords `conf_level`, `level`, `log_scale`, `lags`, `threshold`, `bw`/`n_grid`) carries identical meaning across dispatches, multi-view results switch exhibits with `view=`, and name-or-index selection raises `ArgumentError` on unknown names. Coverage spans unit-root, panel, cointegration, portmanteau, causality, and specification test plots, count/quantile/robust/panel/ARDL and DiD model plots, and a `:stacked` exhibit for Bayesian historical decompositions; spectral-density plots default to a linear scale (`log_scale=true` restores log10). The table shows the exported surface plus representative dispatches; the full dispatch catalog (230 methods across 42 source files) is generated at docs build time from `methods(plot_result)`.
+Static publication export transforms the pure-Julia Scene IR directly into standalone SVG 1.1 XML (`render_svg`), high-resolution PNG byte streams (`render_png`), or vector PDF byte streams (`render_pdf`) without browser, Cairo, Pango, X11, or host font-config dependencies.[^manual-export][^api-plotting] Layout and text wrapping use precomputed DejaVu Sans Unicode advance-width tables for byte-identical cross-platform geometry, while `render_png` and `render_pdf` invoke bundled `resvg_jll` and `svg2pdf_jll` binaries pointed exclusively at vendored `.ttf` font assets (injecting an RFC 2083 `pHYs` physical-resolution chunk with IEEE 802.3 CRC-32 checksum into PNG outputs for exact `dpi` scaling in `[10, 2400]`).[^manual-export]
 
-# Functions
+`save_plot` dispatches by file extension across `.html`/`.htm`, `.svg`, `.png`, and `.pdf` (and `display_plot` opens interactive figures in the system browser), accepting either a single `PlotOutput` or a vector/tuple batch of heterogeneous figures stacked vertically with deduplicated legends and isolated `<defs>` clip/gradient prefixes (`f1_`, `f2_`, ...).[^manual-plotting][^manual-export] Callers can override `theme` (`:default` light paper or `:dark`), `frame` (`:auto`, `:open`, `:box`), `ci_style` (`:auto`, `:band_dashed`, `:band`, `:dashed`, `:whisker`), and `width`/`height` at export time without recomputing or replotting the model; note that manually constructing a `PlotOutput(html)` without a Scene IR (`spec === nothing`) permits HTML export and notebook embedding but throws `ArgumentError` if passed to `render_svg`, `render_png`, or `render_pdf`.[^manual-export]
 
-| Function | Signature | Role |
+# Functions and types
+
+| Symbol | Signature / Definition | Role |
 |---|---|---|
-| [plot_result](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/plotting/irf.jl) | `plot_result(r::ImpulseResponse; var=nothing, shock=nothing, ncols=0, title="", save_path=nothing)` | IRF panels with confidence bands and zero reference |
-| [plot_result](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/plotting/irf.jl) | `plot_result(r::BayesianImpulseResponse; var=nothing, shock=nothing, stat=:median, draws=0, ...)` | Bayesian IRF as nested posterior credible fans |
-| [plot_result](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/plotting/irf.jl) | `plot_result(r::LPImpulseResponse; var=nothing, ncols=0, title="", save_path=nothing)` | LP IRFs with robust confidence bands |
-| [plot_result](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/plotting/timeseries.jl) | `plot_result(d::TimeSeriesData; view=:line, vars=nothing, ...)` | Container views: line, scatter, hist, density, corr, growth, binscatter |
-| [plot_result](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/plotting/teststat.jl) | `plot_result(r::ADFResult; title="", save_path=nothing, level=5)` plus unit-root, panel, cointegration, portmanteau, causality, and specification siblings | Statistic-vs-critical-value bars at the `level`% critical value |
-| [plot_result](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/plotting/hd.jl) | `plot_result(hd::BayesianHistoricalDecomposition; stat=:mean, view=:fan, ...)` | Per-(variable, shock) credible fans, or `view=:stacked` central-estimate bars plus actual-vs-reconstructed |
-| [PlotOutput](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/plotting/types.jl) | `struct PlotOutput` | Self-contained HTML document plus embeddable fragment |
-| [save_plot](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/plotting/render.jl) | `save_plot(p::PlotOutput, path::String)` | Write the HTML visualization to a file |
-| [display_plot](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/13e3522c/src/plotting/render.jl) | `display_plot(p::PlotOutput)` | Open the visualization in the default browser |
+| [PlotOutput](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/plotting/engine/types.jl) | `struct PlotOutput` | Synchronized figure container holding offline D3.js `html::String`, notebook-embeddable `fragment::String`, and pure-Julia Scene IR `spec`. |
+| [plot_result](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/plotting/data/missing_imputation.jl) | `plot_result(result; var=nothing, shock=nothing, vars=nothing, view=..., share_y=..., ncols=0, title="", save_path=nothing) -> PlotOutput` | Unified visualization entry point dispatching across all models, dynamic results, tests, filters, IO objects, diagnostics, and containers (`share_y` defaults vary by type, e.g., `:row` for IRFs; `view` on multi-view types). |
+| [save_plot](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/plotting/engine/render_core.jl) | `save_plot(p_or_plots, path::AbstractString; [title="MacroEconometricModels Plots",] dpi=300, width=0, height=0, theme=:default, frame=:auto, ci_style=:auto, background=nothing) -> String` | Extension-dispatched exporter writing single or vertically stacked batch figures to `.html`, `.htm`, `.svg`, `.png`, or `.pdf` (`title` applies to vector/tuple batches only). |
+| [display_plot](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/plotting/engine/render_core.jl) | `display_plot(p_or_plots[; title="MacroEconometricModels Plots"]) -> String` | Write an interactive D3 HTML page (single figure with no kwargs, or stacked multi-figure batch forwarding `save_plot` kwargs) to a temporary file and launch the system browser. |
+| [render_svg](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/plotting/engine/svg_compose.jl) | `render_svg(p_or_plots; width=0, height=0, theme=:default, frame=:auto, ci_style=:auto) -> String` | Render a `PlotOutput` (or batch) from its pure-Julia Scene IR into a standalone UTF-8 SVG 1.1 XML string (`MIME"image/svg+xml"`). |
+| [render_png](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/plotting/engine/raster.jl) | `render_png(p_or_plots; dpi=300, width=0, height=0, theme=:default, frame=:auto, ci_style=:auto, background=nothing) -> Vector{UInt8}` | Rasterize the pure-Julia SVG via vendored `resvg_jll` and DejaVu Sans fonts with an embedded RFC 2083 `pHYs` DPI chunk (`MIME"image/png"`). |
+| [render_pdf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/plotting/engine/raster.jl) | `render_pdf(p_or_plots; width=0, height=0, theme=:default, frame=:auto, ci_style=:auto) -> Vector{UInt8}` | Convert the pure-Julia SVG into a standalone vector PDF byte stream via bundled `svg2pdf_jll` (`MIME"application/pdf"`). |
+| [forecast_dates](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/plotting/engine/helpers.jl) | `forecast_dates(fc::AbstractForecastResult) -> Union{Nothing,Vector{String}}` | Extract or extrapolate out-of-sample calendar date labels for forecast horizontal axes when source history carries dates. |
+| [groups](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel.jl) | `groups(d::PanelData) -> Vector{String}` | Return ordered cross-sectional entity names (`d.group_names`) for panel indexing and entity-stable categorical series coloring. |
 
 # Examples
 
 ```julia
 using MacroEconometricModels
-fred = load_example(:fred_md)
-Y = to_matrix(apply_tcode(fred[:, ["INDPRO", "CPIAUCSL", "FEDFUNDS"]]))
-Y = Y[all.(isfinite, eachrow(Y)), :]
-m = estimate_var(Y, 4)
-r = irf(m, 20; ci_type=:bootstrap, reps=500)
-p = plot_result(r)
-save_plot(p, "irf_plot.html")
+
+# Interactive D3 PlotOutput + light/dark SVG, 300-DPI PNG, and batch PDF export
+mp = dropna(load_example(:mp_shocks)[:, ["ygap", "infl", "ffr"]])
+var_m = estimate_var(mp, 2)
+ir_res = irf(var_m, 10; ci_method=:bootstrap, n_boot=40, seed=2026)
+
+p_irf = plot_result(ir_res; var="infl", shock="ffr")
+p_io  = plot_result(leontief(load_example(:bea_io)))
+
+svg_dark = render_svg(p_irf; theme=:dark, frame=:box)
+mktempdir() do dir
+    save_plot(p_irf, joinpath(dir, "infl_ffr.png"); dpi=300)
+    save_plot((p_irf, p_io), joinpath(dir, "exhibits.pdf"); width=880)
+end
 ```
 
 # See also
 
-* [Data Management](data.md) - containers and the `:corr`/`:growth` views over them
-* [Shared Kernel](core.md) - IRF/FEVD/HD results that feed the plots
-* [Simulation (DGPs)](dgp.md) - synthetic samples for gallery-style exhibits
-* [Forecast Evaluation](../forecasting/fceval.md) - metric and Theil views of forecast comparisons
-* [Vector Autoregression](../multivariate/var.md) - the canonical plotted model
+* [Publication Tables, Tidy Result Extraction, and Runtime Citations](reporting.md) - companion `report`, `long_table`, and `refs` text/LaTeX/HTML output facade.
+* [Core Type Hierarchy, Error Taxonomy, Serialization, and Reproducibility](core-runtime.md) - `AbstractAnalysisResult` and `AbstractForecastResult` hierarchies consumed by `plot_result` and `forecast_dates`.
+* [Typed Data Containers and Tabular Interoperability](../data/containers.md) - `TimeSeriesData` and `PanelData` (`groups`) trajectory and correlation plots.
+* [Data Diagnostics, Outlier Cleaning, and Missing-Data Imputation](../data/cleaning-imputation.md) - `MissingDiagnostic` and `ImputationResult` visual inspection dispatches on `plot_result`.
+
+[^src-plotting]: MacroEconometricModels.jl src/plotting directory
+[^src-panel-groups]: MacroEconometricModels.jl src/data/panel.jl source
+[^manual-plotting]: Unified Result Plotting manual page
+[^manual-export]: Publication Figure Export manual page
+[^api-plotting]: Graphics Engine API reference

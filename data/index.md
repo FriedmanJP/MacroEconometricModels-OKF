@@ -1,0 +1,7 @@
+# Data Architecture
+
+* [Typed Data Containers and Tabular Interoperability](containers.md) - Observation-major TimeSeriesData, PanelData, and CrossSectionData containers with calendar indexing, immutable column ergonomics, Tables.jl interoperability, and direct estimator dispatch.
+* [Stationarity Codes, Reversible Transforms, and Frequency Alignment](transforms.md) - FRED stationarity transformation codes, composable reversible DataTransform pipelines, multi-variable trend-cycle filter alignment, gap-safe growth and rolling operators, and mixed-frequency aggregation and disaggregation.
+* [Panel and Cross-Section Preprocessing Operators](preprocessing.md) - Longitudinal panel balancing, cross-sectional slicing, multi-axis panel collapse, within/between/FOD projections, Mundlak means, staggered event-time builders, and survey-weighted design-matrix expansions.
+* [Data Diagnostics, Outlier Cleaning, and Missing-Data Imputation](cleaning-imputation.md) - Container validation, robust outlier detection and winsorization, missing-data taxonomy and Little's MCAR test, four-family single imputation, and Rubin-Barnard-Rubin multiple-imputation pooling.
+* [Bundled Benchmark Datasets and Synthetic Data Generators](datasets-dgp.md) - Offline loader for twenty curated macroeconomic, panel, cross-sectional, and input-output datasets alongside reproducible univariate, multivariate, factor, and causal data-generating processes with analytic population truths.
