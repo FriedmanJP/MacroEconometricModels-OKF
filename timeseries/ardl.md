@@ -2,23 +2,23 @@
 type: Feature
 title: "ARDL and Nonlinear ARDL Models"
 description: "Estimate autoregressive distributed lag and partial-sum nonlinear ARDL regressions with common-sample lag selection, delta-method long-run multipliers, Pesaran-Shin-Smith and Narayan bounds tests, symmetry Wald tests, and dynamic multipliers."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/ardl
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/ardl
 tags: [time-series, ardl, nardl, bounds-test, cointegration, error-correction, dynamic-multipliers]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-ardl
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/ardl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/ardl
     title: "MacroEconometricModels.jl src/timeseries/ardl source"
   - id: manual-ardl
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/ardl.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/ardl.md
     title: "Autoregressive Distributed Lag Models manual"
   - id: manual-nardl
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/nardl.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/nardl.md
     title: "Nonlinear ARDL Models manual"
   - id: api-timeseries
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/timeseries.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/timeseries.md
     title: "Univariate Time Series API reference"
 ---
 
@@ -32,19 +32,19 @@ Both `ARDLModel` and `NARDLModel` subtype `StatsAPI.RegressionModel`, accept vec
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [ARDLModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/types.jl) | `ARDLModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` (`y`, `X`, `coef`, `vcov`, `residuals`, `fitted`, `p`, `q`, `case`, `trend`, `ssr`, `sigma2`, `loglik`, `aic`, `bic`, `n`, `K`, `ar_idx`, `x_idx`, `det_idx`, `...`, `longrun`, `omitted`, `dates`) | Fitted single-equation levels `ARDL(p; q_1, ..., q_k)` regression container |
-| [ARDLLongRun](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/types.jl) | `ARDLLongRun{T<:AbstractFloat}` (`theta`, `se`, `denom`, `varnames`) | Long-run level multipliers `theta_j` with delta-method standard errors and `1 - sum(varphi)` denominator |
-| [ARDLBoundsTest](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/types.jl) | `ARDLBoundsTest{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`fstat`, `tstat`, `k`, `case`, `cv_source`, `levels`, `f_lower`, `f_upper`, `t_lower`, `t_upper`, `level`, `f_decision`, `t_decision`, `n`) | Pesaran-Shin-Smith (2001) or Narayan (2005) `I(0)`/`I(1)` bounds cointegration test result |
-| [NARDLModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/types.jl) | `NARDLModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` (`ardl`, `bounds`, `y`, `X`, `Xsplit`, `asym`, `meta`, `k_orig`, `k`, `xnames`, `enames`, `yname`) | Shin-Yu-Greenwood-Nimmo (2014) partial-sum nonlinear ARDL container with enlarged-`k` bounds test |
-| [NARDLSymmetryTest](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/types.jl) | `NARDLSymmetryTest{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`reg_index`, `reg_names`, `lr_stat`, `lr_p_chi2`, `lr_p_f`, `sr_stat`, `sr_p_chi2`, `sr_p_f`, `theta_pos`, `theta_neg`, `df`, `dof_resid`) | Long-run (`theta^+ = theta^-`) and short-run (`sum pi^+ = sum pi^-`) Wald symmetry test result |
-| [NARDLMultipliers](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/types.jl) | `NARDLMultipliers{T<:AbstractFloat}` (`horizons`, `reg_index`, `reg_names`, `m_pos`, `m_neg`, `m_diff`, `m_pos_lo`, `m_pos_hi`, `m_neg_lo`, `m_neg_hi`, `m_diff_lo`, `m_diff_hi`, `theta_pos`, `theta_neg`, `nreps`, `level`, `manifest`) | Cumulative dynamic step multipliers `m^+_h`, `m^-_h`, and `m^+_h - m^-_h` over `0:H` |
-| [estimate_ardl](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/estimation.jl) | `estimate_ardl(y, X; p=:auto, q=:auto, max_p=4, max_q=4, ic=:aic, case=3, xnames=nothing, yname="y", collinearity=:omit, dates=nothing) -> ARDLModel{T}` | Estimate an `ARDL(p; q_1, ..., q_k)` model by OLS with fixed or common-sample IC-selected lags |
-| [long_run](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/estimation.jl) | `long_run(m::Union{ARDLModel,NARDLModel}) -> ARDLLongRun` | Extract equilibrium long-run multipliers and delta-method standard errors |
-| [ecm_form](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/estimation.jl) | `ecm_form(m::ARDLModel) -> NamedTuple` | Return conditional error-correction `(alpha, alpha_se, alpha_t, longrun)` |
-| [test_bounds](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/bounds.jl) | `test_bounds(m::ARDLModel; case=m.case, alpha=0.05, cv_source=:pss) -> ARDLBoundsTest` (also `test_bounds(m::NARDLModel)`) | Run PSS (2001) asymptotic (`:pss`) or Narayan (2005) finite-sample (`:narayan`) bounds cointegration test |
-| [estimate_nardl](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/nardl.jl) | `estimate_nardl(y, X; asymmetric=:all, p=:auto, q=:auto, max_p=4, max_q=4, ic=:aic, case=3, xnames=nothing, yname="y") -> NARDLModel{T}` | Estimate a partial-sum nonlinear ARDL splitting `asymmetric` regressors into `_POS` and `_NEG` levels |
-| [test_symmetry](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/nardl.jl) | `test_symmetry(m::NARDLModel) -> NARDLSymmetryTest` | Compute long-run and short-run Wald symmetry tests (`chi^2(1)` and `F(1, dof_resid)`) |
-| [dynamic_multipliers](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/ardl/nardl.jl) | `dynamic_multipliers(m::NARDLModel, H::Int; bootstrap=true, n_boot=500, conf_level=DEFAULT_CI_MACRO, seed=nothing, rng=Random.default_rng()) -> NARDLMultipliers` | Compute positive, negative, and asymmetry cumulative dynamic multipliers with bootstrap bands |
+| [ARDLModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/types.jl) | `ARDLModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` (`y`, `X`, `coef`, `vcov`, `residuals`, `fitted`, `p`, `q`, `case`, `trend`, `ssr`, `sigma2`, `loglik`, `aic`, `bic`, `n`, `K`, `ar_idx`, `x_idx`, `det_idx`, `...`, `longrun`, `omitted`, `dates`) | Fitted single-equation levels `ARDL(p; q_1, ..., q_k)` regression container |
+| [ARDLLongRun](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/types.jl) | `ARDLLongRun{T<:AbstractFloat}` (`theta`, `se`, `denom`, `varnames`) | Long-run level multipliers `theta_j` with delta-method standard errors and `1 - sum(varphi)` denominator |
+| [ARDLBoundsTest](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/types.jl) | `ARDLBoundsTest{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`fstat`, `tstat`, `k`, `case`, `cv_source`, `levels`, `f_lower`, `f_upper`, `t_lower`, `t_upper`, `level`, `f_decision`, `t_decision`, `n`) | Pesaran-Shin-Smith (2001) or Narayan (2005) `I(0)`/`I(1)` bounds cointegration test result |
+| [NARDLModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/types.jl) | `NARDLModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` (`ardl`, `bounds`, `y`, `X`, `Xsplit`, `asym`, `meta`, `k_orig`, `k`, `xnames`, `enames`, `yname`) | Shin-Yu-Greenwood-Nimmo (2014) partial-sum nonlinear ARDL container with enlarged-`k` bounds test |
+| [NARDLSymmetryTest](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/types.jl) | `NARDLSymmetryTest{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`reg_index`, `reg_names`, `lr_stat`, `lr_p_chi2`, `lr_p_f`, `sr_stat`, `sr_p_chi2`, `sr_p_f`, `theta_pos`, `theta_neg`, `df`, `dof_resid`) | Long-run (`theta^+ = theta^-`) and short-run (`sum pi^+ = sum pi^-`) Wald symmetry test result |
+| [NARDLMultipliers](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/types.jl) | `NARDLMultipliers{T<:AbstractFloat}` (`horizons`, `reg_index`, `reg_names`, `m_pos`, `m_neg`, `m_diff`, `m_pos_lo`, `m_pos_hi`, `m_neg_lo`, `m_neg_hi`, `m_diff_lo`, `m_diff_hi`, `theta_pos`, `theta_neg`, `nreps`, `level`, `manifest`) | Cumulative dynamic step multipliers `m^+_h`, `m^-_h`, and `m^+_h - m^-_h` over `0:H` |
+| [estimate_ardl](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/estimation.jl) | `estimate_ardl(y, X; p=:auto, q=:auto, max_p=4, max_q=4, ic=:aic, case=3, xnames=nothing, yname="y", collinearity=:omit, dates=nothing) -> ARDLModel{T}` | Estimate an `ARDL(p; q_1, ..., q_k)` model by OLS with fixed or common-sample IC-selected lags |
+| [long_run](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/estimation.jl) | `long_run(m::Union{ARDLModel,NARDLModel}) -> ARDLLongRun` | Extract equilibrium long-run multipliers and delta-method standard errors |
+| [ecm_form](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/estimation.jl) | `ecm_form(m::ARDLModel) -> NamedTuple` | Return conditional error-correction `(alpha, alpha_se, alpha_t, longrun)` |
+| [test_bounds](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/bounds.jl) | `test_bounds(m::ARDLModel; case=m.case, alpha=0.05, cv_source=:pss) -> ARDLBoundsTest` (also `test_bounds(m::NARDLModel)`) | Run PSS (2001) asymptotic (`:pss`) or Narayan (2005) finite-sample (`:narayan`) bounds cointegration test |
+| [estimate_nardl](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/nardl.jl) | `estimate_nardl(y, X; asymmetric=:all, p=:auto, q=:auto, max_p=4, max_q=4, ic=:aic, case=3, xnames=nothing, yname="y") -> NARDLModel{T}` | Estimate a partial-sum nonlinear ARDL splitting `asymmetric` regressors into `_POS` and `_NEG` levels |
+| [test_symmetry](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/nardl.jl) | `test_symmetry(m::NARDLModel) -> NARDLSymmetryTest` | Compute long-run and short-run Wald symmetry tests (`chi^2(1)` and `F(1, dof_resid)`) |
+| [dynamic_multipliers](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/ardl/nardl.jl) | `dynamic_multipliers(m::NARDLModel, H::Int; bootstrap=true, n_boot=500, conf_level=DEFAULT_CI_MACRO, seed=nothing, rng=Random.default_rng()) -> NARDLMultipliers` | Compute positive, negative, and asymmetry cumulative dynamic multipliers with bootstrap bands |
 
 # Examples
 

@@ -2,29 +2,29 @@
 type: Feature
 title: "Parameter Stability and Multiple Structural Break Tests"
 description: "Known-date Chow breakpoint and forecast tests, recursive-residual CUSUM and CUSUM-of-squares paths, Andrews and Andrews-Ploberger unknown-break sup/exp/mean-Wald tests, Bai-Perron dynamic-programming multiple break dating, and factor-loading break tests."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/teststat/breaks
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/teststat/breaks
 tags: [hypothesis-testing, structural-breaks, parameter-stability, chow-test, cusum, andrews-ploberger, bai-perron, factor-breaks]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-breaks
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/teststat/breaks
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/teststat/breaks
     title: "MacroEconometricModels.jl src/teststat/breaks source"
   - id: src-stability
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/stability.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/stability.jl
     title: "MacroEconometricModels.jl src/regression/linear/stability.jl source"
   - id: src-teststat-types
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/teststat/types.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/teststat/types.jl
     title: "MacroEconometricModels.jl src/teststat/types.jl source"
   - id: manual-stability
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/teststat/parameter_stability.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/teststat/parameter_stability.md
     title: "Parameter Instability Tests manual"
   - id: manual-bai-perron
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/teststat/multiple_break_dating.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/teststat/multiple_break_dating.md
     title: "Multiple Structural Break Dating manual"
   - id: api-teststat
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/teststat.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/teststat.md
     title: "Hypothesis Testing API reference"
 ---
 
@@ -40,21 +40,21 @@ In large macroeconomic panels modeled via [Static, Dynamic, Generalized, and Qua
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [`StabilityResult`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/types.jl) | `struct StabilityResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` | Recursive-residual stability trajectory (`kind` $\in \{`:cusum`, `:cusumsq`\}$) storing `tindex`, `stat_path`, `upper`/`lower` critical boundaries, `crossed`, `first_crossing`, and `recursive_resid` |
-| [`AndrewsResult`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/teststat/types.jl) | `struct AndrewsResult{T<:AbstractFloat} <: AbstractUnitRootTest` | Unknown single-break result storing `statistic`, Hansen `pvalue`, argmax `break_index` and `break_fraction`, `test_type`, full `stat_sequence`, `trimming`, and optional `dates` |
-| [`BaiPerronResult`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/teststat/types.jl) | `struct BaiPerronResult{T<:AbstractFloat} <: AbstractUnitRootTest` | Multiple-break dating result storing selected `n_breaks`, `break_dates`, `break_cis`, `regime_coefs`/`regime_ses`, `supf_stats`/`supf_pvalues`, `sequential_stats`, and `bic_values`/`lwz_values` |
-| [`FactorBreakResult`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/teststat/types.jl) | `struct FactorBreakResult{T<:AbstractFloat} <: AbstractUnitRootTest` | Factor-loading break test result storing `statistic`, `pvalue`, estimated `break_date`, `method`, `n_factors`, `nobs`, `n_vars`, optional per-series break stats, and `dates` |
+| [`StabilityResult`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/types.jl) | `struct StabilityResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` | Recursive-residual stability trajectory (`kind` $\in \{`:cusum`, `:cusumsq`\}$) storing `tindex`, `stat_path`, `upper`/`lower` critical boundaries, `crossed`, `first_crossing`, and `recursive_resid` |
+| [`AndrewsResult`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/teststat/types.jl) | `struct AndrewsResult{T<:AbstractFloat} <: AbstractUnitRootTest` | Unknown single-break result storing `statistic`, Hansen `pvalue`, argmax `break_index` and `break_fraction`, `test_type`, full `stat_sequence`, `trimming`, and optional `dates` |
+| [`BaiPerronResult`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/teststat/types.jl) | `struct BaiPerronResult{T<:AbstractFloat} <: AbstractUnitRootTest` | Multiple-break dating result storing selected `n_breaks`, `break_dates`, `break_cis`, `regime_coefs`/`regime_ses`, `supf_stats`/`supf_pvalues`, `sequential_stats`, and `bic_values`/`lwz_values` |
+| [`FactorBreakResult`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/teststat/types.jl) | `struct FactorBreakResult{T<:AbstractFloat} <: AbstractUnitRootTest` | Factor-loading break test result storing `statistic`, `pvalue`, estimated `break_date`, `method`, `n_factors`, `nobs`, `n_vars`, optional per-series break stats, and `dates` |
 
 ## Testing functions
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [`test_chow`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/stability.jl) | `test_chow(m::RegModel, break_index; type=:breakpoint, alpha=0.05) -> RegDiagnosticResult{T}` | Chow (1960) known-date structural-change $F$-test (`:breakpoint` for single or vector break dates; `:forecast` for out-of-sample predictive failure) |
-| [`test_cusum`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/stability.jl) | `test_cusum(m::RegModel; alpha=0.05) -> StabilityResult{T}` | Brown-Durbin-Evans cumulative sum of recursive residuals test for systematic parameter drift |
-| [`test_cusumsq`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/stability.jl) | `test_cusumsq(m::RegModel; alpha=0.05) -> StabilityResult{T}` | Brown-Durbin-Evans cumulative sum of squared recursive residuals test for variance or episodic parameter instability |
-| [`test_andrews`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/teststat/breaks/andrews.jl) | `test_andrews(y, X; test=:supwald, trimming=0.15, dates=nothing) -> AndrewsResult{T}` | Unknown single-break parameter instability test (`test` $\in \{`:supwald`, `:suplr`, `:suplm`, `:expwald`, `:explr`, `:explm`, `:meanwald`, `:meanlr`, `:meanlm`\}$) |
-| [`test_bai_perron`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/teststat/breaks/bai_perron.jl) | `test_bai_perron(y, X; max_breaks=5, trimming=0.15, criterion=:bic, conf_level=DEFAULT_CI_MACRO, dates=nothing) -> BaiPerronResult{T}` | Globally optimal dynamic-programming multiple structural break estimation and testing (`criterion` $\in \{`:bic`, `:lwz`\}$) |
-| [`test_factor_break`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/teststat/breaks/factor_break.jl) | `test_factor_break(X, r; method=:breitung_eickmeier, dates=nothing, kwargs...)` (also `(fm::FactorModel; ...)` and `(X; method=:chen_dolado_gonzalo, ...)`) | Test factor-loading stability in high-dimensional panels via `:breitung_eickmeier`, `:chen_dolado_gonzalo`, or `:han_inoue` |
+| [`test_chow`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/stability.jl) | `test_chow(m::RegModel, break_index; type=:breakpoint, alpha=0.05) -> RegDiagnosticResult{T}` | Chow (1960) known-date structural-change $F$-test (`:breakpoint` for single or vector break dates; `:forecast` for out-of-sample predictive failure) |
+| [`test_cusum`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/stability.jl) | `test_cusum(m::RegModel; alpha=0.05) -> StabilityResult{T}` | Brown-Durbin-Evans cumulative sum of recursive residuals test for systematic parameter drift |
+| [`test_cusumsq`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/stability.jl) | `test_cusumsq(m::RegModel; alpha=0.05) -> StabilityResult{T}` | Brown-Durbin-Evans cumulative sum of squared recursive residuals test for variance or episodic parameter instability |
+| [`test_andrews`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/teststat/breaks/andrews.jl) | `test_andrews(y, X; test=:supwald, trimming=0.15, dates=nothing) -> AndrewsResult{T}` | Unknown single-break parameter instability test (`test` $\in \{`:supwald`, `:suplr`, `:suplm`, `:expwald`, `:explr`, `:explm`, `:meanwald`, `:meanlr`, `:meanlm`\}$) |
+| [`test_bai_perron`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/teststat/breaks/bai_perron.jl) | `test_bai_perron(y, X; max_breaks=5, trimming=0.15, criterion=:bic, conf_level=DEFAULT_CI_MACRO, dates=nothing) -> BaiPerronResult{T}` | Globally optimal dynamic-programming multiple structural break estimation and testing (`criterion` $\in \{`:bic`, `:lwz`\}$) |
+| [`test_factor_break`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/teststat/breaks/factor_break.jl) | `test_factor_break(X, r; method=:breitung_eickmeier, dates=nothing, kwargs...)` (also `(fm::FactorModel; ...)` and `(X; method=:chen_dolado_gonzalo, ...)`) | Test factor-loading stability in high-dimensional panels via `:breitung_eickmeier`, `:chen_dolado_gonzalo`, or `:han_inoue` |
 
 # Examples
 

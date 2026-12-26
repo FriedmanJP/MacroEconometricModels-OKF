@@ -2,23 +2,23 @@
 type: Feature
 title: "Perpetual-Youth and Finite-Cohort Life-Cycle OLG Models"
 description: "Discrete-time Blanchard perpetual-youth overlapping-generations saddle-path and New Keynesian solvers alongside finite-cohort Auerbach-Kotlikoff-Huggett life-cycle backward-EGM and demographic transition models."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/structural/olg
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/structural/olg
 tags: [olg, overlapping-generations, blanchard, lifecycle, social-security, demographics]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-olg
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/structural/olg
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/structural/olg
     title: "MacroEconometricModels.jl src/structural/olg source"
   - id: manual-perpetual-youth
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/structural/perpetual_youth_olg.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/structural/perpetual_youth_olg.md
     title: "Perpetual-Youth OLG Models manual"
   - id: manual-lifecycle-olg
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/structural/lifecycle_olg.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/structural/lifecycle_olg.md
     title: "Finite-Cohort Life-Cycle OLG manual"
   - id: api-structural
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/structural.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/structural.md
     title: "Structural Macroeconomics API reference"
 ---
 
@@ -34,27 +34,27 @@ When constructing idiosyncratic productivity chains for finite-cohort models, us
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [BlanchardOLG](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/blanchard.jl) | `BlanchardOLG(; alpha=0.36, beta=0.96, delta=0.08, gamma=0.98, Z=1.0, b=0.0)` | Discrete-time Blanchard (1985) perpetual-youth model parameters with survival probability `gamma ∈ (0, 1]` and public debt `b`. |
-| [BlanchardOLGSteadyState](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/blanchard.jl) | `BlanchardOLGSteadyState{T<:AbstractFloat} <: AbstractSteadyState` | Stationary perpetual-youth general equilibrium storing `(k, C, r, w, H, mpc, b, converged)`. |
-| [BlanchardOLGSolution](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/blanchard.jl) | `BlanchardOLGSolution{T<:AbstractFloat}` | Local 2×2 `(k, C)` saddle-path linearization storing transition matrix `M`, `eigenvalues`, `stable_eig`, and `policy_slope`. |
-| [blanchard_steady_state](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/blanchard.jl) | `blanchard_steady_state(m::BlanchardOLG; tol=1e-10, max_iter=200) -> BlanchardOLGSteadyState` | Compute stationary capital and consumption by bisecting on `k` (recovering the analytical Ramsey steady state when `gamma == 1`). |
-| [blanchard_solve](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/blanchard.jl) | `blanchard_solve(m::BlanchardOLG, ss=blanchard_steady_state(m)) -> BlanchardOLGSolution` | Linearize the aggregate `(k, C)` perpetual-youth system around `ss` and verify saddle-path determinacy. |
-| [blanchard_transition](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/blanchard.jl) | `blanchard_transition(m::BlanchardOLG, sol::BlanchardOLGSolution, k0; H=50) -> NamedTuple` | Simulate `H + 1` periods of transitional `(k, C, r, w)` dynamics from initial capital `k0` along the stable saddle arm. |
-| [blanchard_nk_spec](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/blanchard.jl) | `blanchard_nk_spec(m::BlanchardOLG; rho_z=0, sigma_z=0, kappa=0.1, phi_pi=1.5, phi_y=0.125, rho_i=0, sigma_i=0, omega=0) -> Economy` | Construct a pure-IR `Economy` coupling the perpetual-youth OLG core with a New Keynesian Phillips curve, Taylor rule, and Fisher equation. |
+| [BlanchardOLG](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/blanchard.jl) | `BlanchardOLG(; alpha=0.36, beta=0.96, delta=0.08, gamma=0.98, Z=1.0, b=0.0)` | Discrete-time Blanchard (1985) perpetual-youth model parameters with survival probability `gamma ∈ (0, 1]` and public debt `b`. |
+| [BlanchardOLGSteadyState](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/blanchard.jl) | `BlanchardOLGSteadyState{T<:AbstractFloat} <: AbstractSteadyState` | Stationary perpetual-youth general equilibrium storing `(k, C, r, w, H, mpc, b, converged)`. |
+| [BlanchardOLGSolution](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/blanchard.jl) | `BlanchardOLGSolution{T<:AbstractFloat}` | Local 2×2 `(k, C)` saddle-path linearization storing transition matrix `M`, `eigenvalues`, `stable_eig`, and `policy_slope`. |
+| [blanchard_steady_state](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/blanchard.jl) | `blanchard_steady_state(m::BlanchardOLG; tol=1e-10, max_iter=200) -> BlanchardOLGSteadyState` | Compute stationary capital and consumption by bisecting on `k` (recovering the analytical Ramsey steady state when `gamma == 1`). |
+| [blanchard_solve](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/blanchard.jl) | `blanchard_solve(m::BlanchardOLG, ss=blanchard_steady_state(m)) -> BlanchardOLGSolution` | Linearize the aggregate `(k, C)` perpetual-youth system around `ss` and verify saddle-path determinacy. |
+| [blanchard_transition](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/blanchard.jl) | `blanchard_transition(m::BlanchardOLG, sol::BlanchardOLGSolution, k0; H=50) -> NamedTuple` | Simulate `H + 1` periods of transitional `(k, C, r, w)` dynamics from initial capital `k0` along the stable saddle arm. |
+| [blanchard_nk_spec](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/blanchard.jl) | `blanchard_nk_spec(m::BlanchardOLG; rho_z=0, sigma_z=0, kappa=0.1, phi_pi=1.5, phi_y=0.125, rho_i=0, sigma_i=0, omega=0) -> Economy` | Construct a pure-IR `Economy` coupling the perpetual-youth OLG core with a New Keynesian Phillips curve, Taylor rule, and Fisher equation. |
 
 ## Finite-cohort life-cycle OLG
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [LifeCycleOLG](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/lifecycle.jl) | `LifeCycleOLG(; J=60, J_retire=45, survival=0.99, earnings=nothing, income=lifecycle_income(0.95, 0.2, 5), a_max=60.0, n_a=200, beta=0.97, sigma=2.0, alpha=0.36, delta=0.06, Z=1.0, n_pop=0.0, replacement=0.4, credit_limit=0.0, annuities=true, grid_type=:double_exp)` | Quantitative `J`-cohort overlapping-generations model with age-specific mortality, retirement, PAYG pensions, and idiosyncratic risk. |
-| [LifeCycleSteadyState](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/lifecycle.jl) | `LifeCycleSteadyState{T<:AbstractFloat} <: AbstractSteadyState` | Stationary life-cycle OLG equilibrium storing factor prices `(r, w)`, `(K, L, Y)`, payroll tax `tau`, `pension`, bequest `transfer`, `(c_policy, a_policy)`, 3D `dist`, `cohort_mass`, and age profiles. |
-| [LifeCycleTransition](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/lifecycle.jl) | `LifeCycleTransition{T<:AbstractFloat}` | Deterministic `H + 1`-period perfect-foresight `(K, r, w, Y, C, Z, pension, transfer, tau)` transition path with `converged`, `iterations`, and terminal `ss`. |
-| [lifecycle_survival](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/lifecycle.jl) | `lifecycle_survival(J::Int; age0=21, makeham=0.0002, gompertz=2.7e-5, growth=0.095) -> Vector{Float64}` | Generate a `J`-cohort Gompertz-Makeham conditional survival schedule `s_j` starting at `age0` with terminal `s_J = 0`. |
-| [lifecycle_income](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/lifecycle.jl) | `lifecycle_income(rho::Real, sigma::Real, n::Int; method=:rouwenhorst) -> IncomeProcess` | Discretize log-AR(1) labor productivity via `:rouwenhorst` or `:tauchen` and return a level-normalized chain with `E[e] = 1`. |
-| [lifecycle_policies](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/lifecycle.jl) | `lifecycle_policies(m::LifeCycleOLG, r, w; tau=0.0, pension=0.0, transfer=0.0) -> (c_pol, a_pol)` | Solve cohort consumption and savings policies `(n_a × n_e × J)` by backward induction from terminal age `J` to age `1` via EGM. |
-| [lifecycle_distribution](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/lifecycle.jl) | `lifecycle_distribution(m::LifeCycleOLG, a_pol; initial_assets=0.0) -> Array{T,3}` | Propagate newborn cohorts forward across ages `1:J` using Young linear lottery weights weighted by stationary cohort masses. |
-| [lifecycle_steady_state](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/lifecycle.jl) | `lifecycle_steady_state(m::LifeCycleOLG; r_bounds=(-0.02, 0.10), tol=1e-6, max_iter=60, bequest_iter=50, verbose=false) -> LifeCycleSteadyState` | Solve stationary general equilibrium by bisecting on `r` while balancing PAYG pensions and accidental-bequest transfers. |
-| [lifecycle_transition](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/structural/olg/lifecycle.jl) | `lifecycle_transition(m::LifeCycleOLG, k0; Z_path=nothing, H=80, ss=nothing, tol=1e-5, max_iter=80, damping=0.5, verbose=false) -> LifeCycleTransition` | Compute deterministic perfect-foresight transitional dynamics from initial capital `k0` (also accepts `(m, Z_path; k0=nothing, ...)`). |
+| [LifeCycleOLG](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/lifecycle.jl) | `LifeCycleOLG(; J=60, J_retire=45, survival=0.99, earnings=nothing, income=lifecycle_income(0.95, 0.2, 5), a_max=60.0, n_a=200, beta=0.97, sigma=2.0, alpha=0.36, delta=0.06, Z=1.0, n_pop=0.0, replacement=0.4, credit_limit=0.0, annuities=true, grid_type=:double_exp)` | Quantitative `J`-cohort overlapping-generations model with age-specific mortality, retirement, PAYG pensions, and idiosyncratic risk. |
+| [LifeCycleSteadyState](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/lifecycle.jl) | `LifeCycleSteadyState{T<:AbstractFloat} <: AbstractSteadyState` | Stationary life-cycle OLG equilibrium storing factor prices `(r, w)`, `(K, L, Y)`, payroll tax `tau`, `pension`, bequest `transfer`, `(c_policy, a_policy)`, 3D `dist`, `cohort_mass`, and age profiles. |
+| [LifeCycleTransition](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/lifecycle.jl) | `LifeCycleTransition{T<:AbstractFloat}` | Deterministic `H + 1`-period perfect-foresight `(K, r, w, Y, C, Z, pension, transfer, tau)` transition path with `converged`, `iterations`, and terminal `ss`. |
+| [lifecycle_survival](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/lifecycle.jl) | `lifecycle_survival(J::Int; age0=21, makeham=0.0002, gompertz=2.7e-5, growth=0.095) -> Vector{Float64}` | Generate a `J`-cohort Gompertz-Makeham conditional survival schedule `s_j` starting at `age0` with terminal `s_J = 0`. |
+| [lifecycle_income](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/lifecycle.jl) | `lifecycle_income(rho::Real, sigma::Real, n::Int; method=:rouwenhorst) -> IncomeProcess` | Discretize log-AR(1) labor productivity via `:rouwenhorst` or `:tauchen` and return a level-normalized chain with `E[e] = 1`. |
+| [lifecycle_policies](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/lifecycle.jl) | `lifecycle_policies(m::LifeCycleOLG, r, w; tau=0.0, pension=0.0, transfer=0.0) -> (c_pol, a_pol)` | Solve cohort consumption and savings policies `(n_a × n_e × J)` by backward induction from terminal age `J` to age `1` via EGM. |
+| [lifecycle_distribution](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/lifecycle.jl) | `lifecycle_distribution(m::LifeCycleOLG, a_pol; initial_assets=0.0) -> Array{T,3}` | Propagate newborn cohorts forward across ages `1:J` using Young linear lottery weights weighted by stationary cohort masses. |
+| [lifecycle_steady_state](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/lifecycle.jl) | `lifecycle_steady_state(m::LifeCycleOLG; r_bounds=(-0.02, 0.10), tol=1e-6, max_iter=60, bequest_iter=50, verbose=false) -> LifeCycleSteadyState` | Solve stationary general equilibrium by bisecting on `r` while balancing PAYG pensions and accidental-bequest transfers. |
+| [lifecycle_transition](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/olg/lifecycle.jl) | `lifecycle_transition(m::LifeCycleOLG, k0; Z_path=nothing, H=80, ss=nothing, tol=1e-5, max_iter=80, damping=0.5, verbose=false) -> LifeCycleTransition` | Compute deterministic perfect-foresight transitional dynamics from initial capital `k0` (also accepts `(m, Z_path; k0=nothing, ...)`). |
 
 # Examples
 

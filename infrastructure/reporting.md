@@ -2,29 +2,29 @@
 type: Feature
 title: "Publication Tables, Tidy Result Extraction, and Runtime Citations"
 description: "Task-scoped text, LaTeX, and HTML estimation reporting, domain-adaptive confidence conventions, unrounded coefficient and long-format Tables.jl extraction, RFC-4180 CSV export, and runtime AEA/BibTeX citations."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/reporting
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/reporting
 tags: [infrastructure, reporting, latex, html, tables-jl, csv, citations, bibtex]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-reporting
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/reporting
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/reporting
     title: "MacroEconometricModels.jl src/reporting directory"
   - id: src-ci-defaults
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/core/ci_defaults.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/core/ci_defaults.jl
     title: "MacroEconometricModels.jl src/core/ci_defaults.jl source"
   - id: manual-est-report
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/infrastructure/estimation_reporting.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/infrastructure/estimation_reporting.md
     title: "Formatted Estimation Tables manual page"
   - id: manual-tidy-tables
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/infrastructure/tidy_result_tables.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/infrastructure/tidy_result_tables.md
     title: "Result Table Extraction manual page"
   - id: manual-citations
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/infrastructure/runtime_citations.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/infrastructure/runtime_citations.md
     title: "Runtime Method Citations manual page"
   - id: api-reporting
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/reporting.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/reporting.md
     title: "Publication Reporting API reference"
 ---
 
@@ -40,27 +40,27 @@ Academic attribution is built directly into the runtime through `refs([io::IO], 
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [DEFAULT_CI_MACRO](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/core/ci_defaults.jl) | `const DEFAULT_CI_MACRO = 0.68` | Default 68% confidence/credible coverage for macroeconomic, time-series, VAR, dynamic, Bayesian, and structural results. |
-| [DEFAULT_CI_MICRO](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/core/ci_defaults.jl) | `const DEFAULT_CI_MICRO = 0.90` | Default 90% confidence coverage for cross-sectional, discrete-choice, count, panel, GMM, and causal results. |
-| [DEFAULT_QUANTILES_MACRO](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/core/ci_defaults.jl) | `const DEFAULT_QUANTILES_MACRO = [0.16, 0.5, 0.84]` | Default posterior summary quantile vector matching 68% macroeconomic credible intervals. |
-| [DEFAULT_QUANTILES_MICRO](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/core/ci_defaults.jl) | `const DEFAULT_QUANTILES_MICRO = [0.05, 0.5, 0.95]` | Default posterior/quantile summary vector matching 90% microeconometric confidence intervals. |
-| [default_ci_level](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/core/ci_defaults.jl) | `default_ci_level(m) -> Float64` | Resolve the domain-appropriate or estimation-stored default confidence level for model or result `m`. |
-| [get_display_backend](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/reporting/display.jl) | `get_display_backend() -> Symbol` | Return the active task-scoped or process-wide table backend (`:text`, `:latex`, or `:html`). |
-| [set_display_backend](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/reporting/display.jl) | `set_display_backend(backend::Symbol) -> Symbol` | Set the process-wide default display backend to `:text`, `:latex`, or `:html`. |
-| [with_display_backend](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/reporting/display.jl) | `with_display_backend(f, backend::Symbol)` | Execute `f()` with a task-scoped `Base.ScopedValues` display backend override (`:text`, `:latex`, or `:html`). |
+| [DEFAULT_CI_MACRO](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/core/ci_defaults.jl) | `const DEFAULT_CI_MACRO = 0.68` | Default 68% confidence/credible coverage for macroeconomic, time-series, VAR, dynamic, Bayesian, and structural results. |
+| [DEFAULT_CI_MICRO](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/core/ci_defaults.jl) | `const DEFAULT_CI_MICRO = 0.90` | Default 90% confidence coverage for cross-sectional, discrete-choice, count, panel, GMM, and causal results. |
+| [DEFAULT_QUANTILES_MACRO](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/core/ci_defaults.jl) | `const DEFAULT_QUANTILES_MACRO = [0.16, 0.5, 0.84]` | Default posterior summary quantile vector matching 68% macroeconomic credible intervals. |
+| [DEFAULT_QUANTILES_MICRO](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/core/ci_defaults.jl) | `const DEFAULT_QUANTILES_MICRO = [0.05, 0.5, 0.95]` | Default posterior/quantile summary vector matching 90% microeconometric confidence intervals. |
+| [default_ci_level](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/core/ci_defaults.jl) | `default_ci_level(m) -> Float64` | Resolve the domain-appropriate or estimation-stored default confidence level for model or result `m`. |
+| [get_display_backend](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/reporting/display.jl) | `get_display_backend() -> Symbol` | Return the active task-scoped or process-wide table backend (`:text`, `:latex`, or `:html`). |
+| [set_display_backend](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/reporting/display.jl) | `set_display_backend(backend::Symbol) -> Symbol` | Set the process-wide default display backend to `:text`, `:latex`, or `:html`. |
+| [with_display_backend](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/reporting/display.jl) | `with_display_backend(f, backend::Symbol)` | Execute `f()` with a task-scoped `Base.ScopedValues` display backend override (`:text`, `:latex`, or `:html`). |
 
 ## Publication reporting, tidy extraction, CSV export, and runtime citations
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [report](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/reporting/summary.jl) | `report([io::IO,] x[; conf_level=default_ci_level(x), repro=false]) -> Nothing` | Render formatted terminal, LaTeX `booktabs`, or HTML summary tables (`conf_level` and `repro` apply on supporting result types, e.g., `repro=true` on manifest-bearing results). |
-| [refs](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/reporting/summary_refs.jl) | `refs([io::IO,] x_or_symbol; format=get_display_backend()) -> Nothing` | Emit variant-aware AEA `:text`, `:latex`, `:bibtex`, or `:html` bibliographic citations for any model, dataset, or method symbol. |
-| [coef_table](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/reporting/tables_reg.jl) | `coef_table(m; conf_level=default_ci_level(m)) -> NamedTuple` | Extract unrounded `Float64` parameter estimates, standard errors, statistics, p-values, and CIs as a `Tables.jl` column table. |
-| [long_table](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/reporting/tables_reg.jl) | `long_table(result) -> DataFrame` | Flatten dynamic arrays (IRF, FEVD, HD, forecasts, marginal effects, factor grids) into tidy coordinate-indexed `DataFrame`s. |
-| [write_csv](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/reporting/tables_reg.jl) | `write_csv(result, path::AbstractString) -> String` | Serialize any `Tables.jl` source or `long_table`-compatible result to RFC-4180 CSV using pure Julia `Base` I/O. |
-| [point_estimate](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/reporting/summary.jl) | `point_estimate(result::AbstractAnalysisResult)` | Return the central point-estimate array or vector from any `AbstractAnalysisResult` subtype. |
-| [has_uncertainty](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/reporting/summary.jl) | `has_uncertainty(result::AbstractAnalysisResult) -> Bool` | Return `true` when `result` carries asymptotic, bootstrap, or posterior credible uncertainty bounds. |
-| [uncertainty_bounds](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/reporting/summary.jl) | `uncertainty_bounds(result::AbstractAnalysisResult[; conf_level=DEFAULT_CI_MACRO]) -> Union{Nothing,Tuple}` | Return `(lower, upper)` uncertainty bound arrays matching `point_estimate(result)`, or `nothing` when `has_uncertainty` is `false` (`conf_level` accepted on demand-computed posteriors such as `DSGEVARPosterior`). |
+| [report](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/reporting/summary.jl) | `report([io::IO,] x[; conf_level=default_ci_level(x), repro=false]) -> Nothing` | Render formatted terminal, LaTeX `booktabs`, or HTML summary tables (`conf_level` and `repro` apply on supporting result types, e.g., `repro=true` on manifest-bearing results). |
+| [refs](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/reporting/summary_refs.jl) | `refs([io::IO,] x_or_symbol; format=get_display_backend()) -> Nothing` | Emit variant-aware AEA `:text`, `:latex`, `:bibtex`, or `:html` bibliographic citations for any model, dataset, or method symbol. |
+| [coef_table](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/reporting/tables_reg.jl) | `coef_table(m; conf_level=default_ci_level(m)) -> NamedTuple` | Extract unrounded `Float64` parameter estimates, standard errors, statistics, p-values, and CIs as a `Tables.jl` column table. |
+| [long_table](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/reporting/tables_reg.jl) | `long_table(result) -> DataFrame` | Flatten dynamic arrays (IRF, FEVD, HD, forecasts, marginal effects, factor grids) into tidy coordinate-indexed `DataFrame`s. |
+| [write_csv](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/reporting/tables_reg.jl) | `write_csv(result, path::AbstractString) -> String` | Serialize any `Tables.jl` source or `long_table`-compatible result to RFC-4180 CSV using pure Julia `Base` I/O. |
+| [point_estimate](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/reporting/summary.jl) | `point_estimate(result::AbstractAnalysisResult)` | Return the central point-estimate array or vector from any `AbstractAnalysisResult` subtype. |
+| [has_uncertainty](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/reporting/summary.jl) | `has_uncertainty(result::AbstractAnalysisResult) -> Bool` | Return `true` when `result` carries asymptotic, bootstrap, or posterior credible uncertainty bounds. |
+| [uncertainty_bounds](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/reporting/summary.jl) | `uncertainty_bounds(result::AbstractAnalysisResult[; conf_level=DEFAULT_CI_MACRO]) -> Union{Nothing,Tuple}` | Return `(lower, upper)` uncertainty bound arrays matching `point_estimate(result)`, or `nothing` when `has_uncertainty` is `false` (`conf_level` accepted on demand-computed posteriors such as `DSGEVARPosterior`). |
 
 # Examples
 

@@ -2,26 +2,26 @@
 type: Feature
 title: "Censored, Truncated, and Count Data Regression"
 description: "Type-I censored Tobit and Hausman-Wise truncated-normal regression with McDonald-Moffitt marginal effects, alongside Poisson pseudo-MLE and Negative Binomial 2 count models with overdispersion tests and incidence rate ratios."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/regression/ldv
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/regression/ldv
 tags: [regression, tobit, censored-regression, truncated-regression, poisson, negative-binomial, count-data, overdispersion, marginal-effects]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-ldv
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/regression/ldv
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/regression/ldv
     title: "MacroEconometricModels.jl src/regression/ldv source"
   - id: manual-censored
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/censored_regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/censored_regression.md
     title: "Censored Regression Models manual"
   - id: manual-truncated
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/truncated_regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/truncated_regression.md
     title: "Truncated Regression Models manual"
   - id: manual-count
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/count_regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/count_regression.md
     title: "Count Data Regression manual"
   - id: api-regression
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/regression.md
     title: "Regression Econometrics API reference"
 ---
 
@@ -37,26 +37,26 @@ The generic `marginal_effects` function computes delta-method partial effects ac
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [`TobitModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/tobit.jl) | `struct TobitModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Type-I censored regression model storing `beta`, `sigma`, `vcov_mat`, `sigma_se`, `lower`, `upper`, left/right censoring counts, `fitted`, `residuals`, and `loglik` |
-| [`TruncRegModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/tobit.jl) | `struct TruncRegModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Hausman-Wise truncated-normal regression model storing `beta`, `sigma`, `vcov_mat`, `sigma_se`, truncation bounds `lower`/`upper`, `n_truncated` (observed count inside `(lower, upper)`), and `loglik` |
-| [`PoissonModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/count.jl) | `struct PoissonModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Log-link Poisson QMLE model storing `beta`, `vcov_mat`, signed-root deviance `residuals`, `fitted` means $\hat{\mu}_i$, optional `offset`, `deviance`, `null_deviance`, and `pseudo_r2` |
-| [`NegBinModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/count.jl) | `struct NegBinModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Negative Binomial 2 ($\mu + \alpha\mu^2$) model storing `beta`, overdispersion `alpha`, `vcov_mat`, `alpha_se`, deviance `residuals`, `fitted`, `offset`, `deviance`, and `null_deviance` |
-| [`DispersionTest`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/count.jl) | `struct DispersionTest{T<:AbstractFloat} <: StatsAPI.HypothesisTest` | Cameron-Trivedi auxiliary equidispersion test result storing quadratic `nb2` and linear `nb1` `(alpha, se, t_stat, p_value)` named tuples (two-sided `p_value`; halve for one-sided) and sample size `n` |
+| [`TobitModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/tobit.jl) | `struct TobitModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Type-I censored regression model storing `beta`, `sigma`, `vcov_mat`, `sigma_se`, `lower`, `upper`, left/right censoring counts, `fitted`, `residuals`, and `loglik` |
+| [`TruncRegModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/tobit.jl) | `struct TruncRegModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Hausman-Wise truncated-normal regression model storing `beta`, `sigma`, `vcov_mat`, `sigma_se`, truncation bounds `lower`/`upper`, `n_truncated` (observed count inside `(lower, upper)`), and `loglik` |
+| [`PoissonModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/count.jl) | `struct PoissonModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Log-link Poisson QMLE model storing `beta`, `vcov_mat`, signed-root deviance `residuals`, `fitted` means $\hat{\mu}_i$, optional `offset`, `deviance`, `null_deviance`, and `pseudo_r2` |
+| [`NegBinModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/count.jl) | `struct NegBinModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Negative Binomial 2 ($\mu + \alpha\mu^2$) model storing `beta`, overdispersion `alpha`, `vcov_mat`, `alpha_se`, deviance `residuals`, `fitted`, `offset`, `deviance`, and `null_deviance` |
+| [`DispersionTest`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/count.jl) | `struct DispersionTest{T<:AbstractFloat} <: StatsAPI.HypothesisTest` | Cameron-Trivedi auxiliary equidispersion test result storing quadratic `nb2` and linear `nb1` `(alpha, se, t_stat, p_value)` named tuples (two-sided `p_value`; halve for one-sided) and sample size `n` |
 
 ## Estimation, post-estimation, and `StatsAPI` functions
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [`estimate_tobit`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/tobit.jl) | `estimate_tobit(y, X; lower=0.0, upper=Inf, dist=:normal, cov_type=:mle, clusters=nothing, varnames=nothing, max_iter=1000, tol=default_abstol(T), depvar="y") -> TobitModel{T}` | Estimate left-, right-, or two-sided Type-I censored Tobit regression (`dist` $\in \{`:normal`, `:logistic`, `:extreme_value`\}$; also dispatches on `CrossSectionData`) |
-| [`estimate_truncreg`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/tobit.jl) | `estimate_truncreg(y, X; lower=0.0, upper=Inf, cov_type=:mle, clusters=nothing, varnames=nothing, max_iter=1000, tol=default_abstol(T), depvar="y") -> TruncRegModel{T}` | Estimate truncated-normal regression by MLE on observations strictly inside `(lower, upper)` (also dispatches on `CrossSectionData`) |
-| [`estimate_poisson`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/count.jl) | `estimate_poisson(y, X; offset=nothing, exposure=nothing, cov_type=:hc0, varnames=nothing, clusters=nothing, max_iter=100, tol=default_abstol(T), depvar="y") -> PoissonModel{T}` | Estimate log-link Poisson QMLE via IRLS with optional `offset` or rate `exposure` ($\log \text{exposure}$) and robust `:hc0` default covariance (also dispatches on `CrossSectionData`) |
-| [`estimate_negbin`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/count.jl) | `estimate_negbin(y, X; offset=nothing, exposure=nothing, cov_type=:mle, clusters=nothing, varnames=nothing, max_iter=1000, tol=default_abstol(T), depvar="y") -> NegBinModel{T}` | Estimate Negative Binomial 2 count regression jointly in $(\beta, \log \alpha)$ by MLE (also dispatches on `CrossSectionData`) |
-| [`test_dispersion`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/count.jl) | `test_dispersion(m::PoissonModel) -> DispersionTest{T}` | Test Poisson equidispersion ($H_0: \alpha = 0$) against NB2 ($\mu + \alpha\mu^2$) and NB1 ($\mu + \alpha\mu$) overdispersion |
-| [`incidence_rate_ratio`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/count.jl) | `incidence_rate_ratio(m::Union{PoissonModel,NegBinModel}; conf_level=DEFAULT_CI_MICRO) -> OddsRatio{T}` | Compute exponentiated incidence rate ratios $\mathrm{IRR}_j = \exp(\hat{\beta}_j)$ with delta-method standard errors and log-scale confidence intervals |
-| [`marginal_effects`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/count.jl) | `marginal_effects(m; conf_level=DEFAULT_CI_MICRO, ...)` (`type=:ame`, `target=:unconditional` on `TobitModel`; `n_quadrature=12` on panel choice) | Compute delta-method marginal effects (`MarginalEffects` or `MultinomialMarginalEffects`) across binary, ordered, multinomial, Tobit, count, and panel logit/probit models |
-| [`deviance`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/count.jl) | `deviance(m::Union{PoissonModel,NegBinModel}) -> T` | Re-exported `StatsAPI.deviance` returning goodness-of-fit deviance $2(\ell_{\mathrm{sat}} - \ell(\hat{\beta}))$ |
-| [`nulldeviance`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/count.jl) | `nulldeviance(m::Union{PoissonModel,NegBinModel}) -> T` | Re-exported `StatsAPI.nulldeviance` returning intercept-only null model deviance |
-| [`nullloglikelihood`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/ldv/count.jl) | `nullloglikelihood(m::StatsAPI.RegressionModel) -> T` | Re-exported `StatsAPI.nullloglikelihood` returning intercept-only null log-likelihood across count and discrete-choice models |
+| [`estimate_tobit`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/tobit.jl) | `estimate_tobit(y, X; lower=0.0, upper=Inf, dist=:normal, cov_type=:mle, clusters=nothing, varnames=nothing, max_iter=1000, tol=default_abstol(T), depvar="y") -> TobitModel{T}` | Estimate left-, right-, or two-sided Type-I censored Tobit regression (`dist` $\in \{`:normal`, `:logistic`, `:extreme_value`\}$; also dispatches on `CrossSectionData`) |
+| [`estimate_truncreg`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/tobit.jl) | `estimate_truncreg(y, X; lower=0.0, upper=Inf, cov_type=:mle, clusters=nothing, varnames=nothing, max_iter=1000, tol=default_abstol(T), depvar="y") -> TruncRegModel{T}` | Estimate truncated-normal regression by MLE on observations strictly inside `(lower, upper)` (also dispatches on `CrossSectionData`) |
+| [`estimate_poisson`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/count.jl) | `estimate_poisson(y, X; offset=nothing, exposure=nothing, cov_type=:hc0, varnames=nothing, clusters=nothing, max_iter=100, tol=default_abstol(T), depvar="y") -> PoissonModel{T}` | Estimate log-link Poisson QMLE via IRLS with optional `offset` or rate `exposure` ($\log \text{exposure}$) and robust `:hc0` default covariance (also dispatches on `CrossSectionData`) |
+| [`estimate_negbin`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/count.jl) | `estimate_negbin(y, X; offset=nothing, exposure=nothing, cov_type=:mle, clusters=nothing, varnames=nothing, max_iter=1000, tol=default_abstol(T), depvar="y") -> NegBinModel{T}` | Estimate Negative Binomial 2 count regression jointly in $(\beta, \log \alpha)$ by MLE (also dispatches on `CrossSectionData`) |
+| [`test_dispersion`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/count.jl) | `test_dispersion(m::PoissonModel) -> DispersionTest{T}` | Test Poisson equidispersion ($H_0: \alpha = 0$) against NB2 ($\mu + \alpha\mu^2$) and NB1 ($\mu + \alpha\mu$) overdispersion |
+| [`incidence_rate_ratio`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/count.jl) | `incidence_rate_ratio(m::Union{PoissonModel,NegBinModel}; conf_level=DEFAULT_CI_MICRO) -> OddsRatio{T}` | Compute exponentiated incidence rate ratios $\mathrm{IRR}_j = \exp(\hat{\beta}_j)$ with delta-method standard errors and log-scale confidence intervals |
+| [`marginal_effects`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/count.jl) | `marginal_effects(m; conf_level=DEFAULT_CI_MICRO, ...)` (`type=:ame`, `target=:unconditional` on `TobitModel`; `n_quadrature=12` on panel choice) | Compute delta-method marginal effects (`MarginalEffects` or `MultinomialMarginalEffects`) across binary, ordered, multinomial, Tobit, count, and panel logit/probit models |
+| [`deviance`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/count.jl) | `deviance(m::Union{PoissonModel,NegBinModel}) -> T` | Re-exported `StatsAPI.deviance` returning goodness-of-fit deviance $2(\ell_{\mathrm{sat}} - \ell(\hat{\beta}))$ |
+| [`nulldeviance`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/count.jl) | `nulldeviance(m::Union{PoissonModel,NegBinModel}) -> T` | Re-exported `StatsAPI.nulldeviance` returning intercept-only null model deviance |
+| [`nullloglikelihood`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/ldv/count.jl) | `nullloglikelihood(m::StatsAPI.RegressionModel) -> T` | Re-exported `StatsAPI.nullloglikelihood` returning intercept-only null log-likelihood across count and discrete-choice models |
 
 # Examples
 

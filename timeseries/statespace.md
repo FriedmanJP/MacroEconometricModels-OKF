@@ -2,20 +2,20 @@
 type: Feature
 title: "Linear-Gaussian State-Space and Unobserved Components Models"
 description: "Specify, estimate by prediction-error maximum likelihood, filter, smooth, simulation-smooth, and forecast custom linear-Gaussian state-space systems, unobserved-components models, and time-varying-parameter regressions."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/statespace
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/statespace
 tags: [time-series, state-space, kalman-filter, unobserved-components, structural-time-series, simulation-smoother, tvp]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-statespace
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/statespace
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/statespace
     title: "MacroEconometricModels.jl src/timeseries/statespace source"
   - id: manual-uc
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/unobserved_components.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/unobserved_components.md
     title: "Unobserved Components Models manual"
   - id: api-timeseries
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/timeseries.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/timeseries.md
     title: "Univariate Time Series API reference"
 ---
 
@@ -29,15 +29,15 @@ Fitted `StateSpaceModel` instances (`isfitted(ss) == true`) implement `StatsAPI`
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [StateSpaceModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/statespace/types.jl) | `StateSpaceModel{T<:AbstractFloat} <: AbstractStateSpaceModel{T}` (`StateSpaceModel(Z, H, T_mat, Q; d=nothing, c=nothing, R=nothing, G=nothing, a1=nothing, P1=nothing, init_mode=:kappa, kappa=1e6)` or `StateSpaceModel(build::Function, theta0; init_mode=:kappa, kappa=1e6, param_names=nothing)`) | Fixed or parametric linear-Gaussian state-space specification and fitted Kalman/RTS result container |
-| [StateSpaceForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/statespace/types.jl) | `StateSpaceForecast{T<:AbstractFloat} <: AbstractForecastResult{T}` (`mean`, `se`, `ci_lower`, `ci_upper`, `state`, `state_cov`, `obs_cov`, `horizon`, `conf_level`, `dates`) | Multi-step state and observation forecast container (`h x n_obs`) |
-| [isfitted](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/statespace/types.jl) | `isfitted(ss::StateSpaceModel) -> Bool` (`StatsAPI.isfitted`) | Return `true` when `ss` holds filtered/smoothed states (`ss.method !== :spec && ss.T_obs > 0`) |
-| [estimate_statespace](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/statespace/estimation.jl) | `estimate_statespace(y, build::Function, theta0; init_mode=:kappa, kappa=1e6, param_names=nothing, theta_transform=identity, display_names=nothing, max_iter=1000, tol=nothing, dates=nothing) -> StateSpaceModel` (also `estimate_statespace(y, ss::StateSpaceModel; dates=nothing)`) | Maximize prediction-error log-likelihood over `theta` or filter/smooth a fixed specification |
-| [estimate_local_level](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/statespace/estimation.jl) | `estimate_local_level(y; init_mode=:kappa, kappa=1e6, dates=nothing) -> StateSpaceModel` | Fit the random-walk-plus-noise local-level model estimating `[sigma^2_eps, sigma^2_eta]` |
-| [estimate_local_linear_trend](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/statespace/estimation.jl) | `estimate_local_linear_trend(y; init_mode=:kappa, kappa=1e6, dates=nothing) -> StateSpaceModel` | Fit the local-linear-trend model with stochastic level and slope variances `[sigma^2_eps, sigma^2_xi, sigma^2_zeta]` |
-| [estimate_basic_structural](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/statespace/estimation.jl) | `estimate_basic_structural(y; s=nothing, seasonal=:dummy, init_mode=:kappa, kappa=1e6, max_iter=1000, tol=nothing, dates=nothing) -> StateSpaceModel` | Fit Harvey's (1989) Basic Structural Model with `:dummy` or `:trigonometric` seasonal states |
-| [estimate_tvp_reg](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/statespace/estimation.jl) | `estimate_tvp_reg(y, X::AbstractMatrix; include_intercept=true, init_mode=:kappa, kappa=1e6, max_iter=1000, tol=default_abstol(Float64), dates=nothing) -> StateSpaceModel` | Estimate a time-varying-parameter regression with random-walk coefficients via MLE and RTS smoothing |
-| [kalman_simulation_smoother](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/statespace/sim_smoother.jl) | `kalman_simulation_smoother(Y, Z, T_mat, R, H, Q, a1, P1; c=nothing, d=nothing, G=nothing, predict_first=false, n_draws=1, draw_obs=false, antithetic=false, rng=nothing, seed=nothing, threaded=true)` (also dispatches on `ssm::StateSpaceModel` and `ndfm::NowcastDFM`) | Exact Durbin-Koopman (2002) posterior state and missing-observation trajectory sampler |
+| [StateSpaceModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/statespace/types.jl) | `StateSpaceModel{T<:AbstractFloat} <: AbstractStateSpaceModel{T}` (`StateSpaceModel(Z, H, T_mat, Q; d=nothing, c=nothing, R=nothing, G=nothing, a1=nothing, P1=nothing, init_mode=:kappa, kappa=1e6)` or `StateSpaceModel(build::Function, theta0; init_mode=:kappa, kappa=1e6, param_names=nothing)`) | Fixed or parametric linear-Gaussian state-space specification and fitted Kalman/RTS result container |
+| [StateSpaceForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/statespace/types.jl) | `StateSpaceForecast{T<:AbstractFloat} <: AbstractForecastResult{T}` (`mean`, `se`, `ci_lower`, `ci_upper`, `state`, `state_cov`, `obs_cov`, `horizon`, `conf_level`, `dates`) | Multi-step state and observation forecast container (`h x n_obs`) |
+| [isfitted](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/statespace/types.jl) | `isfitted(ss::StateSpaceModel) -> Bool` (`StatsAPI.isfitted`) | Return `true` when `ss` holds filtered/smoothed states (`ss.method !== :spec && ss.T_obs > 0`) |
+| [estimate_statespace](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/statespace/estimation.jl) | `estimate_statespace(y, build::Function, theta0; init_mode=:kappa, kappa=1e6, param_names=nothing, theta_transform=identity, display_names=nothing, max_iter=1000, tol=nothing, dates=nothing) -> StateSpaceModel` (also `estimate_statespace(y, ss::StateSpaceModel; dates=nothing)`) | Maximize prediction-error log-likelihood over `theta` or filter/smooth a fixed specification |
+| [estimate_local_level](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/statespace/estimation.jl) | `estimate_local_level(y; init_mode=:kappa, kappa=1e6, dates=nothing) -> StateSpaceModel` | Fit the random-walk-plus-noise local-level model estimating `[sigma^2_eps, sigma^2_eta]` |
+| [estimate_local_linear_trend](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/statespace/estimation.jl) | `estimate_local_linear_trend(y; init_mode=:kappa, kappa=1e6, dates=nothing) -> StateSpaceModel` | Fit the local-linear-trend model with stochastic level and slope variances `[sigma^2_eps, sigma^2_xi, sigma^2_zeta]` |
+| [estimate_basic_structural](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/statespace/estimation.jl) | `estimate_basic_structural(y; s=nothing, seasonal=:dummy, init_mode=:kappa, kappa=1e6, max_iter=1000, tol=nothing, dates=nothing) -> StateSpaceModel` | Fit Harvey's (1989) Basic Structural Model with `:dummy` or `:trigonometric` seasonal states |
+| [estimate_tvp_reg](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/statespace/estimation.jl) | `estimate_tvp_reg(y, X::AbstractMatrix; include_intercept=true, init_mode=:kappa, kappa=1e6, max_iter=1000, tol=default_abstol(Float64), dates=nothing) -> StateSpaceModel` | Estimate a time-varying-parameter regression with random-walk coefficients via MLE and RTS smoothing |
+| [kalman_simulation_smoother](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/statespace/sim_smoother.jl) | `kalman_simulation_smoother(Y, Z, T_mat, R, H, Q, a1, P1; c=nothing, d=nothing, G=nothing, predict_first=false, n_draws=1, draw_obs=false, antithetic=false, rng=nothing, seed=nothing, threaded=true)` (also dispatches on `ssm::StateSpaceModel` and `ndfm::NowcastDFM`) | Exact Durbin-Koopman (2002) posterior state and missing-observation trajectory sampler |
 
 # Examples
 

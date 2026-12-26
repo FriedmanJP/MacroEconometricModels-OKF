@@ -2,29 +2,29 @@
 type: Feature
 title: "Quantile, Penalized, Robust Regression, and Variable Selection"
 description: "Conditional quantile regression, elastic-net/LASSO/ridge coordinate-descent regularization, Huber/Tukey M- and MM-robust regression, and stepwise/GETS automated variable selection."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/regression/linear
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/regression/linear
 tags: [regression, quantile-regression, lasso, ridge, elastic-net, robust-regression, m-estimation, mm-estimation, gets, variable-selection]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:26:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:27:00Z" }
 sources:
   - id: src-reg-linear
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/regression/linear
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/regression/linear
     title: "MacroEconometricModels.jl src/regression/linear source"
   - id: manual-quantile
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/quantile_regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/quantile_regression.md
     title: "Quantile Regression manual"
   - id: manual-penalized
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/penalized_regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/penalized_regression.md
     title: "Penalized Regression manual"
   - id: manual-robust
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/robust_regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/robust_regression.md
     title: "Outlier-Robust Regression manual"
   - id: manual-ols-wls
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/ols_wls.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/ols_wls.md
     title: "Least Squares Regression manual"
   - id: api-regression
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/regression.md
     title: "Regression Econometrics API reference"
 ---
 
@@ -40,21 +40,21 @@ Because `estimate_elastic_net`, `estimate_lasso`, and `estimate_ridge` center `y
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [`QuantileRegModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/quantile.jl) | `struct QuantileRegModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Single- or multi-quantile regression container storing `taus`, $k \times Q$ `beta` and `stderr` matrices, per-quantile `vcov_mats`, `fitted`, `residuals`, Koenker-Machado `pseudo_r2`, and `se_type` |
-| [`PenalizedRegModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/types.jl) | `struct PenalizedRegModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Regularized regression container storing selected slopes `beta`, unpenalized intercept `beta0`, mixing `alpha`, selected `lambda`, full `lambda_path`/`coef_path`, `active_set`, and `df_star` |
-| [`RobustRegModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/types.jl) | `struct RobustRegModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Outlier-robust regression container storing `beta`, Huber-Ronchetti sandwich `vcov_mat`, `scale` (normalized MAD or Proposal-2 scale for `:m`; S-scale for `:mm`), final IRLS `weights`, `psi` (`:huber` or `:bisquare`), `method` (`:m` or `:mm`), and `robust_r2` |
-| [`SelectionResult`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/types.jl) | `struct SelectionResult{T<:AbstractFloat}` | Variable-selection output storing `method`, `criterion`, `selected` column indices, forced `keep` indices, step `path`, GETS `terminal_models` and encompassing $F$-test, and refitted `final::RegModel{T}` |
+| [`QuantileRegModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/quantile.jl) | `struct QuantileRegModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Single- or multi-quantile regression container storing `taus`, $k \times Q$ `beta` and `stderr` matrices, per-quantile `vcov_mats`, `fitted`, `residuals`, Koenker-Machado `pseudo_r2`, and `se_type` |
+| [`PenalizedRegModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/types.jl) | `struct PenalizedRegModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Regularized regression container storing selected slopes `beta`, unpenalized intercept `beta0`, mixing `alpha`, selected `lambda`, full `lambda_path`/`coef_path`, `active_set`, and `df_star` |
+| [`RobustRegModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/types.jl) | `struct RobustRegModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Outlier-robust regression container storing `beta`, Huber-Ronchetti sandwich `vcov_mat`, `scale` (normalized MAD or Proposal-2 scale for `:m`; S-scale for `:mm`), final IRLS `weights`, `psi` (`:huber` or `:bisquare`), `method` (`:m` or `:mm`), and `robust_r2` |
+| [`SelectionResult`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/types.jl) | `struct SelectionResult{T<:AbstractFloat}` | Variable-selection output storing `method`, `criterion`, `selected` column indices, forced `keep` indices, step `path`, GETS `terminal_models` and encompassing $F$-test, and refitted `final::RegModel{T}` |
 
 ## Estimation and selection functions
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [`estimate_elastic_net`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/penalized.jl) | `estimate_elastic_net(y, X; alpha=1.0, lambda=:cv, nlambda=100, lambda_min_ratio=1e-4, select=:cv, cv=:kfold, nfolds=10, adaptive=false, adaptive_gamma=1.0, post=false, standardize=true, varnames=nothing, seed=nothing, rng=nothing, tol=1e-9, maxit=100_000, depvar="y") -> PenalizedRegModel{T}` | Fit an elastic-net regularization path ($\alpha \in [0, 1]$) with CV or IC tuning, optional adaptive weights, and optional post-selection OLS refit (also dispatches on `CrossSectionData`) |
-| [`estimate_lasso`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/penalized.jl) | `estimate_lasso(y, X; kwargs...) -> PenalizedRegModel{T}` | Fit an $\ell_1$-penalized LASSO path (`alpha=1`), forwarding all tuning, adaptive-LASSO, and post-LASSO keywords to `estimate_elastic_net` (also dispatches on `CrossSectionData`) |
-| [`estimate_ridge`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/penalized.jl) | `estimate_ridge(y, X; kwargs...) -> PenalizedRegModel{T}` | Fit a closed-form $\ell_2$-penalized ridge path (`alpha=0`) with CV or IC penalty selection (also dispatches on `CrossSectionData`) |
-| [`select_variables`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/selection.jl) | `select_variables(y, X; method=:bidirectional, criterion=:pvalue, p_enter=0.05, p_remove=0.10, p_gets=0.05, diag_level=0.05, bg_lags=1, keep=nothing, varnames=nothing) -> SelectionResult{T}` | Automated subset selection via `:forward`, `:backward`, `:bidirectional`, `:best_subset`, or `:gets` general-to-specific multi-path reduction |
-| [`estimate_qreg`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/quantile.jl) | `estimate_qreg(y, X, tau=0.5; cov_type=:iid, solver=:ipm, varnames=nothing, n_boot=500, seed=nothing, rng=Random.default_rng(), conf_level=DEFAULT_CI_MICRO, max_iter=nothing) -> QuantileRegModel{T}` | Companion conditional quantile regression estimator for scalar or vector `tau` (`:robust` aliases `:sandwich`; also dispatched on `CrossSectionData` in `../data/containers.md`) |
-| [`estimate_robust`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/linear/robust.jl) | `estimate_robust(y, X; psi=:huber, method=:m, k=nothing, max_iter=50, tol=max(T(1e-6), default_abstol(T)), scale_update=:mad, rng=Random.default_rng(), seed=nothing, n_resample=500, varnames=nothing, depvar="y") -> RobustRegModel{T}` | Companion Huber/bisquare M-estimator and fast-S/bisquare MM-estimator (also dispatched on `CrossSectionData` in `../data/containers.md`) |
+| [`estimate_elastic_net`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/penalized.jl) | `estimate_elastic_net(y, X; alpha=1.0, lambda=:cv, nlambda=100, lambda_min_ratio=1e-4, select=:cv, cv=:kfold, nfolds=10, adaptive=false, adaptive_gamma=1.0, post=false, standardize=true, varnames=nothing, seed=nothing, rng=nothing, tol=1e-9, maxit=100_000, depvar="y") -> PenalizedRegModel{T}` | Fit an elastic-net regularization path ($\alpha \in [0, 1]$) with CV or IC tuning, optional adaptive weights, and optional post-selection OLS refit (also dispatches on `CrossSectionData`) |
+| [`estimate_lasso`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/penalized.jl) | `estimate_lasso(y, X; kwargs...) -> PenalizedRegModel{T}` | Fit an $\ell_1$-penalized LASSO path (`alpha=1`), forwarding all tuning, adaptive-LASSO, and post-LASSO keywords to `estimate_elastic_net` (also dispatches on `CrossSectionData`) |
+| [`estimate_ridge`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/penalized.jl) | `estimate_ridge(y, X; kwargs...) -> PenalizedRegModel{T}` | Fit a closed-form $\ell_2$-penalized ridge path (`alpha=0`) with CV or IC penalty selection (also dispatches on `CrossSectionData`) |
+| [`select_variables`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/selection.jl) | `select_variables(y, X; method=:bidirectional, criterion=:pvalue, p_enter=0.05, p_remove=0.10, p_gets=0.05, diag_level=0.05, bg_lags=1, keep=nothing, varnames=nothing) -> SelectionResult{T}` | Automated subset selection via `:forward`, `:backward`, `:bidirectional`, `:best_subset`, or `:gets` general-to-specific multi-path reduction |
+| [`estimate_qreg`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/quantile.jl) | `estimate_qreg(y, X, tau=0.5; cov_type=:iid, solver=:ipm, varnames=nothing, n_boot=500, seed=nothing, rng=Random.default_rng(), conf_level=DEFAULT_CI_MICRO, max_iter=nothing) -> QuantileRegModel{T}` | Companion conditional quantile regression estimator for scalar or vector `tau` (`:robust` aliases `:sandwich`; also dispatched on `CrossSectionData` in `../data/containers.md`) |
+| [`estimate_robust`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/linear/robust.jl) | `estimate_robust(y, X; psi=:huber, method=:m, k=nothing, max_iter=50, tol=max(T(1e-6), default_abstol(T)), scale_update=:mad, rng=Random.default_rng(), seed=nothing, n_resample=500, varnames=nothing, depvar="y") -> RobustRegModel{T}` | Companion Huber/bisquare M-estimator and fast-S/bisquare MM-estimator (also dispatched on `CrossSectionData` in `../data/containers.md`) |
 
 # Examples
 

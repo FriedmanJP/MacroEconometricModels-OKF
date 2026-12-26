@@ -2,29 +2,29 @@
 type: Feature
 title: "Forecast Accuracy, Predictive Ability Tests, and Combination"
 description: "Evaluate point-forecast errors and Theil MSE decompositions, test equal predictive ability, nested MSPE improvement, unbiasedness, and encompassing, and combine competing forecasts."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/fceval
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/fceval
 tags: [time-series, forecast-evaluation, diebold-mariano, clark-west, mincer-zarnowitz, encompassing, forecast-combination]
 generated: { by: "antigravity/gemini-4-carbon-high", at: "2026-12-23T13:40:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-fceval
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/fceval
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/fceval
     title: "MacroEconometricModels.jl src/timeseries/fceval source"
   - id: manual-fc-acc
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/forecast_accuracy.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/forecast_accuracy.md
     title: "Point Forecast Accuracy manual"
   - id: manual-fc-tests
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/predictive_ability_tests.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/predictive_ability_tests.md
     title: "Predictive Accuracy Comparison manual"
   - id: manual-fc-cal
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/forecast_calibration.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/forecast_calibration.md
     title: "Forecast Calibration manual"
   - id: manual-fc-comb
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/forecast_combination.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/forecast_combination.md
     title: "Forecast Combination manual"
   - id: api-timeseries
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/timeseries.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/timeseries.md
     title: "Univariate Time Series API reference"
 ---
 
@@ -38,18 +38,18 @@ To pool competing `T x M` forecast columns into a consensus projection, `combine
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [ForecastEvaluation](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/types.jl) | `ForecastEvaluation{T<:AbstractFloat}` (`models`, `metrics`, `values`, `decomp`, `n`) | Multi-model point-accuracy table (`ME`, `MAE`, `RMSE`, `MAPE`, `sMAPE`, `MASE`, `U1`, `U2`) and Theil MSE decomposition |
-| [DMTestResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/types.jl) | `DMTestResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`statistic`, `pvalue`, `dbar`, `lrvar`, `h`, `loss`, `hln`, `alternative`, `T_obs`) | Diebold-Mariano (1995) / Harvey-Leybourne-Newbold (1997) equal-predictive-accuracy test result |
-| [ClarkWestResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/types.jl) | `ClarkWestResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`statistic`, `pvalue`, `fbar`, `lrvar`, `h`, `alternative`, `T_obs`) | Clark-West (2007) nested-model adjusted-MSPE test result |
-| [MincerZarnowitzResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/types.jl) | `MincerZarnowitzResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`a`, `b`, `se`, `wald`, `pvalue_wald`, `fstat`, `pvalue_f`, `lags`, `kernel`, `T_obs`) | Mincer-Zarnowitz (1969) `(a, b) = (0, 1)` HAC Wald and `F` forecast-efficiency test result |
-| [ForecastEncompassingResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/types.jl) | `ForecastEncompassingResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`b1`, `b2`, `se_b2`, `tstat`, `pvalue`, `lags`, `kernel`, `T_obs`) | Fair-Shiller / Harvey-Leybourne-Newbold regression forecast-encompassing test result (`H_0: b_2 = 0`) |
-| [ForecastCombination](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/types.jl) | `ForecastCombination{T<:AbstractFloat}` (`weights`, `combined`, `method`, `mse`, `models`) | Combined forecast series `F * weights`, combination weights, and individual-model MSEs |
-| [forecast_evaluate](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/metrics.jl) | `forecast_evaluate(actual, fc; seasonal_period=1, insample=nothing, model_names=nothing) -> ForecastEvaluation` | Evaluate a single forecast vector or `T x M` forecast matrix against `actual` |
-| [test_diebold_mariano](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/tests.jl) | `test_diebold_mariano(e1, e2; h=1, loss=:se, hln=true, kernel=:rectangular, alternative=:two_sided) -> DMTestResult` (also `test_diebold_mariano(actual, fc1, fc2; ...)`) | Test equal predictive accuracy between two non-nested forecasts |
-| [test_clark_west](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/tests.jl) | `test_clark_west(e_small, e_big; h=1, kernel=:rectangular, alternative=:greater) -> ClarkWestResult` (also `test_clark_west(actual, fc_small, fc_big; ...)`) | Test nested MSPE improvement of an unrestricted forecast `fc_big` over restricted `fc_small` |
-| [test_mincer_zarnowitz](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/tests.jl) | `test_mincer_zarnowitz(actual, fc; lags=0, kernel=:bartlett) -> MincerZarnowitzResult` | Test forecast unbiasedness and efficiency `(a, b) = (0, 1)` with HC0 or Newey-West HAC covariance |
-| [test_encompassing](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/tests.jl) | `test_encompassing(actual, fc1, fc2; lags=0, kernel=:bartlett) -> ForecastEncompassingResult` | Test whether `fc1` encompasses `fc2` (`b_2 = 0`) with HC0 or Newey-West HAC covariance |
-| [combine_forecasts](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/fceval/combine.jl) | `combine_forecasts(actual, F::AbstractMatrix; method=:equal, model_names=nothing) -> ForecastCombination` | Combine `M` competing forecasts via `:equal`, `:bates_granger`, or `:granger_ramanathan` weights |
+| [ForecastEvaluation](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/types.jl) | `ForecastEvaluation{T<:AbstractFloat}` (`models`, `metrics`, `values`, `decomp`, `n`) | Multi-model point-accuracy table (`ME`, `MAE`, `RMSE`, `MAPE`, `sMAPE`, `MASE`, `U1`, `U2`) and Theil MSE decomposition |
+| [DMTestResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/types.jl) | `DMTestResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`statistic`, `pvalue`, `dbar`, `lrvar`, `h`, `loss`, `hln`, `alternative`, `T_obs`) | Diebold-Mariano (1995) / Harvey-Leybourne-Newbold (1997) equal-predictive-accuracy test result |
+| [ClarkWestResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/types.jl) | `ClarkWestResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`statistic`, `pvalue`, `fbar`, `lrvar`, `h`, `alternative`, `T_obs`) | Clark-West (2007) nested-model adjusted-MSPE test result |
+| [MincerZarnowitzResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/types.jl) | `MincerZarnowitzResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`a`, `b`, `se`, `wald`, `pvalue_wald`, `fstat`, `pvalue_f`, `lags`, `kernel`, `T_obs`) | Mincer-Zarnowitz (1969) `(a, b) = (0, 1)` HAC Wald and `F` forecast-efficiency test result |
+| [ForecastEncompassingResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/types.jl) | `ForecastEncompassingResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`b1`, `b2`, `se_b2`, `tstat`, `pvalue`, `lags`, `kernel`, `T_obs`) | Fair-Shiller / Harvey-Leybourne-Newbold regression forecast-encompassing test result (`H_0: b_2 = 0`) |
+| [ForecastCombination](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/types.jl) | `ForecastCombination{T<:AbstractFloat}` (`weights`, `combined`, `method`, `mse`, `models`) | Combined forecast series `F * weights`, combination weights, and individual-model MSEs |
+| [forecast_evaluate](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/metrics.jl) | `forecast_evaluate(actual, fc; seasonal_period=1, insample=nothing, model_names=nothing) -> ForecastEvaluation` | Evaluate a single forecast vector or `T x M` forecast matrix against `actual` |
+| [test_diebold_mariano](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/tests.jl) | `test_diebold_mariano(e1, e2; h=1, loss=:se, hln=true, kernel=:rectangular, alternative=:two_sided) -> DMTestResult` (also `test_diebold_mariano(actual, fc1, fc2; ...)`) | Test equal predictive accuracy between two non-nested forecasts |
+| [test_clark_west](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/tests.jl) | `test_clark_west(e_small, e_big; h=1, kernel=:rectangular, alternative=:greater) -> ClarkWestResult` (also `test_clark_west(actual, fc_small, fc_big; ...)`) | Test nested MSPE improvement of an unrestricted forecast `fc_big` over restricted `fc_small` |
+| [test_mincer_zarnowitz](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/tests.jl) | `test_mincer_zarnowitz(actual, fc; lags=0, kernel=:bartlett) -> MincerZarnowitzResult` | Test forecast unbiasedness and efficiency `(a, b) = (0, 1)` with HC0 or Newey-West HAC covariance |
+| [test_encompassing](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/tests.jl) | `test_encompassing(actual, fc1, fc2; lags=0, kernel=:bartlett) -> ForecastEncompassingResult` | Test whether `fc1` encompasses `fc2` (`b_2 = 0`) with HC0 or Newey-West HAC covariance |
+| [combine_forecasts](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/fceval/combine.jl) | `combine_forecasts(actual, F::AbstractMatrix; method=:equal, model_names=nothing) -> ForecastCombination` | Combine `M` competing forecasts via `:equal`, `:bates_granger`, or `:granger_ramanathan` weights |
 
 # Examples
 

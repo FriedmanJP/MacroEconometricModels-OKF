@@ -2,26 +2,26 @@
 type: Feature
 title: "MIDAS and Single-Equation Cointegrating Regressions"
 description: "Estimate mixed-data sampling regressions linking low-frequency targets to high-frequency indicators alongside single-equation FMOLS, CCR, and DOLS cointegrating regressions."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/midas
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/midas
 tags: [time-series, midas, u-midas, cointegrating-regression, fmols, ccr, dols]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-midas
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/midas
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/midas
     title: "MacroEconometricModels.jl src/timeseries/midas source"
   - id: src-cointreg
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/cointreg
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/cointreg
     title: "MacroEconometricModels.jl src/timeseries/cointreg source"
   - id: manual-midas
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/midas.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/midas.md
     title: "MIDAS Regression manual"
   - id: manual-cointreg
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/cointegrating_regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/cointegrating_regression.md
     title: "Single-Equation Cointegrating Regression manual"
   - id: api-timeseries
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/timeseries.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/timeseries.md
     title: "Univariate Time Series API reference"
 ---
 
@@ -35,12 +35,12 @@ Both `MIDASModel` and `CointRegModel` subtype `StatsAPI.RegressionModel`, accept
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [MIDASModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/midas/types.jl) | `MIDASModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` (`y`, `Xlags`, `Wlin`, `theta`, `beta`, `vcov_mat`, `weights_kind`, `m`, `K`, `p_ar`, `poly_degree`, `h`, `w`, `fitted`, `residuals`, `ssr`, `sigma2`, `r2`, `adj_r2`, `loglik`, `aic`, `bic`, `varnames`, `converged`, `dates`) | Fitted restricted MIDAS, ADL-MIDAS, or unrestricted U-MIDAS regression container |
-| [MIDASForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/midas/types.jl) | `MIDASForecast{T<:AbstractFloat} <: AbstractForecastResult{T}` (`forecast`, `ci_lower`, `ci_upper`, `se`, `horizon`, `conf_level`, `dates`) | Direct `h`-step MIDAS forecast container with Gauss-Newton NLS prediction interval |
-| [estimate_midas](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/midas/estimation.jl) | `estimate_midas(y_lf, X_hf; m::Int, K::Int, weights=:expalmon, p_ar=0, poly_degree=2, h=1, max_iter=500, dates=nothing) -> MIDASModel{T}` | Estimate a mixed-data sampling regression under `:expalmon`, `:beta2`, `:beta3`, `:almon`, or `:umidas` |
-| [midas_weights](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/midas/types.jl) | `midas_weights(m::MIDASModel) -> Vector` or `midas_weights(theta::AbstractVector, K::Int; kind=:expalmon) -> Vector` | Extract fitted MIDAS lag weights or evaluate a length-`K` normalized weight polynomial at `theta` |
-| [CointRegModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/cointreg/types.jl) | `CointRegModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` (`y`, `X`, `method`, `trend`, `kernel`, `bandwidth`, `coef`, `vcov`, `residuals`, `fitted`, `varnames`, `nobs`, `leads`, `lags`, `Omega`, `Lambda`, `Sigma`, `omega_uv`, `d`, `k`) | Single-equation FMOLS, CCR, or DOLS cointegrating regression container with long-run covariance blocks |
-| [estimate_cointreg](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/cointreg/fmols.jl) | `estimate_cointreg(y, X; method=:fmols, trend=:const, kernel=:bartlett, bandwidth=:andrews, leads=:auto, lags=:auto, ic=:aic, dols_se=:lrv) -> CointRegModel{T}` | Estimate a single cointegrating vector via `:fmols`, `:ccr`, or `:dols` |
+| [MIDASModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/midas/types.jl) | `MIDASModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` (`y`, `Xlags`, `Wlin`, `theta`, `beta`, `vcov_mat`, `weights_kind`, `m`, `K`, `p_ar`, `poly_degree`, `h`, `w`, `fitted`, `residuals`, `ssr`, `sigma2`, `r2`, `adj_r2`, `loglik`, `aic`, `bic`, `varnames`, `converged`, `dates`) | Fitted restricted MIDAS, ADL-MIDAS, or unrestricted U-MIDAS regression container |
+| [MIDASForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/midas/types.jl) | `MIDASForecast{T<:AbstractFloat} <: AbstractForecastResult{T}` (`forecast`, `ci_lower`, `ci_upper`, `se`, `horizon`, `conf_level`, `dates`) | Direct `h`-step MIDAS forecast container with Gauss-Newton NLS prediction interval |
+| [estimate_midas](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/midas/estimation.jl) | `estimate_midas(y_lf, X_hf; m::Int, K::Int, weights=:expalmon, p_ar=0, poly_degree=2, h=1, max_iter=500, dates=nothing) -> MIDASModel{T}` | Estimate a mixed-data sampling regression under `:expalmon`, `:beta2`, `:beta3`, `:almon`, or `:umidas` |
+| [midas_weights](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/midas/types.jl) | `midas_weights(m::MIDASModel) -> Vector` or `midas_weights(theta::AbstractVector, K::Int; kind=:expalmon) -> Vector` | Extract fitted MIDAS lag weights or evaluate a length-`K` normalized weight polynomial at `theta` |
+| [CointRegModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/cointreg/types.jl) | `CointRegModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` (`y`, `X`, `method`, `trend`, `kernel`, `bandwidth`, `coef`, `vcov`, `residuals`, `fitted`, `varnames`, `nobs`, `leads`, `lags`, `Omega`, `Lambda`, `Sigma`, `omega_uv`, `d`, `k`) | Single-equation FMOLS, CCR, or DOLS cointegrating regression container with long-run covariance blocks |
+| [estimate_cointreg](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/cointreg/fmols.jl) | `estimate_cointreg(y, X; method=:fmols, trend=:const, kernel=:bartlett, bandwidth=:andrews, leads=:auto, lags=:auto, ic=:aic, dols_se=:lrv) -> CointRegModel{T}` | Estimate a single cointegrating vector via `:fmols`, `:ccr`, or `:dols` |
 
 # Examples
 

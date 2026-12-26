@@ -2,26 +2,26 @@
 type: Feature
 title: "Autocorrelation and Spectral Analysis"
 description: "Estimate sample autocorrelations, cross-correlations, nonparametric and parametric spectral densities, cross-spectra, filter transfer functions, ideal band-pass decompositions, and frequency-domain white-noise tests."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/spectral
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/spectral
 tags: [time-series, spectral-analysis, autocorrelation, periodogram, welch, cross-spectrum, bandpass]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-spectral
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/spectral
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/spectral
     title: "MacroEconometricModels.jl src/timeseries/spectral source"
   - id: manual-acf
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/autocorrelation.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/autocorrelation.md
     title: "Autocorrelation Analysis manual"
   - id: manual-spectral
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/spectral_density.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/spectral_density.md
     title: "Spectral Density Estimation manual"
   - id: manual-cross
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/cross_spectral.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/cross_spectral.md
     title: "Cross-Spectral Analysis manual"
   - id: api-timeseries
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/timeseries.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/timeseries.md
     title: "Univariate Time Series API reference"
 ---
 
@@ -35,27 +35,27 @@ Frequency-domain white-noise hypothesis tests `test_fisher` (evaluating Fisher's
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [ACFResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/types.jl) | `ACFResult{T<:AbstractFloat} <: AbstractAnalysisResult` (`lags`, `acf`, `pacf`, `ci`, `ccf`, `q_stats`, `q_pvalues`, `nobs`) | Result container for ACF, PACF, combined ACF/PACF, and two-sided CCF with Ljung-Box statistics |
-| [SpectralDensityResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/types.jl) | `SpectralDensityResult{T<:AbstractFloat} <: AbstractAnalysisResult` (`freq`, `density`, `ci_lower`, `ci_upper`, `method`, `bandwidth`, `nobs`) | Univariate spectral density estimate on `[0, pi]` with chi-squared confidence bands |
-| [CrossSpectrumResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/types.jl) | `CrossSpectrumResult{T<:AbstractFloat} <: AbstractAnalysisResult` (`freq`, `co_spectrum`, `quad_spectrum`, `coherence`, `phase`, `gain`, `nobs`) | Welch bivariate cross-spectral density decomposition |
-| [TransferFunctionResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/types.jl) | `TransferFunctionResult{T<:AbstractFloat} <: AbstractAnalysisResult` (`freq`, `gain`, `phase`, `filter`) | Analytical frequency response (`gain` and `phase`) of `:hp`, `:baxter_king`, or `:hamilton` filters |
-| [FisherTestResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/diagnostics.jl) | `FisherTestResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`statistic`, `pvalue`, `peak_freq`, `nobs`) | Fisher (1929) hidden-periodicity `g`-test result |
-| [BartlettWhiteNoiseResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/diagnostics.jl) | `BartlettWhiteNoiseResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`statistic`, `pvalue`, `nobs`) | Bartlett (1955) cumulative periodogram KS white-noise test result |
-| [acf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/acf.jl) | `acf(y; lags=0, conf_level=DEFAULT_CI_MACRO) -> ACFResult` (also `acf(d::Union{TimeSeriesData,PanelData}; var=nothing, ...)`) | Sample autocorrelation function and cumulative Ljung-Box `Q`-statistics |
-| [pacf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/acf.jl) | `pacf(y; lags=0, method=:levinson, conf_level=DEFAULT_CI_MACRO) -> ACFResult` | Sample partial autocorrelation function via `:levinson` or `:ols` |
-| [acf_pacf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/acf.jl) | `acf_pacf(y; lags=0, method=:levinson, conf_level=DEFAULT_CI_MACRO) -> ACFResult` | Single-pass joint ACF, PACF, and Ljung-Box computation |
-| [ccf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/acf.jl) | `ccf(x, y; lags=0, conf_level=DEFAULT_CI_MACRO) -> ACFResult` | Cross-correlation `Cor(x_{t+k}, y_t)` across `k in -lags:lags` |
-| [periodogram](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/estimation.jl) | `periodogram(y; window=:rectangular, conf_level=DEFAULT_CI_MACRO) -> SpectralDensityResult` | Tapered FFT periodogram with energy normalization and `chi^2(2)` confidence bounds |
-| [spectral_density](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/estimation.jl) | `spectral_density(y; method=:welch, kwargs...) -> SpectralDensityResult` | Multi-method consistent spectral estimator (`:welch`, `:smoothed`, `:ar`) |
-| [band_power](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/diagnostics.jl) | `band_power(result::SpectralDensityResult, f_low::Real, f_high::Real) -> Real` | Two-sided integrated spectral variance over `[f_low, f_high] subseteq [0, pi]` |
-| [cross_spectrum](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/cross.jl) | `cross_spectrum(x, y; window=:hann, segment_length=0, overlap=0.5) -> CrossSpectrumResult` | Welch cross-spectral density estimator between equal-length series `x` and `y` |
-| [coherence](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/cross.jl) | `coherence(x, y; kwargs...) -> Tuple{Vector,Vector}` | Convenience extractor returning `(freq, coherence)` in `[0, 1]` |
-| [phase](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/cross.jl) | `phase(x, y; kwargs...) -> Tuple{Vector,Vector}` | Convenience extractor returning `(freq, phase)` in radians |
-| [gain](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/cross.jl) | `gain(x, y; kwargs...) -> Tuple{Vector,Vector}` | Convenience extractor returning `(freq, gain)` amplitude ratio |
-| [filter_bandpass](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/filtering.jl) | `filter_bandpass(y, f_low, f_high; dates=nothing) -> BandpassFilterResult{T}` (also `filter_bandpass(y; f_low=2pi/32, f_high=2pi/6)`) | Ideal frequency-domain brick-wall band-pass filter via FFT/IFFT |
-| [transfer_function](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/filtering.jl) | `transfer_function(filter::Symbol; lambda=1600, K=12, pl=6, pu=32, h=8, n_freq=256) -> TransferFunctionResult` | Analytical cyclical frequency response for `:hp`, `:baxter_king`, or `:hamilton` |
-| [test_fisher](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/diagnostics.jl) | `test_fisher(y::AbstractVector) -> FisherTestResult` | Fisher's exact maximum-periodogram `g`-test for hidden periodicities |
-| [test_bartlett_white_noise](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/spectral/diagnostics.jl) | `test_bartlett_white_noise(y::AbstractVector) -> BartlettWhiteNoiseResult` | Bartlett's cumulative periodogram Kolmogorov-Smirnov test for white noise |
+| [ACFResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/types.jl) | `ACFResult{T<:AbstractFloat} <: AbstractAnalysisResult` (`lags`, `acf`, `pacf`, `ci`, `ccf`, `q_stats`, `q_pvalues`, `nobs`) | Result container for ACF, PACF, combined ACF/PACF, and two-sided CCF with Ljung-Box statistics |
+| [SpectralDensityResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/types.jl) | `SpectralDensityResult{T<:AbstractFloat} <: AbstractAnalysisResult` (`freq`, `density`, `ci_lower`, `ci_upper`, `method`, `bandwidth`, `nobs`) | Univariate spectral density estimate on `[0, pi]` with chi-squared confidence bands |
+| [CrossSpectrumResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/types.jl) | `CrossSpectrumResult{T<:AbstractFloat} <: AbstractAnalysisResult` (`freq`, `co_spectrum`, `quad_spectrum`, `coherence`, `phase`, `gain`, `nobs`) | Welch bivariate cross-spectral density decomposition |
+| [TransferFunctionResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/types.jl) | `TransferFunctionResult{T<:AbstractFloat} <: AbstractAnalysisResult` (`freq`, `gain`, `phase`, `filter`) | Analytical frequency response (`gain` and `phase`) of `:hp`, `:baxter_king`, or `:hamilton` filters |
+| [FisherTestResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/diagnostics.jl) | `FisherTestResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`statistic`, `pvalue`, `peak_freq`, `nobs`) | Fisher (1929) hidden-periodicity `g`-test result |
+| [BartlettWhiteNoiseResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/diagnostics.jl) | `BartlettWhiteNoiseResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` (`statistic`, `pvalue`, `nobs`) | Bartlett (1955) cumulative periodogram KS white-noise test result |
+| [acf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/acf.jl) | `acf(y; lags=0, conf_level=DEFAULT_CI_MACRO) -> ACFResult` (also `acf(d::Union{TimeSeriesData,PanelData}; var=nothing, ...)`) | Sample autocorrelation function and cumulative Ljung-Box `Q`-statistics |
+| [pacf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/acf.jl) | `pacf(y; lags=0, method=:levinson, conf_level=DEFAULT_CI_MACRO) -> ACFResult` | Sample partial autocorrelation function via `:levinson` or `:ols` |
+| [acf_pacf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/acf.jl) | `acf_pacf(y; lags=0, method=:levinson, conf_level=DEFAULT_CI_MACRO) -> ACFResult` | Single-pass joint ACF, PACF, and Ljung-Box computation |
+| [ccf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/acf.jl) | `ccf(x, y; lags=0, conf_level=DEFAULT_CI_MACRO) -> ACFResult` | Cross-correlation `Cor(x_{t+k}, y_t)` across `k in -lags:lags` |
+| [periodogram](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/estimation.jl) | `periodogram(y; window=:rectangular, conf_level=DEFAULT_CI_MACRO) -> SpectralDensityResult` | Tapered FFT periodogram with energy normalization and `chi^2(2)` confidence bounds |
+| [spectral_density](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/estimation.jl) | `spectral_density(y; method=:welch, kwargs...) -> SpectralDensityResult` | Multi-method consistent spectral estimator (`:welch`, `:smoothed`, `:ar`) |
+| [band_power](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/diagnostics.jl) | `band_power(result::SpectralDensityResult, f_low::Real, f_high::Real) -> Real` | Two-sided integrated spectral variance over `[f_low, f_high] subseteq [0, pi]` |
+| [cross_spectrum](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/cross.jl) | `cross_spectrum(x, y; window=:hann, segment_length=0, overlap=0.5) -> CrossSpectrumResult` | Welch cross-spectral density estimator between equal-length series `x` and `y` |
+| [coherence](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/cross.jl) | `coherence(x, y; kwargs...) -> Tuple{Vector,Vector}` | Convenience extractor returning `(freq, coherence)` in `[0, 1]` |
+| [phase](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/cross.jl) | `phase(x, y; kwargs...) -> Tuple{Vector,Vector}` | Convenience extractor returning `(freq, phase)` in radians |
+| [gain](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/cross.jl) | `gain(x, y; kwargs...) -> Tuple{Vector,Vector}` | Convenience extractor returning `(freq, gain)` amplitude ratio |
+| [filter_bandpass](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/filtering.jl) | `filter_bandpass(y, f_low, f_high; dates=nothing) -> BandpassFilterResult{T}` (also `filter_bandpass(y; f_low=2pi/32, f_high=2pi/6)`) | Ideal frequency-domain brick-wall band-pass filter via FFT/IFFT |
+| [transfer_function](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/filtering.jl) | `transfer_function(filter::Symbol; lambda=1600, K=12, pl=6, pu=32, h=8, n_freq=256) -> TransferFunctionResult` | Analytical cyclical frequency response for `:hp`, `:baxter_king`, or `:hamilton` |
+| [test_fisher](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/diagnostics.jl) | `test_fisher(y::AbstractVector) -> FisherTestResult` | Fisher's exact maximum-periodogram `g`-test for hidden periodicities |
+| [test_bartlett_white_noise](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/spectral/diagnostics.jl) | `test_bartlett_white_noise(y::AbstractVector) -> BartlettWhiteNoiseResult` | Bartlett's cumulative periodogram Kolmogorov-Smirnov test for white noise |
 
 # Examples
 

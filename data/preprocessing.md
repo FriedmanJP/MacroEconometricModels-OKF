@@ -2,26 +2,26 @@
 type: Feature
 title: "Panel and Cross-Section Preprocessing Operators"
 description: "Longitudinal panel balancing, cross-sectional slicing, multi-axis panel collapse, within/between/FOD projections, Mundlak means, staggered event-time builders, and survey-weighted design-matrix expansions."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel_ops.jl
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel_ops.jl
 tags: [data, preprocessing, panel, cross-section, fixed-effects, event-study]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-panel-ops
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel_ops.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel_ops.jl
     title: "MacroEconometricModels.jl src/data/panel_ops.jl source"
   - id: src-panel
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel.jl
     title: "MacroEconometricModels.jl src/data/panel.jl source"
   - id: src-cross-section
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/cross_section.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/cross_section.jl
     title: "MacroEconometricModels.jl src/data/cross_section.jl source"
   - id: manual-panel-data
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/data/panel_data.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/data/panel_data.md
     title: "Panel Data Containers manual page"
   - id: manual-cs-data
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/data/cross_section_data.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/data/cross_section_data.md
     title: "Cross-Section Containers manual page"
 ---
 
@@ -37,31 +37,31 @@ Design-matrix builders in `src/data/cross_section.jl` construct categorical indi
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [balance_panel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel.jl) | `balance_panel(pd::PanelData; method=:dfm, scope=:global, window=nothing, min_periods=1, r=3, p=2, preserve_binary=true, tol=1e-12, max_iter=500) -> PanelData` | Balance an unbalanced panel via global/entity DFM factor imputation (`:dfm`) or structural alignment (`:intersect`, `:inner`, `:complete_groups`, `:pad_nan`). |
-| [balance_series](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel.jl) | `balance_series(ts::TimeSeriesData; method=:dfm, r=3, p=2, preserve_binary=true) -> TimeSeriesData` | Impute missing and ragged-edge cells of a multivariate `TimeSeriesData` container using dynamic factor smoothing. |
-| [cross_section_at](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel_ops.jl) | `cross_section_at(pd::PanelData, period; vars=nothing) -> CrossSectionData` | Slice a single integer period or calendar label from `pd` into a `CrossSectionData` carrying `group_names` as `obs_labels`. |
-| [collapse_panel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel_ops.jl) | `collapse_panel(pd::PanelData; by=:group, stats=[:mean], vars=nothing, weights=nothing)` | Collapse `pd` along `:group` (`CrossSectionData`), `:time` (`TimeSeriesData`), or `:cohort` (`PanelData`) across selected summary statistics. |
-| [transform_within](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel_ops.jl) | `transform_within(pd::PanelData; effect=:twoway, vars=nothing, weights=nothing, tol=1e-12, max_iter=2000) -> PanelData` | Project out `:group`, `:time`, or unbalanced `:twoway` fixed effects via alternating projections while resetting transformed `tcode` entries to `1`. |
-| [transform_between](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel_ops.jl) | `transform_between(pd::PanelData; vars=nothing, weights=nothing) -> CrossSectionData` | Collapse each panel entity to its (optionally weighted) time-series mean as a `CrossSectionData` container. |
-| [transform_fod](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel_ops.jl) | `transform_fod(pd::PanelData; vars=nothing) -> PanelData` | Apply Arellano-Bover orthonormal forward orthogonal deviations within each entity, dropping each entity's terminal period. |
-| [add_mundlak_means](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel_ops.jl) | `add_mundlak_means(pd::PanelData; vars=nothing, prefix="mean_") -> PanelData` | Append within-entity time averages of selected covariates for Mundlak correlated random-effects specifications. |
-| [add_event_time](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel_ops.jl) | `add_event_time(pd::PanelData; name="event_time") -> PanelData` | Append relative event time $t - g_i$ (`NaN` for never-treated `cohort_id == 0` entities) using `pd.cohort_id`. |
-| [make_event_indicators](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel_ops.jl) | `make_event_indicators(pd::PanelData; window=-4:8, ref=-1, bin_endpoints=true, prefix="event_") -> PanelData` | Generate event-study indicator columns over `window` omitting reference period `ref` and optionally binning out-of-window endpoints. |
-| [panel_lag](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel.jl) | `panel_lag(pd::PanelData, var, k::Int=1; step=:unit) -> Vector` | Extract a gap-aware within-entity $k$-period lag vector for `var` (`NaN` across missing periods and entity starts). |
-| [panel_lead](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel.jl) | `panel_lead(pd::PanelData, var, k::Int=1; step=:unit) -> Vector` | Extract a gap-aware within-entity $k$-period lead vector for `var` (`NaN` across missing periods and entity ends). |
-| [panel_diff](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel.jl) | `panel_diff(pd::PanelData, var, k::Int=1; step=:unit) -> Vector` | Compute a gap-aware within-entity $k$-period difference vector $x_{i,t} - x_{i,t-k}$. |
-| [add_panel_lag](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel.jl) | `add_panel_lag(pd::PanelData, var, k::Int=1; step=:unit) -> PanelData` | Return a new `PanelData` appending the within-entity $k$-period lag column named `"lag{k}_{var}"`. |
-| [add_panel_lead](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel.jl) | `add_panel_lead(pd::PanelData, var, k::Int=1; step=:unit) -> PanelData` | Return a new `PanelData` appending the within-entity $k$-period lead column named `"lead{k}_{var}"`. |
-| [add_panel_diff](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/panel.jl) | `add_panel_diff(pd::PanelData, var, k::Int=1; step=:unit) -> PanelData` | Return a new `PanelData` appending the within-entity $k$-period difference column named `"d_{var}"` (`k == 1`) or `"d{k}_{var}"` (`k > 1`). |
+| [balance_panel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel.jl) | `balance_panel(pd::PanelData; method=:dfm, scope=:global, window=nothing, min_periods=1, r=3, p=2, preserve_binary=true, tol=1e-12, max_iter=500) -> PanelData` | Balance an unbalanced panel via global/entity DFM factor imputation (`:dfm`) or structural alignment (`:intersect`, `:inner`, `:complete_groups`, `:pad_nan`). |
+| [balance_series](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel.jl) | `balance_series(ts::TimeSeriesData; method=:dfm, r=3, p=2, preserve_binary=true) -> TimeSeriesData` | Impute missing and ragged-edge cells of a multivariate `TimeSeriesData` container using dynamic factor smoothing. |
+| [cross_section_at](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel_ops.jl) | `cross_section_at(pd::PanelData, period; vars=nothing) -> CrossSectionData` | Slice a single integer period or calendar label from `pd` into a `CrossSectionData` carrying `group_names` as `obs_labels`. |
+| [collapse_panel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel_ops.jl) | `collapse_panel(pd::PanelData; by=:group, stats=[:mean], vars=nothing, weights=nothing)` | Collapse `pd` along `:group` (`CrossSectionData`), `:time` (`TimeSeriesData`), or `:cohort` (`PanelData`) across selected summary statistics. |
+| [transform_within](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel_ops.jl) | `transform_within(pd::PanelData; effect=:twoway, vars=nothing, weights=nothing, tol=1e-12, max_iter=2000) -> PanelData` | Project out `:group`, `:time`, or unbalanced `:twoway` fixed effects via alternating projections while resetting transformed `tcode` entries to `1`. |
+| [transform_between](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel_ops.jl) | `transform_between(pd::PanelData; vars=nothing, weights=nothing) -> CrossSectionData` | Collapse each panel entity to its (optionally weighted) time-series mean as a `CrossSectionData` container. |
+| [transform_fod](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel_ops.jl) | `transform_fod(pd::PanelData; vars=nothing) -> PanelData` | Apply Arellano-Bover orthonormal forward orthogonal deviations within each entity, dropping each entity's terminal period. |
+| [add_mundlak_means](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel_ops.jl) | `add_mundlak_means(pd::PanelData; vars=nothing, prefix="mean_") -> PanelData` | Append within-entity time averages of selected covariates for Mundlak correlated random-effects specifications. |
+| [add_event_time](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel_ops.jl) | `add_event_time(pd::PanelData; name="event_time") -> PanelData` | Append relative event time $t - g_i$ (`NaN` for never-treated `cohort_id == 0` entities) using `pd.cohort_id`. |
+| [make_event_indicators](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel_ops.jl) | `make_event_indicators(pd::PanelData; window=-4:8, ref=-1, bin_endpoints=true, prefix="event_") -> PanelData` | Generate event-study indicator columns over `window` omitting reference period `ref` and optionally binning out-of-window endpoints. |
+| [panel_lag](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel.jl) | `panel_lag(pd::PanelData, var, k::Int=1; step=:unit) -> Vector` | Extract a gap-aware within-entity $k$-period lag vector for `var` (`NaN` across missing periods and entity starts). |
+| [panel_lead](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel.jl) | `panel_lead(pd::PanelData, var, k::Int=1; step=:unit) -> Vector` | Extract a gap-aware within-entity $k$-period lead vector for `var` (`NaN` across missing periods and entity ends). |
+| [panel_diff](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel.jl) | `panel_diff(pd::PanelData, var, k::Int=1; step=:unit) -> Vector` | Compute a gap-aware within-entity $k$-period difference vector $x_{i,t} - x_{i,t-k}$. |
+| [add_panel_lag](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel.jl) | `add_panel_lag(pd::PanelData, var, k::Int=1; step=:unit) -> PanelData` | Return a new `PanelData` appending the within-entity $k$-period lag column named `"lag{k}_{var}"`. |
+| [add_panel_lead](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel.jl) | `add_panel_lead(pd::PanelData, var, k::Int=1; step=:unit) -> PanelData` | Return a new `PanelData` appending the within-entity $k$-period lead column named `"lead{k}_{var}"`. |
+| [add_panel_diff](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/panel.jl) | `add_panel_diff(pd::PanelData, var, k::Int=1; step=:unit) -> PanelData` | Return a new `PanelData` appending the within-entity $k$-period difference column named `"d_{var}"` (`k == 1`) or `"d{k}_{var}"` (`k > 1`). |
 
 ## Cross-section and panel design-matrix expansions
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [encode_dummies](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/cross_section.jl) | `encode_dummies(d_or_df, cols; drop_first=true, ref=nothing, prefix=true, keep_original=false)` | Expand discrete categorical columns into `{0, 1}` dummy indicators on `CrossSectionData`, `PanelData`, or `DataFrame` while propagating `NaN`. |
-| [add_interactions](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/cross_section.jl) | `add_interactions(d, pairs; center=false, weighted=true)` | Append pairwise or higher-order multiplicative interaction columns joined by `":"` (`:a => :b`) with optional survey-weighted mean centering. |
-| [add_polynomials](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/cross_section.jl) | `add_polynomials(d, vars; degree=2, orthogonal=false)` | Append raw power columns (`x^2, ..., x^degree`) or Modified Gram-Schmidt orthonormal polynomial terms (`orthogonal=true`). |
-| [bin_quantiles](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/data/cross_section.jl) | `bin_quantiles(d::Union{CrossSectionData,PanelData}, var, n_bins::Int=5; by=nothing, weights=nothing, labels=:index, name=nothing)` | Partition `var` (globally, or within `:time`/`:group` on `PanelData`) into tie-consistent empirical-CDF quantile bins (`labels=:index` in `1..n_bins` or `:midpoint` weighted bin means). |
+| [encode_dummies](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/cross_section.jl) | `encode_dummies(d_or_df, cols; drop_first=true, ref=nothing, prefix=true, keep_original=false)` | Expand discrete categorical columns into `{0, 1}` dummy indicators on `CrossSectionData`, `PanelData`, or `DataFrame` while propagating `NaN`. |
+| [add_interactions](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/cross_section.jl) | `add_interactions(d, pairs; center=false, weighted=true)` | Append pairwise or higher-order multiplicative interaction columns joined by `":"` (`:a => :b`) with optional survey-weighted mean centering. |
+| [add_polynomials](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/cross_section.jl) | `add_polynomials(d, vars; degree=2, orthogonal=false)` | Append raw power columns (`x^2, ..., x^degree`) or Modified Gram-Schmidt orthonormal polynomial terms (`orthogonal=true`). |
+| [bin_quantiles](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/data/cross_section.jl) | `bin_quantiles(d::Union{CrossSectionData,PanelData}, var, n_bins::Int=5; by=nothing, weights=nothing, labels=:index, name=nothing)` | Partition `var` (globally, or within `:time`/`:group` on `PanelData`) into tie-consistent empirical-CDF quantile bins (`labels=:index` in `1..n_bins` or `:midpoint` weighted bin means). |
 
 # Examples
 

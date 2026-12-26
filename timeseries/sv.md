@@ -2,20 +2,20 @@
 type: Feature
 title: "Bayesian Stochastic Volatility Models"
 description: "Estimate latent autoregressive log-volatility models with Gaussian or Student-t innovations and return-volatility leverage via Kim-Shephard-Chib and Omori mixture Gibbs sampling."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/volatility/sv
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/volatility/sv
 tags: [time-series, volatility, stochastic-volatility, bayesian, mcmc, gibbs-sampler, ffbs]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-sv
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/volatility/sv
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/volatility/sv
     title: "MacroEconometricModels.jl src/timeseries/volatility/sv source"
   - id: manual-sv
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/stochastic_volatility.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/stochastic_volatility.md
     title: "Stochastic Volatility Models manual"
   - id: api-timeseries
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/timeseries.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/timeseries.md
     title: "Univariate Time Series API reference"
 ---
 
@@ -29,8 +29,8 @@ Bayesian stochastic volatility modeling treats conditional log-variance `h_t = l
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [SVModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/volatility/sv/types.jl) | `SVModel{T<:AbstractFloat} <: AbstractVolatilityModel` (`y`, `h_draws`, `mu_post`, `phi_post`, `sigma_eta_post`, `volatility_mean`, `volatility_quantiles`, `quantile_levels`, `dist`, `leverage`, `n_samples`, `rho_post`, `nu_post`, `dates`, `manifest`) | Posterior container storing MCMC parameter draws, latent `h_draws` (`n_samples x T_obs`), and posterior volatility summaries |
-| [estimate_sv](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/volatility/sv/estimation.jl) | `estimate_sv(y; n_draws=2000, burnin=1000, dist=:normal, leverage=false, quantiles=DEFAULT_QUANTILES_MACRO, dates=nothing, seed=nothing, rng=Random.default_rng()) -> SVModel` | Estimate a Gaussian, Student-`t`, and/or leverage stochastic volatility model via 10-component KSC/Omori FFBS Gibbs sampling |
+| [SVModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/volatility/sv/types.jl) | `SVModel{T<:AbstractFloat} <: AbstractVolatilityModel` (`y`, `h_draws`, `mu_post`, `phi_post`, `sigma_eta_post`, `volatility_mean`, `volatility_quantiles`, `quantile_levels`, `dist`, `leverage`, `n_samples`, `rho_post`, `nu_post`, `dates`, `manifest`) | Posterior container storing MCMC parameter draws, latent `h_draws` (`n_samples x T_obs`), and posterior volatility summaries |
+| [estimate_sv](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/volatility/sv/estimation.jl) | `estimate_sv(y; n_draws=2000, burnin=1000, dist=:normal, leverage=false, quantiles=DEFAULT_QUANTILES_MACRO, dates=nothing, seed=nothing, rng=Random.default_rng()) -> SVModel` | Estimate a Gaussian, Student-`t`, and/or leverage stochastic volatility model via 10-component KSC/Omori FFBS Gibbs sampling |
 
 # Examples
 

@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: MacroEconometricModels.jl
-description: Feature, estimator, solver, and API knowledge bundle for MacroEconometricModels.jl v2.2.0 in Julia; use it to discover and apply empirical and structural macroeconometric methods.
+description: Feature, estimator, solver, and API knowledge bundle for MacroEconometricModels.jl v2.2.1 in Julia; use it to discover and apply empirical and structural macroeconometric methods.
 license: Apache-2.0
 ---
 

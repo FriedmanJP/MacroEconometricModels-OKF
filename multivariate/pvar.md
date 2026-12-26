@@ -2,20 +2,20 @@
 type: Feature
 title: "Dynamic Panel Vector Autoregression"
 description: "Arellano-Bond Difference GMM, Blundell-Bond System GMM, forward orthogonal deviations, Windmeijer finite-sample inference, and Andrews-Lu MMSC selection for dynamic Panel VARs."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/multivariate/pvar
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/multivariate/pvar
 tags: [panel-var, pvar, arellano-bond, blundell-bond, system-gmm, windmeijer, panel]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-pvar
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/multivariate/pvar
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/multivariate/pvar
     title: "MacroEconometricModels.jl src/multivariate/pvar source"
   - id: manual-pvar
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/multivariate/panel_var.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/multivariate/panel_var.md
     title: "Dynamic Panel VAR manual"
   - id: api-multivariate
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/multivariate.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/multivariate.md
     title: "Multivariate Time Series API reference"
 ---
 
@@ -29,14 +29,14 @@ Fitted `PVARModel` instances conform to `StatsAPI.RegressionModel` (`coef`, `vco
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [PVARModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/pvar/types.jl) | `struct PVARModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Fitted dynamic Panel VAR storing slope matrix `Phi`, innovation covariance `Sigma`, Windmeijer/robust `se`, `pvalues`, `m`, `p`, `method`, `transformation`, `steps`, `n_groups`, `n_instruments`, and `manifest`. |
-| [PVARStability](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/pvar/types.jl) | `struct PVARStability{T<:AbstractFloat}` | Companion-matrix stability diagnostic returned by `check_stability` holding complex `eigenvalues`, sorted `moduli`, and `is_stable::Bool` (all moduli `< 1`). |
-| [PVARTestResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/pvar/types.jl) | `struct PVARTestResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` | Overidentification test container returned by `test_hansen_j(::PVARModel)` storing `test_name`, `statistic`, `pvalue`, `df`, `n_instruments`, and `n_params`. |
-| [estimate_pvar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/pvar/estimation.jl) | `estimate_pvar(d::PanelData{T}, p::Int; dependent_vars=nothing, predet_vars=String[], exog_vars=String[], transformation::Symbol=:fd, steps::Symbol=:two_step, system_instruments::Bool=false, system_constant::Bool=true, min_lag_endo::Int=2, max_lag_endo::Int=99, collapse::Bool=false, pca_instruments::Bool=false, pca_max_components::Int=0, max_iter::Int=100, dates=nothing) -> PVARModel{T}` | Estimate a dynamic `PVAR(p)` by Difference GMM or Blundell-Bond System GMM with `:fd` or `:fod` fixed-effect elimination and Windmeijer two-step SEs. |
-| [estimate_pvar_feols](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/pvar/estimation.jl) | `estimate_pvar_feols(d::PanelData{T}, p::Int; dependent_vars=nothing, predet_vars=String[], exog_vars=String[], dates=nothing) -> PVARModel{T}` | Estimate a `PVAR(p)` via equation-by-equation within-demeaned Fixed-Effects OLS (`method=:fe_ols`). |
-| [select_gmm_mmsc](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/pvar/selection.jl) | `select_gmm_mmsc(model::PVARModel{T}; hq_criterion::Real=2.1) -> NamedTuple` | Compute Andrews-Lu Moment and Model Selection Criteria (`(bic=..., aic=..., hqic=...)`) from Hansen's $J$-statistic on a GMM `PVARModel`. |
-| [select_pvar_lags](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/pvar/selection.jl) | `select_pvar_lags(d::PanelData{T}, max_p::Int; dependent_vars=nothing, kwargs...) -> NamedTuple` | Fit `estimate_pvar` across `1:max_p` on the common transformed sample $t \ge \text{max\_p} + 2$ and return `(table, best_bic, best_aic, best_hqic, models)` with `models::Vector{Union{PVARModel{T},Nothing}}`. |
-| [check_stability](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/multivariate/pvar/analysis.jl) | `check_stability(model::PVARModel{T}) -> PVARStability{T}` | Compute eigenvalues and moduli of the $m p \times m p$ PVAR companion matrix and verify dynamic stability inside the unit circle. |
+| [PVARModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/multivariate/pvar/types.jl) | `struct PVARModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Fitted dynamic Panel VAR storing slope matrix `Phi`, innovation covariance `Sigma`, Windmeijer/robust `se`, `pvalues`, `m`, `p`, `method`, `transformation`, `steps`, `n_groups`, `n_instruments`, and `manifest`. |
+| [PVARStability](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/multivariate/pvar/types.jl) | `struct PVARStability{T<:AbstractFloat}` | Companion-matrix stability diagnostic returned by `check_stability` holding complex `eigenvalues`, sorted `moduli`, and `is_stable::Bool` (all moduli `< 1`). |
+| [PVARTestResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/multivariate/pvar/types.jl) | `struct PVARTestResult{T<:AbstractFloat} <: StatsAPI.HypothesisTest` | Overidentification test container returned by `test_hansen_j(::PVARModel)` storing `test_name`, `statistic`, `pvalue`, `df`, `n_instruments`, and `n_params`. |
+| [estimate_pvar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/multivariate/pvar/estimation.jl) | `estimate_pvar(d::PanelData{T}, p::Int; dependent_vars=nothing, predet_vars=String[], exog_vars=String[], transformation::Symbol=:fd, steps::Symbol=:two_step, system_instruments::Bool=false, system_constant::Bool=true, min_lag_endo::Int=2, max_lag_endo::Int=99, collapse::Bool=false, pca_instruments::Bool=false, pca_max_components::Int=0, max_iter::Int=100, dates=nothing) -> PVARModel{T}` | Estimate a dynamic `PVAR(p)` by Difference GMM or Blundell-Bond System GMM with `:fd` or `:fod` fixed-effect elimination and Windmeijer two-step SEs. |
+| [estimate_pvar_feols](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/multivariate/pvar/estimation.jl) | `estimate_pvar_feols(d::PanelData{T}, p::Int; dependent_vars=nothing, predet_vars=String[], exog_vars=String[], dates=nothing) -> PVARModel{T}` | Estimate a `PVAR(p)` via equation-by-equation within-demeaned Fixed-Effects OLS (`method=:fe_ols`). |
+| [select_gmm_mmsc](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/multivariate/pvar/selection.jl) | `select_gmm_mmsc(model::PVARModel{T}; hq_criterion::Real=2.1) -> NamedTuple` | Compute Andrews-Lu Moment and Model Selection Criteria (`(bic=..., aic=..., hqic=...)`) from Hansen's $J$-statistic on a GMM `PVARModel`. |
+| [select_pvar_lags](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/multivariate/pvar/selection.jl) | `select_pvar_lags(d::PanelData{T}, max_p::Int; dependent_vars=nothing, kwargs...) -> NamedTuple` | Fit `estimate_pvar` across `1:max_p` on the common transformed sample $t \ge \text{max\_p} + 2$ and return `(table, best_bic, best_aic, best_hqic, models)` with `models::Vector{Union{PVARModel{T},Nothing}}`. |
+| [check_stability](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/multivariate/pvar/analysis.jl) | `check_stability(model::PVARModel{T}) -> PVARStability{T}` | Compute eigenvalues and moduli of the $m p \times m p$ PVAR companion matrix and verify dynamic stability inside the unit circle. |
 
 # Examples
 

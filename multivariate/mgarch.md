@@ -2,23 +2,23 @@
 type: Feature
 title: "Multivariate GARCH"
 description: "Bollerslev Constant Conditional Correlation (CCC), Engle and Aielli Dynamic Conditional Correlation (DCC/cDCC), and Engle-Kroner scalar or diagonal BEKK conditional covariance models and multi-step forecasts."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/volatility/mgarch
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/volatility/mgarch
 tags: [mgarch, ccc-garch, dcc-garch, cdcc, bekk, conditional-covariance, volatility]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-mgarch
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/volatility/mgarch
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/volatility/mgarch
     title: "MacroEconometricModels.jl src/timeseries/volatility/mgarch source"
   - id: manual-dcc
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/multivariate/dcc_garch.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/multivariate/dcc_garch.md
     title: "Conditional Correlation GARCH manual"
   - id: manual-bekk
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/multivariate/bekk_garch.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/multivariate/bekk_garch.md
     title: "BEKK Covariance GARCH manual"
   - id: api-timeseries
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/timeseries.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/timeseries.md
     title: "Univariate Time Series API reference"
 ---
 
@@ -32,15 +32,15 @@ All estimators accept raw numeric matrices or multi-column `TimeSeriesData`, com
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [AbstractMGARCHModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/core/types.jl) | `abstract type AbstractMGARCHModel <: StatsAPI.RegressionModel end` | Core abstract supertype for all Multivariate GARCH conditional covariance estimators. |
-| [MGARCHModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/volatility/mgarch/types.jl) | `struct MGARCHModel{T<:AbstractFloat} <: AbstractMGARCHModel` | Fitted CCC, DCC/cDCC, or BEKK model storing `Y`, `mu`, univariate `margins`, `(n × n × T)` `H`, correlation `R`, `Rbar`, `params`, QML sandwich `param_vcov`, `loglik`, `aic`, `bic`, `kind`, `correction`, `bekk_kind`, and `converged`. |
-| [MGARCHForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/volatility/mgarch/types.jl) | `struct MGARCHForecast{T<:AbstractFloat} <: AbstractForecastResult{T}` | Multi-step conditional covariance forecast container storing `(n × n × horizon)` `covariance`, `horizon`, `kind` (`:ccc`, `:dcc`, `:bekk`), `n`, and `dates`. |
-| [estimate_ccc](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/volatility/mgarch/ccc.jl) | `estimate_ccc(Y, p::Int=1, q::Int=1; dates=nothing) -> MGARCHModel` | Fit Bollerslev's Constant Conditional Correlation `CCC-GARCH(p, q)` model (`kind=:ccc`) on a matrix or `TimeSeriesData`. |
-| [estimate_dcc](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/volatility/mgarch/dcc.jl) | `estimate_dcc(Y, p::Int=1, q::Int=1; correction::Symbol=:none, max_iter::Int=2000, dates=nothing) -> MGARCHModel` | Fit Engle's Dynamic Conditional Correlation (`correction=:none`) or Aielli's `cDCC` (`correction=:aielli`) `DCC-GARCH(p, q)` model (`kind=:dcc`) via two-stage QMLE. |
-| [estimate_bekk](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/volatility/mgarch/bekk.jl) | `estimate_bekk(Y; kind::Symbol=:scalar, max_iter=nothing, dates=nothing) -> MGARCHModel` | Fit a variance-targeted `:scalar` (2 parameters) or `:diagonal` (`2n` parameters) `BEKK(1, 1)` conditional covariance model by one-step Gaussian QMLE. |
-| [covariances](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/volatility/mgarch/types.jl) | `covariances(m::MGARCHModel{T}) -> Array{T,3}` | Return the `(n × n × T)` array of in-sample conditional covariance matrices $H_t$. |
-| [correlations](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/volatility/mgarch/types.jl) | `correlations(m::MGARCHModel{T}) -> Array{T,3}` | Return the `(n × n × T)` array of conditional correlation matrices $R_t$ (time-varying for DCC/cDCC and BEKK; broadcast constant correlation for CCC). |
-| [variances](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/volatility/mgarch/types.jl) | `variances(m::MGARCHModel{T}) -> Matrix{T}` | Return the `(T × n)` matrix of diagonal conditional variances $H_{ii,t}$ across all $n$ series. |
+| [AbstractMGARCHModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/core/types.jl) | `abstract type AbstractMGARCHModel <: StatsAPI.RegressionModel end` | Core abstract supertype for all Multivariate GARCH conditional covariance estimators. |
+| [MGARCHModel](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/volatility/mgarch/types.jl) | `struct MGARCHModel{T<:AbstractFloat} <: AbstractMGARCHModel` | Fitted CCC, DCC/cDCC, or BEKK model storing `Y`, `mu`, univariate `margins`, `(n × n × T)` `H`, correlation `R`, `Rbar`, `params`, QML sandwich `param_vcov`, `loglik`, `aic`, `bic`, `kind`, `correction`, `bekk_kind`, and `converged`. |
+| [MGARCHForecast](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/volatility/mgarch/types.jl) | `struct MGARCHForecast{T<:AbstractFloat} <: AbstractForecastResult{T}` | Multi-step conditional covariance forecast container storing `(n × n × horizon)` `covariance`, `horizon`, `kind` (`:ccc`, `:dcc`, `:bekk`), `n`, and `dates`. |
+| [estimate_ccc](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/volatility/mgarch/ccc.jl) | `estimate_ccc(Y, p::Int=1, q::Int=1; dates=nothing) -> MGARCHModel` | Fit Bollerslev's Constant Conditional Correlation `CCC-GARCH(p, q)` model (`kind=:ccc`) on a matrix or `TimeSeriesData`. |
+| [estimate_dcc](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/volatility/mgarch/dcc.jl) | `estimate_dcc(Y, p::Int=1, q::Int=1; correction::Symbol=:none, max_iter::Int=2000, dates=nothing) -> MGARCHModel` | Fit Engle's Dynamic Conditional Correlation (`correction=:none`) or Aielli's `cDCC` (`correction=:aielli`) `DCC-GARCH(p, q)` model (`kind=:dcc`) via two-stage QMLE. |
+| [estimate_bekk](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/volatility/mgarch/bekk.jl) | `estimate_bekk(Y; kind::Symbol=:scalar, max_iter=nothing, dates=nothing) -> MGARCHModel` | Fit a variance-targeted `:scalar` (2 parameters) or `:diagonal` (`2n` parameters) `BEKK(1, 1)` conditional covariance model by one-step Gaussian QMLE. |
+| [covariances](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/volatility/mgarch/types.jl) | `covariances(m::MGARCHModel{T}) -> Array{T,3}` | Return the `(n × n × T)` array of in-sample conditional covariance matrices $H_t$. |
+| [correlations](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/volatility/mgarch/types.jl) | `correlations(m::MGARCHModel{T}) -> Array{T,3}` | Return the `(n × n × T)` array of conditional correlation matrices $R_t$ (time-varying for DCC/cDCC and BEKK; broadcast constant correlation for CCC). |
+| [variances](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/volatility/mgarch/types.jl) | `variances(m::MGARCHModel{T}) -> Matrix{T}` | Return the `(T × n)` matrix of diagonal conditional variances $H_{ii,t}$ across all $n$ series. |
 
 # Examples
 

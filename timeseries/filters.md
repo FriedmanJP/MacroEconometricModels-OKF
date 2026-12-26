@@ -2,29 +2,29 @@
 type: Feature
 title: "Trend-Cycle Filters"
 description: "Decompose univariate macroeconomic time series into trend and cyclical components via Hodrick-Prescott, Phillips-Shi boosted HP, Hamilton regression, Baxter-King band-pass, and Beveridge-Nelson filters."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/filters
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/filters
 tags: [time-series, filters, trend-cycle, hodrick-prescott, hamilton-filter, baxter-king, beveridge-nelson]
 generated: { by: "antigravity/gemini-4-carbon-high", at: "2026-12-23T13:40:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-filters
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/timeseries/filters
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/timeseries/filters
     title: "MacroEconometricModels.jl src/timeseries/filters source"
   - id: manual-hp
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/hp_filter.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/hp_filter.md
     title: "Hodrick-Prescott Filtering manual"
   - id: manual-hamilton
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/hamilton_filter.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/hamilton_filter.md
     title: "Hamilton Regression Filter manual"
   - id: manual-bn
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/beveridge_nelson.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/beveridge_nelson.md
     title: "Beveridge-Nelson Decomposition manual"
   - id: manual-bp
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/timeseries/bandpass_filters.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/timeseries/bandpass_filters.md
     title: "Band-Pass Filtering manual"
   - id: api-timeseries
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/timeseries.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/timeseries.md
     title: "Univariate Time Series API reference"
 ---
 
@@ -38,17 +38,17 @@ Every filter accepts either a real `AbstractVector` or a single-variable [Typed 
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [HPFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/filters/types.jl) | `HPFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`trend`, `cycle`, `lambda`, `T_obs`, `dates`) | Full-sample Hodrick-Prescott decomposition container |
-| [BoostedHPFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/filters/types.jl) | `BoostedHPFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`trend`, `cycle`, `lambda`, `iterations`, `stopping`, `bic_path`, `adf_pvalues`, `T_obs`, `dates`) | Iterated Phillips-Shi boosted HP result with BIC and ADF stopping diagnostics |
-| [HamiltonFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/filters/types.jl) | `HamiltonFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`trend`, `cycle`, `beta`, `h`, `p`, `T_obs`, `valid_range`, `dates`) | One-sided Hamilton (2018) projection result over `valid_range = (h+p):T_obs` |
-| [BeveridgeNelsonFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/filters/types.jl) | `BeveridgeNelsonFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`trend`, `cycle`, `drift`, `long_run_multiplier`, `arima_order`, `T_obs`, `dates`) | Permanent/transitory `I(1)` decomposition result with drift and long-run multiplier `psi(1)` |
-| [BaxterKingFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/filters/types.jl) | `BaxterKingFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`cycle`, `trend`, `weights`, `pl`, `pu`, `K`, `T_obs`, `valid_range`, `dates`) | Symmetric finite-MA band-pass result over `valid_range = (K+1):(T_obs-K)` |
-| [BandpassFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/filters/types.jl) | `BandpassFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`trend`, `cycle`, `f_low`, `f_high`, `T_obs`, `dates`) | Result container returned by FFT ideal band-pass filtering (`filter_bandpass`) |
-| [filter_hp](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/filters/hp.jl) | `filter_hp(y; lambda=1600.0, dates=nothing) -> HPFilterResult` | Penalized second-difference smoother (`lambda = 6.25` annual, `1600` quarterly, `129600` monthly) |
-| [filter_boosted_hp](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/filters/boosted_hp.jl) | `filter_boosted_hp(y; lambda=1600.0, stopping=:bic, max_iter=100, alpha=0.05, dates=nothing) -> BoostedHPFilterResult` | Phillips-Shi (2021) boosted HP filter with `:bic`, `:adf`, or `:fixed` stopping rules |
-| [filter_hamilton](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/filters/hamilton.jl) | `filter_hamilton(y; h=8, p=4, dates=nothing) -> HamiltonFilterResult` | Hamilton (2018) `h`-step-ahead `p`-lag OLS detrending projection (`T_obs >= h + 2p`) |
-| [filter_beveridge_nelson](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/filters/beveridge_nelson.jl) | `filter_beveridge_nelson(y; method=:arima, p=:auto, q=:auto, max_terms=500, cycle_order=2, dates=nothing) -> BeveridgeNelsonFilterResult` | Beveridge-Nelson (1981) ARIMA or Morley-Nelson-Zivot (2003) correlated UC decomposition |
-| [filter_baxter_king](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/timeseries/filters/baxter_king.jl) | `filter_baxter_king(y; pl=6, pu=32, K=12, dates=nothing) -> BaxterKingFilterResult` | Baxter-King (1999) zero-sum symmetric band-pass filter passing periods `[pl, pu]` |
+| [HPFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/filters/types.jl) | `HPFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`trend`, `cycle`, `lambda`, `T_obs`, `dates`) | Full-sample Hodrick-Prescott decomposition container |
+| [BoostedHPFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/filters/types.jl) | `BoostedHPFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`trend`, `cycle`, `lambda`, `iterations`, `stopping`, `bic_path`, `adf_pvalues`, `T_obs`, `dates`) | Iterated Phillips-Shi boosted HP result with BIC and ADF stopping diagnostics |
+| [HamiltonFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/filters/types.jl) | `HamiltonFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`trend`, `cycle`, `beta`, `h`, `p`, `T_obs`, `valid_range`, `dates`) | One-sided Hamilton (2018) projection result over `valid_range = (h+p):T_obs` |
+| [BeveridgeNelsonFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/filters/types.jl) | `BeveridgeNelsonFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`trend`, `cycle`, `drift`, `long_run_multiplier`, `arima_order`, `T_obs`, `dates`) | Permanent/transitory `I(1)` decomposition result with drift and long-run multiplier `psi(1)` |
+| [BaxterKingFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/filters/types.jl) | `BaxterKingFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`cycle`, `trend`, `weights`, `pl`, `pu`, `K`, `T_obs`, `valid_range`, `dates`) | Symmetric finite-MA band-pass result over `valid_range = (K+1):(T_obs-K)` |
+| [BandpassFilterResult](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/filters/types.jl) | `BandpassFilterResult{T<:AbstractFloat} <: AbstractFilterResult` (`trend`, `cycle`, `f_low`, `f_high`, `T_obs`, `dates`) | Result container returned by FFT ideal band-pass filtering (`filter_bandpass`) |
+| [filter_hp](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/filters/hp.jl) | `filter_hp(y; lambda=1600.0, dates=nothing) -> HPFilterResult` | Penalized second-difference smoother (`lambda = 6.25` annual, `1600` quarterly, `129600` monthly) |
+| [filter_boosted_hp](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/filters/boosted_hp.jl) | `filter_boosted_hp(y; lambda=1600.0, stopping=:bic, max_iter=100, alpha=0.05, dates=nothing) -> BoostedHPFilterResult` | Phillips-Shi (2021) boosted HP filter with `:bic`, `:adf`, or `:fixed` stopping rules |
+| [filter_hamilton](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/filters/hamilton.jl) | `filter_hamilton(y; h=8, p=4, dates=nothing) -> HamiltonFilterResult` | Hamilton (2018) `h`-step-ahead `p`-lag OLS detrending projection (`T_obs >= h + 2p`) |
+| [filter_beveridge_nelson](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/filters/beveridge_nelson.jl) | `filter_beveridge_nelson(y; method=:arima, p=:auto, q=:auto, max_terms=500, cycle_order=2, dates=nothing) -> BeveridgeNelsonFilterResult` | Beveridge-Nelson (1981) ARIMA or Morley-Nelson-Zivot (2003) correlated UC decomposition |
+| [filter_baxter_king](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/timeseries/filters/baxter_king.jl) | `filter_baxter_king(y; pl=6, pu=32, K=12, dates=nothing) -> BaxterKingFilterResult` | Baxter-King (1999) zero-sum symmetric band-pass filter passing periods `[pl, pu]` |
 
 # Examples
 

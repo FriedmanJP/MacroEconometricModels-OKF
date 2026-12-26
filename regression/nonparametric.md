@@ -2,29 +2,29 @@
 type: Feature
 title: "Kernel Density, Local Polynomial, LOWESS, Binscatter, and Spline Nonparametrics"
 description: "Univariate kernel density estimation with Silverman and Sheather-Jones bandwidths, Nadaraya-Watson and local-polynomial kernel regression, Cleveland robust LOWESS smoothing, and compositions with covariate-adjusted binscatter and B-spline series regression."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/regression/nonparametric
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/regression/nonparametric
 tags: [regression, nonparametrics, kde, kernel-regression, local-polynomial, lowess, binscatter, b-splines]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:26:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:27:00Z" }
 sources:
   - id: src-nonparametric
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/regression/nonparametric
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/regression/nonparametric
     title: "MacroEconometricModels.jl src/regression/nonparametric source"
   - id: manual-kde
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/kernel_density.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/kernel_density.md
     title: "Kernel Density Estimation manual"
   - id: manual-lpoly
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/local_polynomial_regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/local_polynomial_regression.md
     title: "Local Polynomial Regression manual"
   - id: manual-binscatter
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/binscatter.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/binscatter.md
     title: "Covariate-Adjusted Binscatter manual"
   - id: manual-spline
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/spline_regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/spline_regression.md
     title: "Spline Series Regression manual"
   - id: api-regression
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/regression.md
     title: "Regression Econometrics API reference"
 ---
 
@@ -38,12 +38,12 @@ When forming unpenalized OLS regressions on `bs.basis_matrix`, omit any separate
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [`KernelDensity`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/nonparametric/types.jl) | `struct KernelDensity{T<:AbstractFloat} <: AbstractAnalysisResult` | Univariate kernel density estimate storing evaluation grid `x`, estimated `density`, `bandwidth`, `kernel`, `bw_method`, `data`, and `nobs` |
-| [`KernelRegression`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/nonparametric/types.jl) | `struct KernelRegression{T<:AbstractFloat} <: AbstractAnalysisResult` | Nonparametric kernel regression result storing sorted evaluation abscissae `x`, `fitted` conditional means, pointwise `se`, `bandwidth`, `method`, `degree`, `kernel`, `bw_method`, `sigma2`, and `nobs` |
-| [`LowessFit`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/nonparametric/types.jl) | `struct LowessFit{T<:AbstractFloat} <: AbstractAnalysisResult` | Cleveland robust LOWESS fit storing sorted `x`, `fitted` smoothed values, aligned `ydata`, neighborhood fraction `span`, robustness iterations `iter`, and `nobs` |
-| [`estimate_kde`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/nonparametric/density.jl) | `estimate_kde(y::AbstractVector{<:Real}; kernel=:gaussian, bw=:silverman, npoints=512, cut=3.0) -> KernelDensity{T}` | Estimate univariate kernel density over `[min(y) - cut*h, max(y) + cut*h]` with `:silverman`, `:sj`, or numeric `bw` |
-| [`estimate_kernel_reg`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/nonparametric/kernel_reg.jl) | `estimate_kernel_reg(y::AbstractVector{<:Real}, x::AbstractVector{<:Real}; method=:ll, degree=1, bw=:cv, kernel=:gaussian) -> KernelRegression{T}` | Estimate Nadaraya-Watson (`:nw`), local-linear (`:ll`), or degree-$p$ local-polynomial (`:lp`) regression with `:cv`, `:rot`, or scalar bandwidth |
-| [`estimate_lowess`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/nonparametric/lowess.jl) | `estimate_lowess(y::AbstractVector{<:Real}, x::AbstractVector{<:Real}; f=2//3, iter=3, delta=nothing) -> LowessFit{T}` | Fit Cleveland's tricube-weighted local linear LOWESS smoother with `iter` bisquare robustness passes |
+| [`KernelDensity`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/nonparametric/types.jl) | `struct KernelDensity{T<:AbstractFloat} <: AbstractAnalysisResult` | Univariate kernel density estimate storing evaluation grid `x`, estimated `density`, `bandwidth`, `kernel`, `bw_method`, `data`, and `nobs` |
+| [`KernelRegression`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/nonparametric/types.jl) | `struct KernelRegression{T<:AbstractFloat} <: AbstractAnalysisResult` | Nonparametric kernel regression result storing sorted evaluation abscissae `x`, `fitted` conditional means, pointwise `se`, `bandwidth`, `method`, `degree`, `kernel`, `bw_method`, `sigma2`, and `nobs` |
+| [`LowessFit`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/nonparametric/types.jl) | `struct LowessFit{T<:AbstractFloat} <: AbstractAnalysisResult` | Cleveland robust LOWESS fit storing sorted `x`, `fitted` smoothed values, aligned `ydata`, neighborhood fraction `span`, robustness iterations `iter`, and `nobs` |
+| [`estimate_kde`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/nonparametric/density.jl) | `estimate_kde(y::AbstractVector{<:Real}; kernel=:gaussian, bw=:silverman, npoints=512, cut=3.0) -> KernelDensity{T}` | Estimate univariate kernel density over `[min(y) - cut*h, max(y) + cut*h]` with `:silverman`, `:sj`, or numeric `bw` |
+| [`estimate_kernel_reg`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/nonparametric/kernel_reg.jl) | `estimate_kernel_reg(y::AbstractVector{<:Real}, x::AbstractVector{<:Real}; method=:ll, degree=1, bw=:cv, kernel=:gaussian) -> KernelRegression{T}` | Estimate Nadaraya-Watson (`:nw`), local-linear (`:ll`), or degree-$p$ local-polynomial (`:lp`) regression with `:cv`, `:rot`, or scalar bandwidth |
+| [`estimate_lowess`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/nonparametric/lowess.jl) | `estimate_lowess(y::AbstractVector{<:Real}, x::AbstractVector{<:Real}; f=2//3, iter=3, delta=nothing) -> LowessFit{T}` | Fit Cleveland's tricube-weighted local linear LOWESS smoother with `iter` bisquare robustness passes |
 
 # Examples
 

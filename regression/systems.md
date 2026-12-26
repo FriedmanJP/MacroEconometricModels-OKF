@@ -2,20 +2,20 @@
 type: Feature
 title: "Seemingly Unrelated Regressions and Three-Stage Least Squares"
 description: "Multi-equation Seemingly Unrelated Regressions (SUR) with optional Gaussian-MLE iteration and linear cross-equation restrictions, alongside Three-Stage Least Squares (3SLS) simultaneous-system estimation."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/regression/systems
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/regression/systems
 tags: [regression, sur, 3sls, simultaneous-equations, fgls, zellner, systems-estimation]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-systems
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5b436053/src/regression/systems
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/regression/systems
     title: "MacroEconometricModels.jl src/regression/systems source"
   - id: manual-systems
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/regression/equation_systems.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/regression/equation_systems.md
     title: "Simultaneous Equation Systems manual"
   - id: api-regression
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/api/regression.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/regression.md
     title: "Regression Econometrics API reference"
 ---
 
@@ -29,10 +29,10 @@ Each equation in `eqs` is passed as a `(y_j, X_j)` or `(y_j, X_j, varnames_j)` t
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [`SURModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/systems/types.jl) | `struct SURModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Fitted SUR system storing `eqnames`, per-equation `varnames`, `betas`, `ses`, `residuals`, and `fitted`, stacked `vcov_mat`, $M \times M$ `Sigma`, `det_sigma`, `mcelroy_r2`, `loglik`, `iterations`, and `iterated` |
-| [`ThreeSLSModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/systems/types.jl) | `struct ThreeSLSModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Fitted 3SLS simultaneous system storing `eqnames`, per-equation `varnames`, `betas`, `ses`, `residuals`, `fitted`, and `n_instruments`, stacked `vcov_mat`, $M \times M$ `Sigma`, `det_sigma`, and `mcelroy_r2` |
-| [`estimate_sur`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/systems/sur.jl) | `estimate_sur(eqs::AbstractVector; iterate=false, tol=default_abstol(Float64), max_iter=100, restrict=nothing, eqnames=nothing) -> SURModel{Float64}` | Estimate an $M$-equation Seemingly Unrelated Regressions system via two-step or iterated Gaussian-MLE FGLS with optional `restrict=(R, r)` cross-equation constraints |
-| [`estimate_3sls`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/regression/systems/threesls.jl) | `estimate_3sls(eqs::AbstractVector, Z; instruments=:common, eqnames=nothing) -> ThreeSLSModel{Float64}` | Estimate a simultaneous-equation system by Three-Stage Least Squares using a shared instrument matrix (`:common`) or per-equation instrument matrices (`:perequation`) |
+| [`SURModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/systems/types.jl) | `struct SURModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Fitted SUR system storing `eqnames`, per-equation `varnames`, `betas`, `ses`, `residuals`, and `fitted`, stacked `vcov_mat`, $M \times M$ `Sigma`, `det_sigma`, `mcelroy_r2`, `loglik`, `iterations`, and `iterated` |
+| [`ThreeSLSModel`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/systems/types.jl) | `struct ThreeSLSModel{T<:AbstractFloat} <: StatsAPI.RegressionModel` | Fitted 3SLS simultaneous system storing `eqnames`, per-equation `varnames`, `betas`, `ses`, `residuals`, `fitted`, and `n_instruments`, stacked `vcov_mat`, $M \times M$ `Sigma`, `det_sigma`, and `mcelroy_r2` |
+| [`estimate_sur`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/systems/sur.jl) | `estimate_sur(eqs::AbstractVector; iterate=false, tol=default_abstol(Float64), max_iter=100, restrict=nothing, eqnames=nothing) -> SURModel{Float64}` | Estimate an $M$-equation Seemingly Unrelated Regressions system via two-step or iterated Gaussian-MLE FGLS with optional `restrict=(R, r)` cross-equation constraints |
+| [`estimate_3sls`](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/regression/systems/threesls.jl) | `estimate_3sls(eqs::AbstractVector, Z; instruments=:common, eqnames=nothing) -> ThreeSLSModel{Float64}` | Estimate a simultaneous-equation system by Three-Stage Least Squares using a shared instrument matrix (`:common`) or per-equation instrument matrices (`:perequation`) |
 
 # Examples
 

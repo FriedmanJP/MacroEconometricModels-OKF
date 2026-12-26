@@ -2,38 +2,38 @@
 type: Feature
 title: "Baqaee-Farhi Nonlinear Production Networks and Misallocation"
 description: "Nested-CES production network calibration, Hulten Domar weights, second-order macroeconomic curvature and factor-price incidence, exact sparse nonlinear equilibrium, and distorted markup-wedge misallocation."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_network.jl
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_network.jl
 tags: [input-output, production-networks, baqaee-farhi, domar-weights, ces, misallocation, markups]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:15:00Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
 sources:
   - id: src-bf-network
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_network.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_network.jl
     title: "MacroEconometricModels.jl src/io/bf_network.jl source"
   - id: src-bf-hessian
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_hessian.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_hessian.jl
     title: "MacroEconometricModels.jl src/io/bf_hessian.jl source"
   - id: src-bf-equilibrium
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_equilibrium.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_equilibrium.jl
     title: "MacroEconometricModels.jl src/io/bf_equilibrium.jl source"
   - id: src-bf-wedges
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_wedges.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_wedges.jl
     title: "MacroEconometricModels.jl src/io/bf_wedges.jl source"
   - id: src-bf-misalloc
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_misalloc.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_misalloc.jl
     title: "MacroEconometricModels.jl src/io/bf_misalloc.jl source"
   - id: src-bf-domar
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/baqaee_farhi.jl
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/baqaee_farhi.jl
     title: "MacroEconometricModels.jl src/io/baqaee_farhi.jl source"
   - id: manual-bf-agg
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/io/baqaee_farhi_aggregation.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/io/baqaee_farhi_aggregation.md
     title: "Macroeconomic Production Networks manual page"
   - id: manual-bf-eq
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/io/nonlinear_network_equilibrium.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/io/nonlinear_network_equilibrium.md
     title: "Nonlinear Network Equilibrium manual page"
   - id: manual-bf-misalloc
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/docs/src/io/network_misallocation.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/io/network_misallocation.md
     title: "Distorted Network Misallocation manual page"
 ---
 
@@ -49,30 +49,30 @@ When markups or tax wedges distort marginal-cost pricing ($\mu_i > 1$), double m
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [ProductionNetwork](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_network.jl) | `struct ProductionNetwork{T<:AbstractFloat}` | Calibrated row-oriented sparse nested-CES network storing `Omega::SparseMatrixCSC`, `theta`, cost/revenue Domar weights, `mu`, factors, and `outer_nodes`. |
-| [BFLocal](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_hessian.jl) | `struct BFLocal{T<:AbstractFloat} <: AbstractIOResult` | Local efficient-economy expansion holding Hulten `first_order`, $n \times n$ `second_order` Hessian, node Domar weights, factor shares `Lambda`, and `elasticities`. |
-| [BFElasticities](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_hessian.jl) | `struct BFElasticities{T<:AbstractFloat} <: AbstractIOResult` | General-equilibrium comparative-statics matrices `dlogw_dlogA`, `dlogp_dlogA`, and Domar-share derivatives `dlambda_dlogA`. |
-| [BFEquilibrium](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_equilibrium.jl) | `struct BFEquilibrium{T<:AbstractFloat} <: AbstractIOResult` | Exact nonlinear nested-CES general-equilibrium solution storing `dlogY`, prices `p`, wages `w`, post-shock `Omega`, `hulten`, `technology`, `allocative`, and convergence status. |
-| [BFShockCurve](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_hessian.jl) | `struct BFShockCurve{T<:AbstractFloat} <: AbstractIOResult` | Single-sector productivity shock grid pairing `shocks` with `exact` nonlinear, `hulten` first-order, and `second_order` quadratic $\Delta \log Y$ curves. |
-| [BFWedgeDecomp](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_wedges.jl) | `struct BFWedgeDecomp{T<:AbstractFloat} <: AbstractIOResult` | Baqaee-Farhi (2020) Theorem 1 decomposition of `dlogY` into `technology`, `allocative` (`allocative_mu` + `allocative_factor`), and `factor_supply`. |
-| [BFMisallocation](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_misalloc.jl) | `struct BFMisallocation{T<:AbstractFloat} <: AbstractIOResult` | Proposition 5 misallocation audit storing exact frontier `distance` $\log(Y^*/Y)$, `first_order`, Harberger `second_order`, and markup Hessian `H_mu`. |
+| [ProductionNetwork](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_network.jl) | `struct ProductionNetwork{T<:AbstractFloat}` | Calibrated row-oriented sparse nested-CES network storing `Omega::SparseMatrixCSC`, `theta`, cost/revenue Domar weights, `mu`, factors, and `outer_nodes`. |
+| [BFLocal](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_hessian.jl) | `struct BFLocal{T<:AbstractFloat} <: AbstractIOResult` | Local efficient-economy expansion holding Hulten `first_order`, $n \times n$ `second_order` Hessian, node Domar weights, factor shares `Lambda`, and `elasticities`. |
+| [BFElasticities](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_hessian.jl) | `struct BFElasticities{T<:AbstractFloat} <: AbstractIOResult` | General-equilibrium comparative-statics matrices `dlogw_dlogA`, `dlogp_dlogA`, and Domar-share derivatives `dlambda_dlogA`. |
+| [BFEquilibrium](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_equilibrium.jl) | `struct BFEquilibrium{T<:AbstractFloat} <: AbstractIOResult` | Exact nonlinear nested-CES general-equilibrium solution storing `dlogY`, prices `p`, wages `w`, post-shock `Omega`, `hulten`, `technology`, `allocative`, and convergence status. |
+| [BFShockCurve](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_hessian.jl) | `struct BFShockCurve{T<:AbstractFloat} <: AbstractIOResult` | Single-sector productivity shock grid pairing `shocks` with `exact` nonlinear, `hulten` first-order, and `second_order` quadratic $\Delta \log Y$ curves. |
+| [BFWedgeDecomp](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_wedges.jl) | `struct BFWedgeDecomp{T<:AbstractFloat} <: AbstractIOResult` | Baqaee-Farhi (2020) Theorem 1 decomposition of `dlogY` into `technology`, `allocative` (`allocative_mu` + `allocative_factor`), and `factor_supply`. |
+| [BFMisallocation](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_misalloc.jl) | `struct BFMisallocation{T<:AbstractFloat} <: AbstractIOResult` | Proposition 5 misallocation audit storing exact frontier `distance` $\log(Y^*/Y)$, `first_order`, Harberger `second_order`, and markup Hessian `H_mu`. |
 
 ## Calibration, curvature, nonlinear equilibrium, and wedge functions
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [domar_weights](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/baqaee_farhi.jl) | `domar_weights(io::IOData) -> Vector` | Compute Hulten/Domar sales-to-GDP weights $\lambda_i = x_i / \sum V$ directly from an `IOData` table. |
-| [production_network](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_network.jl) | `production_network(io::IOData; theta=1.0, sigma=1.0, epsilon=1.0, eta=1.0, nests=:single, factors=:single, mu=1.0, check=true) -> ProductionNetwork` | Calibrate a `:single` or `:two`-nest row-oriented sparse CES `ProductionNetwork` with primary factors and sectoral markups `mu >= 1`. |
-| [baqaee_farhi](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_hessian.jl) | `baqaee_farhi(net::ProductionNetwork; hessian=:auto, elasticities=true) -> BFLocal` | Compute first-order Domar elasticities, second-order GDP Hessian (`:auto`, `:full`, or `:none`), and optional `BFElasticities`. |
-| [bf_elasticities](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_hessian.jl) | `bf_elasticities(net::ProductionNetwork) -> BFElasticities` | Solve linear factor-market clearing for general-equilibrium wage, goods-price, and Domar-share incidence matrices with respect to $\log A$. |
-| [bf_quadratic](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_hessian.jl) | `bf_quadratic(net::ProductionNetwork, v::AbstractVector) -> Real` | Evaluate directional second-order productivity curvature $v' H v$ matrix-free via sparse linear solves without forming $H$. |
-| [bf_equilibrium](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_equilibrium.jl) | `bf_equilibrium(net::ProductionNetwork; dlogA=nothing, dlogL=nothing, dlogmu=nothing, method=:newton, tol=(T === Float64 ? 1e-10 : default_abstol(T)), max_iter=500, damping=0.5) -> BFEquilibrium` | Solve the exact nonlinear nested-CES equilibrium under finite productivity, factor-supply, and markup shocks (`:newton` or `:fixedpoint`). |
-| [bf_shock_curve](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_hessian.jl) | `bf_shock_curve(net::ProductionNetwork, sector; range=(-0.5, 0.5), n_points=41, kwargs...) -> BFShockCurve` | Sweep `n_points` productivity shocks on `sector` comparing exact nonlinear GDP against Hulten linear and second-order quadratic approximations. |
-| [cost_based_domar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_wedges.jl) | `cost_based_domar(net::ProductionNetwork) -> Vector` | Extract real-sector cost-based Domar weights $\tilde{\lambda}_P$ from $e_1'(I - \tilde{\Omega})^{-1}$. |
-| [revenue_based_domar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_wedges.jl) | `revenue_based_domar(net::ProductionNetwork) -> Vector` | Extract real-sector revenue-based Domar weights $\lambda_P$ (sales-to-GDP shares) from $e_1'(I - \Omega)^{-1}$ where $\Omega_{ij} = \tilde{\Omega}_{ij}/\mu_i$ on producer rows. |
-| [bf_wedge_decomp](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_wedges.jl) | `bf_wedge_decomp(net::ProductionNetwork; dlogA=nothing, dlogL=nothing, dlogmu=nothing, kwargs...) -> BFWedgeDecomp` | Decompose distorted-network GDP growth into cost-Domar technology, markup-wedge allocative, factor-reallocation, and factor-supply terms. |
-| [bf_misallocation](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_misalloc.jl) | `bf_misallocation(net::ProductionNetwork; point=:efficient, hessian=:auto) -> BFMisallocation` | Compute exact nonlinear distance $\log(Y^*/Y)$ (independent of `point`), `first_order` (`0` at `:efficient`; eq. 14 $g'\Delta\log\mu$ at `:observed`), Harberger `second_order` (frontier approx only at `:efficient`), and markup Hessian `H_mu`. |
-| [bf_wedge_quadratic](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5b436053/src/io/bf_misalloc.jl) | `bf_wedge_quadratic(net::ProductionNetwork, v::AbstractVector; point=:efficient) -> Real` | Evaluate directional markup curvature $v' H_\mu v$ matrix-free at `:efficient` (Harberger) or `:observed` shares. |
+| [domar_weights](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/baqaee_farhi.jl) | `domar_weights(io::IOData) -> Vector` | Compute Hulten/Domar sales-to-GDP weights $\lambda_i = x_i / \sum V$ directly from an `IOData` table. |
+| [production_network](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_network.jl) | `production_network(io::IOData; theta=1.0, sigma=1.0, epsilon=1.0, eta=1.0, nests=:single, factors=:single, mu=1.0, check=true) -> ProductionNetwork` | Calibrate a `:single` or `:two`-nest row-oriented sparse CES `ProductionNetwork` with primary factors and sectoral markups `mu >= 1`. |
+| [baqaee_farhi](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_hessian.jl) | `baqaee_farhi(net::ProductionNetwork; hessian=:auto, elasticities=true) -> BFLocal` | Compute first-order Domar elasticities, second-order GDP Hessian (`:auto`, `:full`, or `:none`), and optional `BFElasticities`. |
+| [bf_elasticities](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_hessian.jl) | `bf_elasticities(net::ProductionNetwork) -> BFElasticities` | Solve linear factor-market clearing for general-equilibrium wage, goods-price, and Domar-share incidence matrices with respect to $\log A$. |
+| [bf_quadratic](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_hessian.jl) | `bf_quadratic(net::ProductionNetwork, v::AbstractVector) -> Real` | Evaluate directional second-order productivity curvature $v' H v$ matrix-free via sparse linear solves without forming $H$. |
+| [bf_equilibrium](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_equilibrium.jl) | `bf_equilibrium(net::ProductionNetwork; dlogA=nothing, dlogL=nothing, dlogmu=nothing, method=:newton, tol=(T === Float64 ? 1e-10 : default_abstol(T)), max_iter=500, damping=0.5) -> BFEquilibrium` | Solve the exact nonlinear nested-CES equilibrium under finite productivity, factor-supply, and markup shocks (`:newton` or `:fixedpoint`). |
+| [bf_shock_curve](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_hessian.jl) | `bf_shock_curve(net::ProductionNetwork, sector; range=(-0.5, 0.5), n_points=41, kwargs...) -> BFShockCurve` | Sweep `n_points` productivity shocks on `sector` comparing exact nonlinear GDP against Hulten linear and second-order quadratic approximations. |
+| [cost_based_domar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_wedges.jl) | `cost_based_domar(net::ProductionNetwork) -> Vector` | Extract real-sector cost-based Domar weights $\tilde{\lambda}_P$ from $e_1'(I - \tilde{\Omega})^{-1}$. |
+| [revenue_based_domar](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_wedges.jl) | `revenue_based_domar(net::ProductionNetwork) -> Vector` | Extract real-sector revenue-based Domar weights $\lambda_P$ (sales-to-GDP shares) from $e_1'(I - \Omega)^{-1}$ where $\Omega_{ij} = \tilde{\Omega}_{ij}/\mu_i$ on producer rows. |
+| [bf_wedge_decomp](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_wedges.jl) | `bf_wedge_decomp(net::ProductionNetwork; dlogA=nothing, dlogL=nothing, dlogmu=nothing, kwargs...) -> BFWedgeDecomp` | Decompose distorted-network GDP growth into cost-Domar technology, markup-wedge allocative, factor-reallocation, and factor-supply terms. |
+| [bf_misallocation](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_misalloc.jl) | `bf_misallocation(net::ProductionNetwork; point=:efficient, hessian=:auto) -> BFMisallocation` | Compute exact nonlinear distance $\log(Y^*/Y)$ (independent of `point`), `first_order` (`0` at `:efficient`; eq. 14 $g'\Delta\log\mu$ at `:observed`), Harberger `second_order` (frontier approx only at `:efficient`), and markup Hessian `H_mu`. |
+| [bf_wedge_quadratic](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/io/bf_misalloc.jl) | `bf_wedge_quadratic(net::ProductionNetwork, v::AbstractVector; point=:efficient) -> Real` | Evaluate directional markup curvature $v' H_\mu v$ matrix-free at `:efficient` (Harberger) or `:observed` shares. |
 
 # Examples
 
