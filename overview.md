@@ -2,30 +2,31 @@
 type: Package
 title: MacroEconometricModels.jl
 description: Pure-Julia package for empirical and structural macroeconometrics spanning time-series, multivariate, regression, panel, hypothesis-testing, input-output, and dynamic general-equilibrium analysis.
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5581f91e
 tags: [macroeconometrics, julia, time-series, svar, local-projections, dsge, hank, panel, input-output]
-generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-26T13:49:13Z" }
+generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-31T09:00:36Z" }
 verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-23T14:20:00Z" }
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-26T13:59:17Z" }
+  - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-31T09:21:58Z" }
 sources:
   - id: upstream-repo
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1
-    title: MacroEconometricModels.jl v2.2.1 repository
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5581f91e
+    title: MacroEconometricModels.jl v2.2.2 repository
   - id: upstream-readme
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/README.md
-    title: MacroEconometricModels.jl v2.2.1 README
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/README.md
+    title: MacroEconometricModels.jl v2.2.2 README
   - id: upstream-project
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/Project.toml
-    title: MacroEconometricModels.jl v2.2.1 Project.toml
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/Project.toml
+    title: MacroEconometricModels.jl v2.2.2 Project.toml
   - id: upstream-api
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api.md
-    title: MacroEconometricModels.jl v2.2.1 Eleven-Pillar API Reference
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/docs/src/api.md
+    title: MacroEconometricModels.jl v2.2.2 Eleven-Pillar API Reference
 ---
 
-`MacroEconometricModels.jl` (version `2.2.1`, commit `302b4ed1`, Zenodo concept DOI `10.5281/zenodo.18439170`) is a pure-Julia suite for empirical and structural macroeconometrics.[^upstream-repo][^upstream-project][^upstream-readme] Requiring Julia 1.13 or newer and licensed under `GPL-3.0-only`, it provides an end-to-end research workflow from typed data transformation, missing-data imputation, econometric estimation, shock identification, and dynamic equilibrium solution to publication-ready tables, static or interactive figures, AEA bibliographic citations, and checksummed replication archives.[^upstream-readme]
+`MacroEconometricModels.jl` (version `2.2.2`, commit `5581f91e`, Zenodo concept DOI `10.5281/zenodo.18439170`) is a pure-Julia suite for empirical and structural macroeconometrics.[^upstream-repo][^upstream-project][^upstream-readme] Requiring Julia 1.13 or newer and licensed under `GPL-3.0-only`, it provides an end-to-end research workflow from typed data transformation, missing-data imputation, econometric estimation, shock identification, and dynamic equilibrium solution to publication-ready tables, static or interactive figures, AEA bibliographic citations, and checksummed replication archives.[^upstream-readme]
 
-The `v2.2.1` codebase is organized into an eleven-pillar `src/` architecture (`core`, `math`, `data`, `timeseries`, `multivariate`, `regression`, `teststat`, `structural`, `io`, `reporting`, and `plotting`) exposing 1,617 exported symbols, three non-exported `public` contract bindings (`MacroEconometricModels.X13`, `MacroEconometricModels.serial_fields`, and `MacroEconometricModels.serial_construct`), and the `MacroEconometricModels.Presets` benchmark model submodule.[^upstream-api] All action families follow a uniform verb-first grammar (`estimate_*`, `identify_*`, `select_*`, `test_*`, `filter_*`, `dgp_*`, `io_*`), while post-estimation analysis dispatches through shared generics (`irf`, `fevd`, `historical_decomposition`, `forecast`, `nowcast`, `report`, `refs`, `plot_result`).[^upstream-api]
+The `v2.2.2` codebase is organized into an eleven-pillar `src/` architecture (`core`, `math`, `data`, `timeseries`, `multivariate`, `regression`, `teststat`, `structural`, `io`, `reporting`, and `plotting`) exposing 1,617 exported symbols, three non-exported `public` contract bindings (`MacroEconometricModels.X13`, `MacroEconometricModels.serial_fields`, and `MacroEconometricModels.serial_construct`), and the `MacroEconometricModels.Presets` benchmark model submodule.[^upstream-api] All action families follow a uniform verb-first grammar (`estimate_*`, `identify_*`, `select_*`, `test_*`, `filter_*`, `dgp_*`, `io_*`), while post-estimation analysis dispatches through shared generics (`irf`, `fevd`, `historical_decomposition`, `forecast`, `nowcast`, `report`, `refs`, `plot_result`).[^upstream-api]
 
 Twenty offline benchmark datasets (23 `load_example` keys) and more than thirty synthetic data-generating processes (`dgp_*` and `true_*`) ship inside the package, enabling self-contained empirical replication and Monte Carlo verification without external network dependencies.[^upstream-readme]
 
@@ -88,7 +89,7 @@ refs(bvar; format=:bibtex)
 save_plot(plot_result(res_irf; ncols=2), "monetary_irf.svg")
 ```
 
-[^upstream-repo]: MacroEconometricModels.jl v2.2.1 repository
-[^upstream-readme]: MacroEconometricModels.jl v2.2.1 README
-[^upstream-project]: MacroEconometricModels.jl v2.2.1 Project.toml
-[^upstream-api]: MacroEconometricModels.jl v2.2.1 Eleven-Pillar API Reference
+[^upstream-repo]: MacroEconometricModels.jl v2.2.2 repository
+[^upstream-readme]: MacroEconometricModels.jl v2.2.2 README
+[^upstream-project]: MacroEconometricModels.jl v2.2.2 Project.toml
+[^upstream-api]: MacroEconometricModels.jl v2.2.2 Eleven-Pillar API Reference

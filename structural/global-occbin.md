@@ -2,7 +2,7 @@
 type: Feature
 title: "Global Projection, Dynamic Programming, Perfect Foresight, and OccBin"
 description: "Global Chebyshev tensor and Smolyak collocation, policy- and value-function iteration, deterministic nonlinear perfect-foresight boundary-value solvers, and OccBin piecewise-linear occasionally binding constraint recursions."
-resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/structural/dsge
+resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5581f91e/src/structural/dsge
 tags: [global-projection, smolyak, pfi, vfi, perfect-foresight, occbin, zlb]
 generated: { by: "antigravity/gemini-helium-xhigh", at: "2026-12-26T14:00:05Z" }
 verified:
@@ -10,22 +10,22 @@ verified:
   - { by: "antigravity/gemini-helium-xhigh", at: "2026-12-26T14:00:05Z" }
 sources:
   - id: src-dsge
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/302b4ed1/src/structural/dsge
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/tree/5581f91e/src/structural/dsge
     title: "MacroEconometricModels.jl src/structural/dsge source"
   - id: manual-projection
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/structural/spectral_projection.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/docs/src/structural/spectral_projection.md
     title: "Spectral Projection Solvers manual"
   - id: manual-ddp
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/structural/discrete_dynamic_programming.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/docs/src/structural/discrete_dynamic_programming.md
     title: "Discrete Dynamic Programming manual"
   - id: manual-pf
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/structural/perfect_foresight.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/docs/src/structural/perfect_foresight.md
     title: "Deterministic Perfect Foresight manual"
   - id: manual-occbin
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/structural/occbin.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/docs/src/structural/occbin.md
     title: "Occasionally Binding Constraints manual"
   - id: api-structural
-    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/docs/src/api/structural.md
+    resource: https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/docs/src/api/structural.md
     title: "Structural Macroeconomics API reference"
 ---
 
@@ -41,27 +41,27 @@ For deterministic and piecewise-linear transitions, `perfect_foresight` (and `tr
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [DSGEConstraint](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/constraints.jl) | `abstract type DSGEConstraint{T<:AbstractFloat} end` | Abstract supertype for box bounds and nonlinear inequality constraints enforced in steady-state and perfect-foresight solvers. |
-| [VariableBound](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/constraints.jl) | `VariableBound{T}(var_name, lower, upper, target_eq=nothing) <: DSGEConstraint{T}` | Box constraint `lower <= var <= upper` on an endogenous variable with optional complementary `target_eq`. |
-| [NonlinearConstraint](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/constraints.jl) | `NonlinearConstraint{T,F}(fn, label) <: DSGEConstraint{T}` | General nonlinear inequality constraint `fn(y, y_lag, y_lead, e, theta) <= 0` specialized on callable type `F`. |
-| [variable_bound](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/constraints.jl) | `variable_bound(var::Symbol; lower=nothing, upper=nothing, target_eq=nothing) -> VariableBound{Float64}` | Construct a `VariableBound` box constraint on endogenous variable `var`. |
-| [nonlinear_constraint](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/constraints.jl) | `nonlinear_constraint(fn::Function; label="constraint") -> NonlinearConstraint{Float64}` | Construct a `NonlinearConstraint` inequality satisfied when `fn(...) <= 0`. |
-| [perfect_foresight](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/perfect_foresight.jl) | `perfect_foresight(econ::Economy; ss=nothing, n_periods=100, shock_path=nothing, max_iter=100, tol=1e-8, abstol=tol, constraints=nothing, solver=nothing, algorithm=nothing, linear_solver=nothing, sparsity=:auto, initial_state=nothing, terminal_state=nothing, initial_path=nothing, warm_start=:auto, homotopy=false) -> PerfectForesightPath` | Solve the exact nonlinear two-point boundary-value transition path under unanticipated shocks, pre-announced paths, or permanent regime shifts (`constraints=nothing` auto-lowers `@constraints`). |
-| [parse_constraint](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/occbin.jl) | `parse_constraint(expr::Expr, econ::Economy; ss=nothing) -> OccBinConstraint` | Parse an inequality expression such as `:(i_nom[t] >= i_min)` against `econ` into an `OccBinConstraint`. |
-| [occbin_solve](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/occbin.jl) | `occbin_solve(econ::Economy, shock_path; ss=nothing, n_periods=size(shock_path, 1), max_iter=100, curb_retrench=false, anticipated=false) -> OccBinSolution` | Solve piecewise-linear transition dynamics under declarative `@constraints` or explicit one- and two-constraint `OccBinConstraint`/`Expr` regimes with `shock_path` in `1σ` declared-SD units and `anticipated=false` default vs `anticipated=true` across both one- and two-constraint paths (returning `EconomyTransition` on multi-block HA DAGs). |
-| [occbin_irf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/occbin.jl) | `occbin_irf(econ::Economy, constraint, [c2,] shock, horizon; ss=nothing, shock_size=1.0, max_iter=100, curb_retrench=false, anticipated=false) -> OccBinIRF` | Compute linear versus piecewise-linear impulse response trajectories for one or two occasionally binding constraints. |
+| [DSGEConstraint](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/constraints.jl) | `abstract type DSGEConstraint{T<:AbstractFloat} end` | Abstract supertype for box bounds and nonlinear inequality constraints enforced in steady-state and perfect-foresight solvers. |
+| [VariableBound](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/constraints.jl) | `VariableBound{T}(var_name, lower, upper, target_eq=nothing) <: DSGEConstraint{T}` | Box constraint `lower <= var <= upper` on an endogenous variable with optional complementary `target_eq`. |
+| [NonlinearConstraint](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/constraints.jl) | `NonlinearConstraint{T,F}(fn, label) <: DSGEConstraint{T}` | General nonlinear inequality constraint `fn(y, y_lag, y_lead, e, theta) <= 0` specialized on callable type `F`. |
+| [variable_bound](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/constraints.jl) | `variable_bound(var::Symbol; lower=nothing, upper=nothing, target_eq=nothing) -> VariableBound{Float64}` | Construct a `VariableBound` box constraint on endogenous variable `var`. |
+| [nonlinear_constraint](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/constraints.jl) | `nonlinear_constraint(fn::Function; label="constraint") -> NonlinearConstraint{Float64}` | Construct a `NonlinearConstraint` inequality satisfied when `fn(...) <= 0`. |
+| [perfect_foresight](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/perfect_foresight.jl) | `perfect_foresight(econ::Economy; ss=nothing, n_periods=100, shock_path=nothing, max_iter=100, tol=1e-8, abstol=tol, constraints=nothing, solver=nothing, algorithm=nothing, linear_solver=nothing, sparsity=:auto, initial_state=nothing, terminal_state=nothing, initial_path=nothing, warm_start=:auto, homotopy=false) -> PerfectForesightPath` | Solve the exact nonlinear two-point boundary-value transition path under unanticipated shocks, pre-announced paths, or permanent regime shifts (`constraints=nothing` auto-lowers `@constraints`). |
+| [parse_constraint](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/occbin.jl) | `parse_constraint(expr::Expr, econ::Economy; ss=nothing) -> OccBinConstraint` | Parse an inequality expression such as `:(i_nom[t] >= i_min)` against `econ` into an `OccBinConstraint`. |
+| [occbin_solve](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/occbin.jl) | `occbin_solve(econ::Economy, shock_path; ss=nothing, n_periods=size(shock_path, 1), max_iter=100, curb_retrench=false, anticipated=false) -> OccBinSolution` | Solve piecewise-linear transition dynamics under declarative `@constraints` or explicit one- and two-constraint `OccBinConstraint`/`Expr` regimes with `shock_path` in `1σ` declared-SD units and `anticipated=false` default vs `anticipated=true` across both one- and two-constraint paths (returning `EconomyTransition` on multi-block HA DAGs). |
+| [occbin_irf](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/occbin.jl) | `occbin_irf(econ::Economy, constraint, [c2,] shock, horizon; ss=nothing, shock_size=1.0, max_iter=100, curb_retrench=false, anticipated=false) -> OccBinIRF` | Compute linear versus piecewise-linear impulse response trajectories for one or two occasionally binding constraints. |
 
 ## Global spectral projection and dynamic programming
 
 | Symbol | Signature / Definition | Role |
 |---|---|---|
-| [collocation_solver](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/projection.jl) | `collocation_solver(econ::Economy; ss=nothing, degree=5, grid=:auto, smolyak_mu=3, quadrature=:auto, n_quad=5, scale=3.0, tol=1e-8, max_iter=100, next_state=:nonlinear, threaded=true, adaptive=false, euler_tol=1e-6, ...) -> ProjectionSolution` | Solve global equilibrium policies by simultaneous damped-Newton Chebyshev collocation on tensor or Smolyak grids. |
-| [pfi_solver](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/pfi.jl) | `pfi_solver(econ::Economy; ss=nothing, degree=5, grid=:auto, smolyak_mu=3, quadrature=:auto, n_quad=5, scale=3.0, tol=1e-8, max_iter=500, damping=1.0, anderson_m=0, howard_steps=0, ...) -> ProjectionSolution` | Solve global policies recursively by node-wise Coleman Euler time iteration with optional Type-II Anderson acceleration. |
-| [vfi_solver](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/vfi.jl) | `vfi_solver(econ::Economy; ss=nothing, utility=nothing, beta=nothing, degree=5, n_grid=12, grid=:auto, smolyak_mu=2, n_quad=5, n_choice=41, howard_steps=20, max_iter=500, tol=1e-8, ...) -> ProjectionSolution` | Solve Bellman value and control functions via Howard-accelerated VFI lowered from `@optimize`, using separable $C^2$ cubic B-spline ($n_x \le 3$, `n_grid >= 4`) or Smolyak ($n_x \ge 4$) value interpolation, 1D Brent polish, direct Chebyshev-node policy re-maximization, and exact static FOC/multiplier recovery. |
-| [evaluate_policy](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/projection.jl) | `evaluate_policy(sol::ProjectionSolution, x_state::AbstractVecOrMat; timing::Symbol=:native)` | Evaluate the Chebyshev policy approximation in natural state units at one state vector or an `n_points × n_x` matrix; `timing` selects `:native` (matching `sol.state_timing`), `:pre_shock`, or `:post_shock` conversion. |
-| [evaluate_value](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/vfi.jl) | `evaluate_value(sol::ProjectionSolution, x_state::AbstractVector)` | Evaluate the converged Bellman value function stored on a `method == :vfi` `ProjectionSolution`. |
-| [physical_nodes](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/projection.jl) | `physical_nodes(sol::ProjectionSolution) -> Matrix` | Rescale `[-1, 1]` Chebyshev collocation nodes through `sol.state_bounds` into physical state units (`n_nodes × n_x`). |
-| [max_euler_error](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/302b4ed1/src/structural/dsge/projection.jl) | `max_euler_error(sol::ProjectionSolution; n_test=1000, next_state=:nonlinear, rng=Random.default_rng(), seed=nothing)` | Measure the maximum out-of-sample absolute Euler equation residual across random draws inside the physical state domain, using native `:post_shock` Bellman Euler evaluation when `sol.state_timing === :post_shock`. |
+| [collocation_solver](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/projection.jl) | `collocation_solver(econ::Economy; ss=nothing, degree=5, grid=:auto, smolyak_mu=3, quadrature=:auto, n_quad=5, scale=3.0, tol=1e-8, max_iter=100, next_state=:nonlinear, threaded=true, adaptive=false, euler_tol=1e-6, ...) -> ProjectionSolution` | Solve global equilibrium policies by simultaneous damped-Newton Chebyshev collocation on tensor or Smolyak grids. |
+| [pfi_solver](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/pfi.jl) | `pfi_solver(econ::Economy; ss=nothing, degree=5, grid=:auto, smolyak_mu=3, quadrature=:auto, n_quad=5, scale=3.0, tol=1e-8, max_iter=500, damping=1.0, anderson_m=0, howard_steps=0, ...) -> ProjectionSolution` | Solve global policies recursively by node-wise Coleman Euler time iteration with optional Type-II Anderson acceleration. |
+| [vfi_solver](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/vfi.jl) | `vfi_solver(econ::Economy; ss=nothing, utility=nothing, beta=nothing, degree=5, n_grid=12, grid=:auto, smolyak_mu=2, n_quad=5, n_choice=41, howard_steps=20, max_iter=500, tol=1e-8, ...) -> ProjectionSolution` | Solve Bellman value and control functions via Howard-accelerated VFI lowered from `@optimize`, using separable $C^2$ cubic B-spline ($n_x \le 3$, `n_grid >= 4`) or Smolyak ($n_x \ge 4$) value interpolation, 1D Brent polish, direct Chebyshev-node policy re-maximization, and exact static FOC/multiplier recovery. |
+| [evaluate_policy](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/projection.jl) | `evaluate_policy(sol::ProjectionSolution, x_state::AbstractVecOrMat; timing::Symbol=:native)` | Evaluate the Chebyshev policy approximation in natural state units at one state vector or an `n_points × n_x` matrix; `timing` selects `:native` (matching `sol.state_timing`), `:pre_shock`, or `:post_shock` conversion. |
+| [evaluate_value](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/vfi.jl) | `evaluate_value(sol::ProjectionSolution, x_state::AbstractVector)` | Evaluate the converged Bellman value function stored on a `method == :vfi` `ProjectionSolution`. |
+| [physical_nodes](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/projection.jl) | `physical_nodes(sol::ProjectionSolution) -> Matrix` | Rescale `[-1, 1]` Chebyshev collocation nodes through `sol.state_bounds` into physical state units (`n_nodes × n_x`). |
+| [max_euler_error](https://github.com/FriedmanJP/MacroEconometricModels.jl/blob/5581f91e/src/structural/dsge/projection.jl) | `max_euler_error(sol::ProjectionSolution; n_test=1000, next_state=:nonlinear, rng=Random.default_rng(), seed=nothing)` | Measure the maximum out-of-sample absolute Euler equation residual across random draws inside the physical state domain, using native `:post_shock` Bellman Euler evaluation when `sol.state_timing === :post_shock`. |
 
 # Examples
 
